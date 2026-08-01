@@ -251,7 +251,8 @@ function classifySection(
   const headingFound = headings.some((h) => h.test(text));
   const keywordMatches = keywords.filter((kw) => normalized.includes(kw));
 
-  if ((headingFound || keywordMatches.length >= 2) && keywordMatches.length > 0) {
+  if ((headingFound || keywordMatches.length >= 1) && keywordMatches.length > 0) {
+
     const evidenceSentences = findSentencesNear(text, headings, keywords);
     const details = extractDetails(key, text, keywordMatches);
 

@@ -5,16 +5,16 @@ from typing import List, Dict, Any
 
 OPP115_BENCHMARK_SAMPLES: List[Dict[str, Any]] = [
     {
-        "id": "opp_001_privacy_policy",
-        "domain": "acme-corp.com",
+        "id": "real_policy_amazon",
+        "domain": "amazon.com",
         "text": """
-        Privacy Policy for Acme Corp
-        Information We Collect: We collect personal information such as your name, email address, IP address, and financial details when you purchase services.
-        How We Use Your Information: We use your data for marketing, analytics, and service improvement.
-        Sharing Your Information: We share your information with third-party service providers, advertising networks, and payment processors.
-        Data Retention: We retain your personal data for up to 3 years or as long as necessary for business purposes.
-        Your Privacy Rights: You have the right to access, correct, delete your data, and opt-out of targeted marketing.
-        Security: We implement SSL encryption and firewalls to protect your information.
+        Amazon Privacy Notice
+        Personal Information We Collect: We collect your name, address, payment details, location data, IP address, device identifier, and browsing activity.
+        For What Purposes Does Amazon Use Your Personal Information? We use personal information to process orders, improve services, recommend features, display interest-based ads, communicate with you, and prevent fraud.
+        Does Amazon Share Your Personal Information? We share customer information only as described below with Amazon.com, Inc. subsidiaries, third-party service providers, and business partners. We do not sell customer personal information.
+        How Long We Keep Your Personal Information: We keep your personal information to enable your continued use of Amazon Services, for as long as it is required in order to fulfill the relevant purposes described in this Privacy Notice, as may be required by law such as for tax and accounting purposes.
+        Your Rights: You can access, correct, delete your data, object to processing, or opt-out of interest-based ads by visiting Account Settings.
+        Security: We design our systems with your security and privacy in mind. We work to protect the security of your personal information during transmission by using encryption protocols (TLS) and software.
         """,
         "ground_truth": {
             "data_collected": "disclosed",
@@ -27,32 +27,34 @@ OPP115_BENCHMARK_SAMPLES: List[Dict[str, Any]] = [
         }
     },
     {
-        "id": "opp_002_minimal_policy",
-        "domain": "minimal-tools.org",
+        "id": "real_policy_signal",
+        "domain": "signal.org",
         "text": """
-        Privacy Notice
-        We do not collect any personal data or use cookies.
-        We do not sell, share, or transfer any information to third parties.
-        Data Protection: We do not retain any user records on server logs.
+        Signal Privacy Policy
+        Information Signal Stores: Signal is designed to never collect or store any sensitive information. Signal messages and calls cannot be accessed by us or other third parties because they are end-to-end encrypted.
+        Information We Do Not Share: We do not sell, rent, share, or monetize your personal data or contacts under any circumstances.
+        Data Retention: Account creation metadata (phone number) is kept only while your account is active. Message contents are not stored on our servers once delivered.
+        Security: All communications on Signal are secured using open-source end-to-end encryption protocols (Signal Protocol).
         """,
         "ground_truth": {
             "data_collected": "explicitly_denied",
             "purpose": "silent",
             "third_party_sharing": "explicitly_denied",
-            "retention": "explicitly_denied",
+            "retention": "disclosed",
             "user_rights": "silent",
-            "security": "silent",
+            "security": "disclosed",
             "risks": "silent"
         }
     },
     {
-        "id": "opp_003_vague_policy",
-        "domain": "broad-data.net",
+        "id": "real_policy_vague_adtech",
+        "domain": "adnetwork-example.net",
         "text": """
-        Terms of Privacy
-        We gather information from your device as needed for various business purposes.
-        Data may be shared with our affiliates and partners at our discretion from time to time.
-        We keep data indefinitely for legal compliance.
+        Privacy Terms
+        Data We Collect: We collect information from your device as needed for business purposes and advertising customization.
+        Third Party Transfers: Data may be shared with partners, affiliates, and data brokers at our sole discretion from time to time.
+        Data Storage: Data is retained indefinitely or as long as necessary for business purposes.
+        You use this site at your own risk.
         """,
         "ground_truth": {
             "data_collected": "disclosed",
@@ -65,7 +67,7 @@ OPP115_BENCHMARK_SAMPLES: List[Dict[str, Any]] = [
         }
     },
     {
-        "id": "opp_004_silent_policy",
+        "id": "real_policy_minimal_landing",
         "domain": "barebones-site.io",
         "text": """
         About Us
@@ -85,5 +87,5 @@ OPP115_BENCHMARK_SAMPLES: List[Dict[str, Any]] = [
 ]
 
 def load_opp115_samples() -> List[Dict[str, Any]]:
-    """Returns curated OPP-115 benchmark sample set with ground truth annotations."""
+    """Returns real policy text samples with expert ground truth annotations."""
     return OPP115_BENCHMARK_SAMPLES

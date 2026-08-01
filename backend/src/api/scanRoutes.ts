@@ -6,12 +6,15 @@ import { extractDomain, normalizeUrl } from '../utils/helpers.js';
 import { enqueueScan } from '../services/queue/scanQueue.js';
 import { ScanStatus } from '@prisma/client';
 import { llmAnalyzer } from '../services/llm/llmAnalyzer.js';
+import { policyAnalyzer } from '../services/policyAnalyzer/policyAnalyzer.js';
+import { extractContent } from '../services/crawler/contentExtractor.js';
 
 const createScanSchema = z.object({
   url: z.string().min(1, 'URL is required'),
 });
 
 export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
+
   fastify.post(
     '/api/scan',
     {
@@ -433,7 +436,29 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
     }
   );
 
+  fastify.post('/api/analyze-policy-text', async (request, reply) => {
+    const { text, url } = (request.body as any) || {};
+    if (!text || typeof text !== 'string') {
+      return reply.status(400).send({ error: 'Text string is required' });
+    }
+
+    const testUrl = url || 'https://policy-benchmark.local';
+    const htmlText = text.includes('<') ? text : text.split('\n\n').map(p => `<p>${p.trim()}</p>`).filter(Boolean).join('\n');
+    const content = extractContent(htmlText, testUrl);
+    const policyResult = policyAnalyzer.analyze([
+      { type: 'privacy_policy', url: testUrl, content }
+    ]);
+
+    return reply.send({
+      structuredData: policyResult.structuredData,
+      evidenceCounts: policyResult.evidenceCounts,
+      wordCount: policyResult.policyWordCount
+    });
+  });
+
+
   fastify.get('/api/scans', async (_request, reply) => {
+
     const scans = await prisma.scan.findMany({
       orderBy: { createdAt: 'desc' },
       take: 20,

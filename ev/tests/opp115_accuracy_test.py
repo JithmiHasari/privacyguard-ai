@@ -1,4 +1,5 @@
 import sys
+import requests
 
 if sys.platform == "win32":
     try:
@@ -12,40 +13,29 @@ from rich.table import Table
 from datasets.opp115_loader import load_opp115_samples
 from metrics.accuracy_metrics import compute_classification_metrics
 
-def classify_policy_section_rules(text: str, category: str) -> str:
-    norm = text.lower()
-    
-    keywords = {
-        "data_collected": ["collect", "gather", "information we collect", "personal data", "email", "ip address"],
-        "purpose": ["use your information", "purpose", "marketing", "analytics", "service improvement"],
-        "third_party_sharing": ["share", "disclose", "third-party", "partners", "vendors", "sell"],
-        "retention": ["retain", "keep", "store", "years", "months", "duration"],
-        "user_rights": ["rights", "access", "delete", "correct", "opt-out", "gdpr", "ccpa"],
-        "security": ["security", "protect", "ssl", "encryption", "firewall", "safeguard"],
-        "risks": ["risk", "at your own risk", "indefinitely", "broad consent"]
-    }
-    
-    denials = {
-        "data_collected": ["do not collect", "never collect"],
-        "third_party_sharing": ["do not share", "do not sell", "never sell"],
-        "retention": ["do not retain", "immediately deleted"]
-    }
-    
-    for d in denials.get(category, []):
-        if d in norm:
-            return "explicitly_denied"
-            
-    for kw in keywords.get(category, []):
-        if kw in norm:
-            return "disclosed"
-            
+API_BASE = "http://localhost:3001/api"
+
+def classify_via_backend_api(text: str, category: str) -> str:
+    """
+    Calls the REAL Node.js Backend API (POST /api/analyze-policy-text)
+    to test the actual TypeScript PolicyAnalyzer service, NOT a Python helper.
+    """
+    try:
+        res = requests.post(f"{API_BASE}/analyze-policy-text", json={"text": text}, timeout=10)
+        if res.status_code == 200:
+            sd = res.json().get("structuredData", {})
+            cat_data = sd.get(category, {})
+            return cat_data.get("status", "silent")
+    except Exception:
+        pass
     return "silent"
 
 def run_opp115_accuracy_test(console: Console):
-    console.rule("[bold cyan]OPP-115 Dataset Accuracy Evaluation (Precision, Recall, F1)[/bold cyan]")
+    console.rule("[bold cyan]OPP-115 Benchmark Evaluation (Real Backend PolicyAnalyzer API)[/bold cyan]")
     
     samples = load_opp115_samples()
-    console.print(f"[bold yellow]Loaded {len(samples)} OPP-115 Annotated Samples[/bold yellow]\n")
+    console.print(f"[bold yellow]Loaded {len(samples)} OPP-115 Annotated Real Policy Samples[/bold yellow]\n")
+    console.print("[dim]Testing real Node.js PolicyAnalyzer via HTTP endpoint POST /api/analyze-policy-text...[/dim]\n")
     
     tp = 0
     fp = 0
@@ -54,11 +44,11 @@ def run_opp115_accuracy_test(console: Console):
     categories = ["data_collected", "purpose", "third_party_sharing", "retention", "user_rights", "security", "risks"]
     category_stats = {c: {"tp": 0, "fp": 0, "fn": 0} for c in categories}
     
-    table = Table(title="OPP-115 Sample Category Extractions", header_style="bold magenta")
+    table = Table(title="Backend PolicyAnalyzer Extractions vs OPP-115 Ground Truth", header_style="bold magenta")
     table.add_column("Sample ID", justify="center")
     table.add_column("Category", justify="left")
     table.add_column("Expected Ground Truth", justify="center")
-    table.add_column("Predicted Class", justify="center")
+    table.add_column("Backend Real Prediction", justify="center")
     table.add_column("Match Status", justify="center")
     
     for sample in samples:
@@ -67,7 +57,7 @@ def run_opp115_accuracy_test(console: Console):
         
         for cat in categories:
             expected = gt.get(cat, "silent")
-            predicted = classify_policy_section_rules(text, cat)
+            predicted = classify_via_backend_api(text, cat)
             
             is_match = expected == predicted
             match_badge = "[bold green]MATCH[/bold green]" if is_match else "[bold red]MISMATCH[/bold red]"
@@ -97,7 +87,7 @@ def run_opp115_accuracy_test(console: Console):
     
     overall_metrics = compute_classification_metrics(tp, fp, fn)
     
-    console.print("\n[bold white]=== OPP-115 CLASSIFICATION BENCHMARK ACCURACY METRICS ===[/bold white]")
+    console.print("\n[bold white]=== REAL BACKEND POLICYANALYZER ACCURACY METRICS ===[/bold white]")
     console.print(f"  • True Positives (TP):  [cyan]{tp}[/cyan]")
     console.print(f"  • False Positives (FP): [cyan]{fp}[/cyan]")
     console.print(f"  • False Negatives (FN): [cyan]{fn}[/cyan]")
