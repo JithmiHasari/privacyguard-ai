@@ -1,0 +1,110 @@
+{
+  "timestamp": "2026-08-01_22-15-12",
+  "diagnostics": {
+    "status": "success",
+    "download_mbps": 0.81,
+    "upload_mbps": 1.17,
+    "ping_ms": 249.04,
+    "server": "Asianet Broadband"
+  },
+  "opp115_metrics": {
+    "precision": 96.43,
+    "recall": 100.0,
+    "f1_score": 98.18
+  },
+  "statistics": {
+    "mean": 0.0,
+    "variance": 0.0,
+    "std_dev": 0.0,
+    "min": 0.0,
+    "max": 0.0
+  },
+  "risk_breakdown": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 0,
+    "CRITICAL": 0
+  },
+  "sites": [
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "9b3f5169",
+      "wait_time": 126.49,
+      "ping_ms": 277.19,
+      "domain": "duckduckgo.com",
+      "category": "Search Engine"
+    },
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "2b993737",
+      "wait_time": 107.73,
+      "ping_ms": 115.32,
+      "domain": "signal.org",
+      "category": "Privacy Messaging"
+    },
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "f4f0cac9",
+      "wait_time": 71.71,
+      "ping_ms": 170.65,
+      "domain": "wikipedia.org",
+      "category": "Non-Profit Encyclopedia"
+    },
+    {
+      "status": "ERROR",
+      "error": "HTTPConnectionPool(host='localhost', port=3001): Read timed out. (read timeout=5)",
+      "wait_time": 102.85,
+      "ping_ms": 131.46,
+      "domain": "github.com",
+      "category": "Developer Platform"
+    },
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "7e46c9d3",
+      "wait_time": 123.62,
+      "ping_ms": 204.07,
+      "domain": "stripe.com",
+      "category": "Fintech & Payments"
+    },
+    {
+      "status": "ERROR",
+      "error": "HTTPConnectionPool(host='localhost', port=3001): Max retries exceeded with url: /api/scan/681a1379-b0d2-490f-bf5f-40125ee1388e (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001C74650EA20>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+      "wait_time": 19.6,
+      "ping_ms": 186.17,
+      "domain": "mozilla.org",
+      "category": "Browser & Non-Profit"
+    },
+    {
+      "status": "ERROR",
+      "error": "HTTPConnectionPool(host='localhost', port=3001): Max retries exceeded with url: /api/scan (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001C746526630>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+      "wait_time": 4.4,
+      "ping_ms": 308.8,
+      "domain": "proton.me",
+      "category": "Privacy Suite"
+    },
+    {
+      "status": "ERROR",
+      "error": "HTTPConnectionPool(host='localhost', port=3001): Max retries exceeded with url: /api/scan (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001C74652EC90>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+      "wait_time": 4.51,
+      "ping_ms": 416.37,
+      "domain": "archive.org",
+      "category": "Digital Library"
+    },
+    {
+      "status": "ERROR",
+      "error": "HTTPConnectionPool(host='localhost', port=3001): Max retries exceeded with url: /api/scan (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001C746524D70>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+      "wait_time": 4.37,
+      "ping_ms": 309.5,
+      "domain": "wordpress.org",
+      "category": "Open Source CMS"
+    },
+    {
+      "status": "ERROR",
+      "error": "HTTPConnectionPool(host='localhost', port=3001): Max retries exceeded with url: /api/scan (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001C7465272C0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+      "wait_time": 4.18,
+      "ping_ms": 77.2,
+      "domain": "about.google",
+      "category": "Tech Portal"
+    }
+  ]
+}

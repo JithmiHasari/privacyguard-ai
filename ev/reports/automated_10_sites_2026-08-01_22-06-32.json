@@ -1,0 +1,110 @@
+{
+  "timestamp": "2026-08-01_22-06-32",
+  "diagnostics": {
+    "status": "success",
+    "download_mbps": 0.43,
+    "upload_mbps": 0.74,
+    "ping_ms": 266.71,
+    "server": "Asianet Broadband"
+  },
+  "opp115_metrics": {
+    "precision": 96.43,
+    "recall": 100.0,
+    "f1_score": 98.18
+  },
+  "statistics": {
+    "mean": 0.0,
+    "variance": 0.0,
+    "std_dev": 0.0,
+    "min": 0.0,
+    "max": 0.0
+  },
+  "risk_breakdown": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 0,
+    "CRITICAL": 0
+  },
+  "sites": [
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "019a57d0",
+      "wait_time": 51.4,
+      "ping_ms": 203.73,
+      "domain": "duckduckgo.com",
+      "category": "Search Engine"
+    },
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "a9379a83",
+      "wait_time": 26.71,
+      "ping_ms": 115.66,
+      "domain": "signal.org",
+      "category": "Privacy Messaging"
+    },
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "f4268514",
+      "wait_time": 53.83,
+      "ping_ms": 157.22,
+      "domain": "wikipedia.org",
+      "category": "Non-Profit Encyclopedia"
+    },
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "8d5c0567",
+      "wait_time": 126.32,
+      "ping_ms": 130.43,
+      "domain": "github.com",
+      "category": "Developer Platform"
+    },
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "03687331",
+      "wait_time": 126.83,
+      "ping_ms": 148.33,
+      "domain": "stripe.com",
+      "category": "Fintech & Payments"
+    },
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "349df5d8",
+      "wait_time": 123.31,
+      "ping_ms": 129.56,
+      "domain": "mozilla.org",
+      "category": "Browser & Non-Profit"
+    },
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "cc268aa0",
+      "wait_time": 124.63,
+      "ping_ms": 317.67,
+      "domain": "proton.me",
+      "category": "Privacy Suite"
+    },
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "9553d7d7",
+      "wait_time": 124.23,
+      "ping_ms": 377.09,
+      "domain": "archive.org",
+      "category": "Digital Library"
+    },
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "2140a181",
+      "wait_time": 101.45,
+      "ping_ms": 298.03,
+      "domain": "wordpress.org",
+      "category": "Open Source CMS"
+    },
+    {
+      "status": "TIMED_OUT",
+      "scan_id": "11bd8110",
+      "wait_time": 124.02,
+      "ping_ms": 178.08,
+      "domain": "about.google",
+      "category": "Tech Portal"
+    }
+  ]
+}

@@ -41,8 +41,9 @@ AUTOMATED_TARGET_SITES = [
     {"domain": "about.google", "url": "https://about.google", "category": "Tech Portal"},
 ]
 
-def trigger_and_poll_scan(url: str, max_wait_sec: int = 120) -> dict:
+def trigger_and_poll_scan(url: str, max_wait_sec: int = 240) -> dict:
     """Triggers scan and polls until completion, recording duration and metrics."""
+
     start_time = time.perf_counter()
     ping_ms = measure_ping(url)
     

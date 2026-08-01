@@ -35,10 +35,8 @@ export function createScanWorker(
 ): Worker<ScanJobData> {
   return new Worker<ScanJobData>(QUEUE_NAME, processor, {
     connection: getRedis(),
-    // Process one website at a time so a completed/failed scan cleanly
-    // releases the worker for the next queued scan.
+    // Process one website at a time cleanly without rate-limit stalling
     concurrency: 1,
-    limiter: { max: 5, duration: 60000 },
   });
 }
 
