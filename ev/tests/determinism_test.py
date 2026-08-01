@@ -33,30 +33,26 @@ def run_determinism_test(console: Console, target_url: str = "https://duckduckgo
             
             start_time = time.perf_counter()
             try:
-                # 1. Trigger scan via API
-                res = requests.post(f"{API_BASE}/scans", json={"url": target_url}, timeout=10)
+                res = requests.post(f"{API_BASE}/scan", json={"url": target_url}, timeout=10)
                 if res.status_code not in (200, 201):
                     console.print(f"[bold red]❌ Failed to trigger scan (HTTP {res.status_code})[/bold red]")
                     break
                 
                 scan_data = res.json()
-                scan_id = scan_data.get("id") or scan_data.get("scanId")
+                scan_id = scan_data.get("scanId") or scan_data.get("id")
                 
-                # 2. Poll until COMPLETED or FAILED
                 status = "PENDING"
                 report_data = None
                 
                 while status not in ("COMPLETED", "FAILED"):
                     time.sleep(2)
-                    status_res = requests.get(f"{API_BASE}/scans/{scan_id}", timeout=5)
+                    status_res = requests.get(f"{API_BASE}/scan/{scan_id}", timeout=5)
                     if status_res.status_code == 200:
                         sjson = status_res.json()
                         status = sjson.get("status", status)
                         if status == "COMPLETED":
-                            # Fetch report
-                            report_res = requests.get(f"{API_BASE}/scans/{scan_id}/report", timeout=5)
-                            if report_res.status_code == 200:
-                                report_data = report_res.json()
+                            report_data = sjson.get("riskReport")
+
                 
                 wait_time = round(time.perf_counter() - start_time, 2)
                 

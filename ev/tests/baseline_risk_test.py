@@ -30,24 +30,23 @@ def run_baseline_risk_test(console: Console):
         ping = measure_ping(url)
         
         try:
-            res = requests.post(f"{API_BASE}/scans", json={"url": url}, timeout=10)
+            res = requests.post(f"{API_BASE}/scan", json={"url": url}, timeout=10)
             if res.status_code in (200, 201):
                 sdata = res.json()
-                sid = sdata.get("id") or sdata.get("scanId")
+                sid = sdata.get("scanId") or sdata.get("id")
                 
-                # Wait for completion
                 status = "PENDING"
                 report_data = None
                 while status not in ("COMPLETED", "FAILED"):
                     import time
                     time.sleep(2)
-                    st_res = requests.get(f"{API_BASE}/scans/{sid}", timeout=5)
+                    st_res = requests.get(f"{API_BASE}/scan/{sid}", timeout=5)
                     if st_res.status_code == 200:
-                        status = st_res.json().get("status", status)
+                        sjson = st_res.json()
+                        status = sjson.get("status", status)
                         if status == "COMPLETED":
-                            rep_res = requests.get(f"{API_BASE}/scans/{sid}/report", timeout=5)
-                            if rep_res.status_code == 200:
-                                report_data = rep_res.json()
+                            report_data = sjson.get("riskReport")
+
                 
                 if report_data:
                     score = float(report_data.get("overallScore", 0.0))

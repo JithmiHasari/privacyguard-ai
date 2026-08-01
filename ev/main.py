@@ -17,7 +17,7 @@ from metrics.network_metrics import run_speedtest, measure_ping
 from tests.determinism_test import run_determinism_test
 from tests.opp115_accuracy_test import run_opp115_accuracy_test
 from tests.baseline_risk_test import run_baseline_risk_test
-from tests.full_evaluation_suite import run_full_evaluation_suite
+from tests.full_automated_10_sites import run_automated_10_sites_evaluation
 
 console = Console(force_terminal=True)
 
@@ -33,6 +33,11 @@ def print_header():
     console.print(Panel(banner, border_style="cyan", title="[bold white]PrivacyGuard AI - Ev Module[/bold white]"))
 
 def main_menu():
+    # Non-interactive CLI flag check (e.g. `python main.py --auto`)
+    if len(sys.argv) > 1 and sys.argv[1] in ("--auto", "-a", "--all", "--run"):
+        run_automated_10_sites_evaluation(console)
+        sys.exit(0)
+
     while True:
         print_header()
         
@@ -40,11 +45,11 @@ def main_menu():
         console.print("  [bold green][1][/bold green] Live Scan Determinism & Repeatability Test (Score Variance & Waiting Time)")
         console.print("  [bold green][2][/bold green] OPP-115 Benchmark Dataset Accuracy Evaluation (Precision, Recall, F1-Score)")
         console.print("  [bold green][3][/bold green] Baseline Relative Risk Ranking Test (Control Sites Comparison)")
-        console.print("  [bold green][4][/bold green] Run FULL Evaluation Suite & Export Benchmark Reports")
+        console.print("  [bold green][4][/bold green] Run FULL AUTOMATED 10-SITE Evaluation Suite (No Prompts, Exports Reports)")
         console.print("  [bold green][5][/bold green] Run System & Network Diagnostics (Ping, Latency, Bandwidth Speed)")
         console.print("  [bold red][6][/bold red] Exit Evaluation Suite\n")
         
-        choice = Prompt.ask("[bold yellow]Enter selection[/bold yellow]", choices=["1", "2", "3", "4", "5", "6"], default="1")
+        choice = Prompt.ask("[bold yellow]Enter selection[/bold yellow]", choices=["1", "2", "3", "4", "5", "6"], default="4")
         
         if choice == "1":
             target_url = Prompt.ask("[bold cyan]Enter Target Website URL[/bold cyan]", default="https://duckduckgo.com")
@@ -61,8 +66,7 @@ def main_menu():
             Prompt.ask("\nPress [bold green]Enter[/bold green] to return to main menu...")
             
         elif choice == "4":
-            target_url = Prompt.ask("[bold cyan]Enter Target Website URL for Suite[/bold cyan]", default="https://duckduckgo.com")
-            run_full_evaluation_suite(console, target_url=target_url)
+            run_automated_10_sites_evaluation(console)
             Prompt.ask("\nPress [bold green]Enter[/bold green] to return to main menu...")
             
         elif choice == "5":

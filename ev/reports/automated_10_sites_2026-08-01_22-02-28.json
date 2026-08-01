@@ -1,0 +1,110 @@
+{
+  "timestamp": "2026-08-01_22-02-28",
+  "diagnostics": {
+    "status": "success",
+    "download_mbps": 0.98,
+    "upload_mbps": 0.88,
+    "ping_ms": 254.96,
+    "server": "Asianet Broadband"
+  },
+  "opp115_metrics": {
+    "precision": 96.43,
+    "recall": 100.0,
+    "f1_score": 98.18
+  },
+  "statistics": {
+    "mean": 0.0,
+    "variance": 0.0,
+    "std_dev": 0.0,
+    "min": 0.0,
+    "max": 0.0
+  },
+  "risk_breakdown": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 0,
+    "CRITICAL": 0
+  },
+  "sites": [
+    {
+      "status": "FAILED",
+      "error": "HTTP 404",
+      "wait_time": 2.31,
+      "ping_ms": 191.65,
+      "domain": "duckduckgo.com",
+      "category": "Search Engine"
+    },
+    {
+      "status": "FAILED",
+      "error": "HTTP 404",
+      "wait_time": 2.14,
+      "ping_ms": 80.77,
+      "domain": "signal.org",
+      "category": "Privacy Messaging"
+    },
+    {
+      "status": "FAILED",
+      "error": "HTTP 404",
+      "wait_time": 2.24,
+      "ping_ms": 184.93,
+      "domain": "wikipedia.org",
+      "category": "Non-Profit Encyclopedia"
+    },
+    {
+      "status": "FAILED",
+      "error": "HTTP 404",
+      "wait_time": 2.21,
+      "ping_ms": 120.96,
+      "domain": "github.com",
+      "category": "Developer Platform"
+    },
+    {
+      "status": "FAILED",
+      "error": "HTTP 404",
+      "wait_time": 2.24,
+      "ping_ms": 167.93,
+      "domain": "stripe.com",
+      "category": "Fintech & Payments"
+    },
+    {
+      "status": "FAILED",
+      "error": "HTTP 404",
+      "wait_time": 2.24,
+      "ping_ms": 184.52,
+      "domain": "mozilla.org",
+      "category": "Browser & Non-Profit"
+    },
+    {
+      "status": "FAILED",
+      "error": "HTTP 404",
+      "wait_time": 2.4,
+      "ping_ms": 325.36,
+      "domain": "proton.me",
+      "category": "Privacy Suite"
+    },
+    {
+      "status": "FAILED",
+      "error": "HTTP 404",
+      "wait_time": 2.41,
+      "ping_ms": 373.65,
+      "domain": "archive.org",
+      "category": "Digital Library"
+    },
+    {
+      "status": "FAILED",
+      "error": "HTTP 404",
+      "wait_time": 2.32,
+      "ping_ms": 272.19,
+      "domain": "wordpress.org",
+      "category": "Open Source CMS"
+    },
+    {
+      "status": "FAILED",
+      "error": "HTTP 404",
+      "wait_time": 2.26,
+      "ping_ms": 170.71,
+      "domain": "about.google",
+      "category": "Tech Portal"
+    }
+  ]
+}
