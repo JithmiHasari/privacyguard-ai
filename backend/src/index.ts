@@ -111,7 +111,13 @@ async function start(): Promise<void> {
   logger.info(`PrivacyGuard AI API running on http://localhost:${config.PORT}`);
   logger.info(`API docs available at http://localhost:${config.PORT}/docs`);
 
+  // Pre-warm RAG Vector Store in background
+  import('./services/rag/vectorStore.js')
+    .then(({ ingestKnowledgeBase }) => ingestKnowledgeBase())
+    .then((count) => logger.info({ vectorDocs: count }, 'RAG Vector Store pre-warmed & active'))
+    .catch((err) => logger.warn({ err }, 'RAG Vector Store pre-warming skipped'));
 }
+
 
 start().catch((err) => {
   logger.error({ err }, 'Failed to start server');

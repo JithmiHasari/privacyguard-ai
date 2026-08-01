@@ -113,26 +113,50 @@ async function generateNarrative(overallScore: number, categoryResults: any[], e
     extracted_policy_data: extractedData,
   };
 
-  const client = getClient();
-  if (!client) {
-    return "Narrative generation unavailable (API key missing).";
+  // Collect top retrieved RAG knowledge base evidence hits
+  const topHits: string[] = [];
+  for (const cat of categoryResults) {
+    for (const ev of cat.evidence.slice(0, 1)) {
+      if (ev && ev.text) {
+        topHits.push(`• [${cat.category.toUpperCase()}] ${ev.text.substring(0, 150)}...`);
+      }
+    }
   }
 
-  try {
-    const response = await client.chat.completions.create({
-      model: 'llama-3.1-8b-instant',
-      messages: [
-        { role: 'user', content: NARRATIVE_PROMPT + JSON.stringify(payload, null, 2) }
-      ],
-      temperature: 0.7,
-      max_tokens: 600,
-    });
-    return response.choices[0]?.message?.content || "No narrative generated.";
-  } catch (error) {
-    logger.error({ err: error }, "Error generating narrative");
-    return "Error generating narrative.";
+  const client = getClient();
+  if (client) {
+    try {
+      const response = await client.chat.completions.create({
+        model: 'llama-3.1-8b-instant',
+        messages: [
+          { role: 'user', content: NARRATIVE_PROMPT + JSON.stringify(payload, null, 2) }
+        ],
+        temperature: 0,
+        max_tokens: 600,
+      });
+      const content = response.choices[0]?.message?.content;
+      if (content) return content;
+    } catch (error) {
+      logger.error({ err: error }, "Error generating LLM narrative, using offline RAG synthesis");
+    }
   }
+
+  // Pure Offline RAG Vector Synthesis Fallback
+  const verdict = overallScore >= 75
+    ? "Overall Verdict: Critical privacy risks detected based on benchmark knowledge retrieval."
+    : overallScore >= 50
+    ? "Overall Verdict: Moderate to high privacy risk indicators found during semantic policy evaluation."
+    : "Overall Verdict: Low privacy risk profile observed based on vector compliance matching.";
+
+  const keyDrivers = topHits.length > 0
+    ? `\n\nKey Risk Drivers:\n${topHits.slice(0, 4).join('\n')}`
+    : "";
+
+  const impact = "\n\nWhat This Means For You:\nThis evaluation compares your site's practices against privacy benchmarks (GDPR/CCPA/COPPA). Addressing the highlighted risk drivers will improve user trust and regulatory compliance.";
+
+  return `${verdict}${keyDrivers}${impact}`;
 }
+
 
 export async function generateRiskScore(structuredData: any) {
   const categoryResults = [];
