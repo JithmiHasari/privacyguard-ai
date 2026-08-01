@@ -1,9 +1,8 @@
-import type {
-  LLMAnalysisResult,
-} from '../../types/index.js';
+import type { EvidenceBasis } from '../../types/index.js';
 import type { CookieAnalysisResult } from '../cookieAnalyzer/cookieAnalyzer.js';
 import type { SecurityAnalysisResult } from '../crawler/securityAnalyzer.js';
 import type { TrackerAnalysisResult } from '../crawler/trackerDetector.js';
+import type { PolicyAnalysisResult } from '../policyAnalyzer/policyAnalyzer.js';
 
 export type RiskLevel = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
 
@@ -24,8 +23,8 @@ export interface RiskReportResult {
   overallRisk: RiskLevel;
   overallScore: number;
   scores: PolicySubScores;
-  // Legacy-compatible flat score map for UI and DB (mapped from sub-scores)
   legacyScores: Record<string, number>;
+  evidenceBasis: EvidenceBasis;
   findings: Array<{
     category: string;
     severity: string;
@@ -39,349 +38,478 @@ export interface RiskReportResult {
   interactionMultiplierApplied: boolean;
 }
 
-// ─── PDF Framework: Variable Weights (sum = 1.0) ───────────────────────────
+// ─── Weights (sum = 1.0) ──────────────────────────────────────────────────────
 const VARIABLE_WEIGHTS: Record<keyof PolicySubScores, number> = {
-  DS: 0.18, // Data Sensitivity
-  TS: 0.16, // Third-Party Sharing
-  CS: 0.14, // Collection Scope
-  PL: 0.10, // Purpose Limitation
-  CM: 0.10, // Consent Mechanism
-  RP: 0.08, // Retention Period
-  UR: 0.08, // User Rights
-  SM: 0.06, // Security Measures
-  RC: 0.06, // Regulatory Compliance
-  TR: 0.04, // Transparency
+  DS: 0.18,
+  TS: 0.16,
+  CS: 0.14,
+  PL: 0.10,
+  CM: 0.10,
+  RP: 0.08,
+  UR: 0.08,
+  SM: 0.06,
+  RC: 0.06,
+  TR: 0.04,
 };
 
-// ─── PDF Framework: Derive sub-scores from LLM structuredData & crawl data ──
-//
-// The LLM's job is to extract and categorize policy text (status + evidence_quotes).
-// This engine converts those categorical extractions into numeric sub-scores (0–10).
-// All scoring logic is deterministic and authored in this file.
+// ─── Clamp helper ────────────────────────────────────────────────────────────
+function clamp(val: number, min = 0.5, max = 9.5): number {
+  return Math.max(min, Math.min(max, val));
+}
 
+// ─── Smooth Linear Scoring Functions ─────────────────────────────────────────
+// All scores are on a 0–10 risk scale (10 = highest risk)
+// Formulas: deterministic, continuous — same inputs → same output every run.
+
+/**
+ * DS — Data Sensitivity
+ * Higher score = more sensitive data collected
+ */
 function deriveDSScore(
-  structuredData: LLMAnalysisResult['structuredData'],
+  ec: EvidenceBasis,
   trackerAnalysis: TrackerAnalysisResult
 ): number {
-  const dataSection = structuredData?.data_collected;
-  const hasAdvTrackers = trackerAnalysis.trackers.some(t => t.type === 'advertising');
-  const details = dataSection?.details || [];
+  const base = 1.0;
+  const sensitiveBonus = ec.sensitiveDataTermsFound * 1.8;
+  const piiBonus = ec.piiTermsFound * 0.5;
+  const advTrackerBonus = ec.advertisingTrackers * 1.2;
+  const silentPenalty = !ec.hasPrivacyPolicy ? 3.0 : 0.0;
 
-  // Signals of sensitive data collection
-  const sensitiveTerms = ['health', 'biometric', 'financial', 'location', 'government', 'race', 'religion', 'sexual', 'political', 'children', 'minor'];
-  const hasSensitiveTerms = details.some(d => sensitiveTerms.some(t => d.toLowerCase().includes(t)));
-
-  const piiTerms = ['email', 'name', 'phone', 'address', 'ip', 'device', 'identifier', 'personal'];
-  const hasBasicPII = details.some(d => piiTerms.some(t => d.toLowerCase().includes(t)));
-
-  if (hasSensitiveTerms || hasAdvTrackers) return 8.5; // Protected/Sensitive
-  if (hasBasicPII || details.length > 3) return 6.5;   // Basic PII range
-  if (details.length > 0) return 3.5;                   // Minimal
-  if (dataSection?.status === 'explicitly_denied') return 1.0;
-  return 5.0; // Unknown / silent
+  return clamp(base + sensitiveBonus + piiBonus + advTrackerBonus + silentPenalty);
 }
 
+/**
+ * TS — Third-Party Sharing
+ * Higher score = more third-party data sharing
+ */
 function deriveTSScore(
-  structuredData: LLMAnalysisResult['structuredData'],
-  trackerAnalysis: TrackerAnalysisResult
-): number {
-  const section = structuredData?.third_party_sharing;
-  const advTrackers = trackerAnalysis.trackers.filter(t => t.type === 'advertising');
-  const allTrackers = trackerAnalysis.trackers;
-
-  if (advTrackers.length > 0) return 8.5; // Direct Sale / Ad Networks
-  if (allTrackers.length > 5) return 6.5; // Broad third-party sharing
-  if (allTrackers.length > 0 && section?.status === 'disclosed') return 3.5; // Essential vendors, disclosed
-  if (section?.status === 'explicitly_denied' && allTrackers.length === 0) return 0.5; // Zero sharing
-  if (section?.status === 'silent' && allTrackers.length > 0) return 7.0; // Undisclosed sharing — high risk
-  if (section?.status === 'silent') return 4.0;
-  return 2.5;
-}
-
-function deriveCSScore(
-  structuredData: LLMAnalysisResult['structuredData'],
+  ec: EvidenceBasis,
   trackerAnalysis: TrackerAnalysisResult,
-  cookieAnalysis: CookieAnalysisResult
+  silentSharing: boolean
 ): number {
-  const details = structuredData?.data_collected?.details || [];
-  const allTrackers = trackerAnalysis.trackers;
-  const thirdPartyCookies = cookieAnalysis.cookies.filter(c => c.isThirdParty);
+  const base = 0.5;
+  const advBonus = ec.advertisingTrackers * 1.8;
+  const allTrackerBonus = (ec.advertisingTrackers + ec.analyticsTrackers) * 0.3;
+  // Undisclosed sharing (trackers present but no third-party policy section) = high penalty
+  const undisclosedPenalty =
+    (ec.advertisingTrackers > 0 || ec.analyticsTrackers > 0) && silentSharing ? 2.0 : 0.0;
+  const thirdPartyCookieBonus = ec.thirdPartyCookies * 0.25;
 
-  // Cross-context or off-site enrichment signals
-  const crossContextTerms = ['profile', 'infer', 'combine', 'enrich', 'cross-site', 'cross-context', 'third-party data'];
-  const hasCrossContext = details.some(d => crossContextTerms.some(t => d.toLowerCase().includes(t)));
-
-  if (hasCrossContext) return 8.8;
-  if (allTrackers.length > 5 || thirdPartyCookies.length > 5) return 6.3;
-  if (allTrackers.length > 0 || details.length > 3) return 3.8;
-  return 1.0;
+  return clamp(base + advBonus + allTrackerBonus + undisclosedPenalty + thirdPartyCookieBonus);
 }
 
+/**
+ * CS — Collection Scope
+ * Higher score = broader collection
+ */
+function deriveCSScore(
+  ec: EvidenceBasis
+): number {
+  const base = 0.5;
+  const thirdPartyCookieBonus = ec.thirdPartyCookies * 0.6;
+  const trackerBonus = (ec.advertisingTrackers + ec.analyticsTrackers) * 0.35;
+  const piiBonus = ec.piiTermsFound * 0.35;
+  const sensitiveBonus = ec.sensitiveDataTermsFound * 0.5;
+
+  return clamp(base + thirdPartyCookieBonus + trackerBonus + piiBonus + sensitiveBonus);
+}
+
+/**
+ * RP — Retention Period
+ * Higher score = longer / more unclear retention
+ */
 function deriveRPScore(
-  structuredData: LLMAnalysisResult['structuredData'],
+  ec: EvidenceBasis,
   cookieAnalysis: CookieAnalysisResult
 ): number {
-  const section = structuredData?.retention;
-  const details = section?.details || [];
+  const maxDays = ec.maxCookieLifetimeDays;
 
-  // Calculate max cookie retention from crawl data (in days)
-  const maxCookieDays = cookieAnalysis.cookies.reduce((max, c) => {
-    if (!c.expires) return max;
-    const expiry = new Date(c.expires);
-    const days = Math.max(0, (expiry.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
-    return Math.max(max, days);
-  }, 0);
+  // Cookie lifetime overrides declared policy
+  let base: number;
+  if (maxDays > 365 * 2) base = 8.5;     // 2+ years
+  else if (maxDays > 365) base = 7.0;     // 1–2 years
+  else if (maxDays > 90) base = 5.5;      // 3–12 months
+  else if (maxDays > 30) base = 3.5;      // 1–3 months
+  else if (maxDays > 0) base = 2.0;       // <1 month
+  else base = 4.0;                         // Unknown / session
 
-  const indefiniteTerms = ['indefinitely', 'no expiry', 'permanent', 'unlimited', 'as long as'];
-  const multiYearTerms = ['years', 'annually', '2 year', '3 year', '5 year'];
+  // Text-based refinement
+  const hasIndefinite = ec.retentionPeriodsFound.some(
+    (r) => /indefinite|permanent|as long as|no expiry/.test(r.toLowerCase())
+  );
+  const hasExplicitPeriod = ec.retentionPeriodsFound.length > 0;
 
-  const hasIndefinite = details.some(d => indefiniteTerms.some(t => d.toLowerCase().includes(t)));
-  const hasMultiYear = details.some(d => multiYearTerms.some(t => d.toLowerCase().includes(t)));
+  if (hasIndefinite) base = Math.max(base, 8.0);
+  else if (!hasExplicitPeriod && ec.hasPrivacyPolicy) base = Math.max(base, 5.0);
 
-  // Runtime override: detected cookie lifetime overrides declared policy claim
-  if (maxCookieDays > 365) return 9.0;       // INDEFINITE
-  if (maxCookieDays > 90) return 6.5;        // MULTI_YEAR
-  if (hasIndefinite || section?.status === 'silent') return 8.0;
-  if (hasMultiYear) return 6.5;
-  if (section?.status === 'explicitly_denied') return 1.0; // Session-only, transient
-  if (section?.status === 'disclosed') return 3.5;
-  return 5.0;
+  return clamp(base);
 }
 
-function derivePLScore(
-  structuredData: LLMAnalysisResult['structuredData']
-): number {
-  const section = structuredData?.purpose;
-  const details = section?.details || [];
+/**
+ * PL — Purpose Limitation
+ * Higher score = vaguer / broader stated purposes
+ */
+function derivePLScore(ec: EvidenceBasis, silentPurpose: boolean): number {
+  if (silentPurpose) return clamp(8.5);
 
-  const vagueTerms = ['improve', 'various purposes', 'business purposes', 'as needed', 'at our discretion'];
-  const hasVague = details.some(d => vagueTerms.some(t => d.toLowerCase().includes(t)));
-
-  if (section?.status === 'silent') return 9.0;         // Unrestricted
-  if (hasVague || details.length > 5) return 6.5;       // Broad
-  if (details.length > 0 && !hasVague) return 3.5;      // Specific
-  if (section?.status === 'explicitly_denied') return 1.0;
-  return 5.0;
+  const base = 1.5;
+  const vagueBonus = ec.vaguePurposeTermsFound * 1.2;
+  return clamp(base + vagueBonus);
 }
 
-function deriveCMScore(
-  structuredData: LLMAnalysisResult['structuredData']
-): number {
-  // Inferred from user_rights and risks sections — no direct consent field in structuredData
-  const rightsSection = structuredData?.user_rights;
-  const risksSection = structuredData?.risks;
-  const risksDetails = risksSection?.details || [];
+/**
+ * CM — Consent Mechanism
+ * Higher score = less meaningful consent
+ */
+function deriveCMScore(ec: EvidenceBasis, silentRights: boolean): number {
+  if (silentRights && !ec.hasPrivacyPolicy) return clamp(8.0);
 
-  const forcedTerms = ['no opt-out', 'cannot opt out', 'consent required to use'];
-  const implicitTerms = ['by using', 'continued use', 'browsing means you agree'];
-  const hasForcedConsent = risksDetails.some(d => forcedTerms.some(t => d.toLowerCase().includes(t)));
-  const hasImplicit = risksDetails.some(d => implicitTerms.some(t => d.toLowerCase().includes(t)));
+  const base = 2.0;
+  // Advertising trackers indicate data processing that typically requires consent
+  const advPenalty = ec.advertisingTrackers * 1.5;
+  // Cookie policy presence lowers risk (consent mechanism exists)
+  const cookiePolicyBonus = ec.hasCookiePolicy ? -1.5 : 0.0;
 
-  if (hasForcedConsent) return 8.5;                       // Forced
-  if (hasImplicit) return 5.5;                            // Implicit
-  if (rightsSection?.status === 'disclosed') return 2.5; // Explicit general
-  if (rightsSection?.status === 'explicitly_denied') return 1.0;
-  return 5.5; // Unknown = implicit assumed
+  return clamp(base + advPenalty + cookiePolicyBonus);
 }
 
-function deriveURScore(
-  structuredData: LLMAnalysisResult['structuredData']
-): number {
-  const section = structuredData?.user_rights;
-  const details = section?.details || [];
+/**
+ * UR — User Rights
+ * Higher score = fewer user rights
+ */
+function deriveURScore(ec: EvidenceBasis, silentRights: boolean): number {
+  if (silentRights) return clamp(9.0);
 
-  const fullRightsTerms = ['access', 'delete', 'erasure', 'portability', 'rectify', 'correct', 'opt-out', 'withdraw'];
-  const limitedRightsTerms = ['contact us', 'may request', 'we may decline'];
-
-  const fullRightsCount = details.filter(d => fullRightsTerms.some(t => d.toLowerCase().includes(t))).length;
-  const isLimited = details.some(d => limitedRightsTerms.some(t => d.toLowerCase().includes(t)));
-
-  if (section?.status === 'silent' || section?.status === 'explicitly_denied') return 9.0;
-  if (fullRightsCount >= 3) return 1.0;  // Automated dashboard level
-  if (fullRightsCount >= 1 && !isLimited) return 3.5;
-  if (isLimited) return 6.5;
-  return 6.0;
+  // Each right term found lowers risk by 1.2 (max 8 rights → near 0)
+  const base = 9.5;
+  const rightsReduction = ec.userRightsFound * 1.2;
+  return clamp(base - rightsReduction);
 }
 
-function deriveSMScore(
-  structuredData: LLMAnalysisResult['structuredData'],
-  securityAnalysis: SecurityAnalysisResult
-): number {
-  const section = structuredData?.security;
-  const details = section?.details || [];
-  const missingHeaderCount = securityAnalysis.findings.filter(f => f.severity === 'Medium' || f.severity === 'High').length;
+/**
+ * SM — Security Measures
+ * Higher score = weaker / undisclosed security
+ */
+function deriveSMScore(ec: EvidenceBasis, silentSecurity: boolean): number {
+  if (silentSecurity && ec.missingSecurityHeaders.length > 4) return clamp(9.0);
 
-  const comprehensiveTerms = ['encryption', 'tls', 'ssl', 'iso 27001', 'soc 2', 'penetration test', 'audit'];
-  const genericTerms = ['industry standard', 'reasonable measures', 'appropriate safeguards'];
+  const base = 1.5;
+  const missingHeaderPenalty = ec.missingSecurityHeaders.length * 0.8;
+  const strongTermReduction = ec.securityStrongTermsFound * 1.2;
+  const silentPenalty = silentSecurity ? 3.0 : 0.0;
 
-  const hasComprehensive = details.some(d => comprehensiveTerms.some(t => d.toLowerCase().includes(t)));
-  const hasGeneric = details.some(d => genericTerms.some(t => d.toLowerCase().includes(t)));
-
-  if (section?.status === 'silent' || missingHeaderCount > 4) return 9.0; // Silent
-  if (!hasComprehensive && hasGeneric) return 6.5;                          // Generic
-  if (hasComprehensive && missingHeaderCount <= 2) return 1.0;             // Comprehensive
-  return 3.5;
+  return clamp(base + missingHeaderPenalty + silentPenalty - strongTermReduction);
 }
 
-function deriveRCScore(
-  structuredData: LLMAnalysisResult['structuredData']
-): number {
-  const allSections = [
-    structuredData?.data_collected,
-    structuredData?.purpose,
-    structuredData?.third_party_sharing,
-    structuredData?.user_rights,
-    structuredData?.retention,
-    structuredData?.security,
-  ];
+/**
+ * RC — Regulatory Compliance
+ * Higher score = less regulatory alignment
+ */
+function deriveRCScore(ec: EvidenceBasis, silentSections: string[]): number {
+  const base = 1.0;
+  const silentPenalty = silentSections.length * 1.4;
+  // Policy word count is a rough proxy for coverage
+  const wordCountReduction = ec.policyWordCount > 2000 ? 1.5 : ec.policyWordCount > 500 ? 0.5 : 0.0;
 
-  const disclosedCount = allSections.filter(s => s?.status === 'disclosed').length;
-  const silentCount = allSections.filter(s => s?.status === 'silent').length;
-
-  // More silent sections = less regulatory alignment
-  if (silentCount >= 4) return 8.5;  // Non-compliant
-  if (silentCount >= 2) return 5.5;  // Incomplete
-  if (disclosedCount >= 5) return 0.5; // Global alignment
-  return 2.5;
+  return clamp(base + silentPenalty - wordCountReduction);
 }
 
-function deriveTRScore(
-  structuredData: LLMAnalysisResult['structuredData'],
-  llmResult: LLMAnalysisResult
-): number {
-  // Transparency is approximated by how much evidence the LLM could actually find
-  const allSections = [
-    structuredData?.data_collected,
-    structuredData?.purpose,
-    structuredData?.third_party_sharing,
-    structuredData?.user_rights,
-  ];
+/**
+ * TR — Transparency
+ * Higher score = less transparent
+ */
+function deriveTRScore(ec: EvidenceBasis, silentSections: string[]): number {
+  if (!ec.hasPrivacyPolicy) return clamp(9.5);
 
-  const avgEvidenceQuotes = allSections.reduce((sum, s) => sum + (s?.evidence_quotes?.length || 0), 0) / allSections.length;
-  const totalFindings = llmResult.findings.length;
+  // Evidence quote counts (from structuredData evidence_quotes)
+  const base = 9.0;
+  const wordCountReduction = Math.min(4.0, (ec.policyWordCount / 500));
+  const pageBonus = Math.min(2.0, ec.policyPagesAnalyzed.length * 0.5);
+  const silentPenalty = silentSections.length * 0.5;
 
-  if (avgEvidenceQuotes === 0 && totalFindings === 0) return 9.0; // Obfuscated
-  if (avgEvidenceQuotes < 1) return 6.5;                          // Dense legalese
-  if (avgEvidenceQuotes >= 2) return 1.0;                         // Plain language
-  return 3.5;
+  return clamp(base - wordCountReduction - pageBonus + silentPenalty);
 }
 
-// ─── Main Risk Engine ─────────────────────────────────────────────────────────
+// ─── Findings builders ────────────────────────────────────────────────────────
+
+function buildAlgorithmicFindings(
+  ec: EvidenceBasis,
+  securityAnalysis: SecurityAnalysisResult,
+  trackerAnalysis: TrackerAnalysisResult,
+  policyResult: PolicyAnalysisResult
+): RiskReportResult['findings'] {
+  const findings: RiskReportResult['findings'] = [];
+
+  // Missing privacy policy — most critical
+  if (!ec.hasPrivacyPolicy) {
+    findings.push({
+      category: 'Privacy Policy',
+      severity: 'Critical',
+      title: 'No privacy policy found',
+      evidence: 'Discovery engine could not locate a privacy policy page.',
+      recommendation: 'Publish a comprehensive privacy policy accessible from the homepage footer.',
+    });
+  }
+
+  // Missing cookie policy but cookies exist
+  if (!ec.hasCookiePolicy && ec.firstPartyCookies + ec.thirdPartyCookies > 3) {
+    findings.push({
+      category: 'Cookie Policy',
+      severity: 'High',
+      title: 'No cookie policy despite cookie usage',
+      evidence: `${ec.firstPartyCookies + ec.thirdPartyCookies} cookies detected without a dedicated cookie policy.`,
+      recommendation: 'Publish a cookie policy listing all cookies, their purpose and lifetime.',
+    });
+  }
+
+  // Advertising trackers
+  for (const tracker of trackerAnalysis.trackers.filter((t) => t.type === 'advertising')) {
+    findings.push({
+      category: 'Trackers',
+      severity: 'High',
+      title: `${tracker.name} advertising tracker detected`,
+      evidence: tracker.evidence || tracker.risk || `${tracker.name} network request observed.`,
+      recommendation: `Ensure ${tracker.name} is disclosed in your privacy and cookie policies and obtain valid user consent before loading.`,
+    });
+  }
+
+  // Analytics trackers (only if > 2)
+  const analyticsTrackers = trackerAnalysis.trackers.filter((t) => t.type === 'analytics');
+  if (analyticsTrackers.length > 2) {
+    findings.push({
+      category: 'Trackers',
+      severity: 'Medium',
+      title: `${analyticsTrackers.length} analytics trackers detected`,
+      evidence: analyticsTrackers.map((t) => t.name).join(', '),
+      recommendation: 'Disclose all analytics tools in the privacy/cookie policy and offer opt-out.',
+    });
+  } else {
+    for (const tracker of analyticsTrackers) {
+      findings.push({
+        category: 'Trackers',
+        severity: 'Low',
+        title: `${tracker.name} analytics detected`,
+        evidence: tracker.evidence || tracker.risk || '',
+        recommendation: `Disclose ${tracker.name} in your cookie policy.`,
+      });
+    }
+  }
+
+  // Silent sections
+  for (const section of policyResult.structuredData
+    ? Object.entries(policyResult.structuredData)
+        .filter(([, v]) => v.status === 'silent')
+        .map(([k]) => k)
+    : []) {
+    const sectionLabels: Record<string, string> = {
+      data_collected: 'Data Collection',
+      third_party_sharing: 'Third-Party Sharing',
+      retention: 'Data Retention',
+      user_rights: 'User Rights',
+      security: 'Security Measures',
+      purpose: 'Data Purpose',
+    };
+    if (!sectionLabels[section]) continue;
+    findings.push({
+      category: 'Policy Coverage',
+      severity: section === 'user_rights' || section === 'third_party_sharing' ? 'High' : 'Medium',
+      title: `${sectionLabels[section]} not addressed in policy`,
+      evidence: `The policy does not mention or describe ${sectionLabels[section].toLowerCase()}.`,
+      recommendation: `Add a dedicated ${sectionLabels[section]} section to the privacy policy.`,
+    });
+  }
+
+  // Missing security headers
+  for (const finding of securityAnalysis.findings) {
+    if (!findings.some((f) => f.title === finding.title)) {
+      findings.push({
+        category: 'Security',
+        severity: finding.severity,
+        title: finding.title,
+        evidence: finding.evidence,
+        recommendation: finding.recommendation,
+      });
+    }
+  }
+
+  // Long cookie lifetime
+  if (ec.maxCookieLifetimeDays > 365) {
+    findings.push({
+      category: 'Cookies',
+      severity: 'Medium',
+      title: 'Cookies with excessive lifetime detected',
+      evidence: `Longest-lived cookie expires in ${Math.round(ec.maxCookieLifetimeDays)} days.`,
+      recommendation: 'Limit cookie lifetimes to the minimum necessary and disclose retention periods.',
+    });
+  }
+
+  // Third-party cookies without disclosure
+  if (ec.thirdPartyCookies > 0 && !ec.hasCookiePolicy) {
+    findings.push({
+      category: 'Cookies',
+      severity: 'High',
+      title: `${ec.thirdPartyCookies} undisclosed third-party cookies`,
+      evidence: `${ec.thirdPartyCookies} third-party cookies set without a cookie policy in place.`,
+      recommendation: 'Obtain cookie consent and disclose all third-party cookies.',
+    });
+  }
+
+  // Sensitive data terms without clear disclosure
+  if (ec.sensitiveDataTermsFound > 0) {
+    findings.push({
+      category: 'Data Sensitivity',
+      severity: 'High',
+      title: 'Sensitive personal data referenced in policy',
+      evidence: `Policy mentions ${ec.sensitiveDataTermsFound} category/categories of sensitive data.`,
+      recommendation: 'Ensure legal basis for processing sensitive data and provide explicit notice to users.',
+    });
+  }
+
+  // Sort: Critical → High → Medium → Low → Info
+  const severityOrder: Record<string, number> = {
+    Critical: 0, CRITICAL: 0,
+    High: 1, HIGH: 1,
+    Medium: 2, MEDIUM: 2,
+    Low: 3, LOW: 3,
+    Info: 4, INFO: 4,
+  };
+  findings.sort((a, b) => (severityOrder[a.severity] ?? 5) - (severityOrder[b.severity] ?? 5));
+
+  return findings.slice(0, 50);
+}
+
+// ─── Rule-based summary (no LLM) ─────────────────────────────────────────────
+function buildAlgorithmicSummary(
+  domain: string,
+  overallScore: number,
+  overallRisk: RiskLevel,
+  ec: EvidenceBasis,
+  findingCount: number
+): string {
+  const riskLabel = { CRITICAL: 'critical', HIGH: 'high', MEDIUM: 'moderate', LOW: 'low' }[overallRisk];
+  const policyStatus = ec.hasPrivacyPolicy
+    ? `A privacy policy was found (${ec.policyWordCount} words).`
+    : 'No privacy policy was detected.';
+  const trackerStatement =
+    ec.advertisingTrackers > 0
+      ? `${ec.advertisingTrackers} advertising tracker(s) and ${ec.analyticsTrackers} analytics tracker(s) were detected.`
+      : ec.analyticsTrackers > 0
+        ? `${ec.analyticsTrackers} analytics tracker(s) were detected; no advertising trackers found.`
+        : 'No third-party trackers were detected.';
+
+  return `${domain} received a ${riskLabel} privacy risk score of ${overallScore}/100. ${policyStatus} ${trackerStatement} ${findingCount} issue(s) identified across cookies, security headers, and policy coverage.`;
+}
+
+// ─── Main Risk Engine ──────────────────────────────────────────────────────────
 
 export class RiskEngine {
   computeReport(
-    llmResult: LLMAnalysisResult,
+    policyResult: PolicyAnalysisResult,
     cookieAnalysis: CookieAnalysisResult,
     trackerAnalysis: TrackerAnalysisResult,
     securityAnalysis: SecurityAnalysisResult,
-    hasPrivacyPolicy: boolean
+    domain: string,
+    llmSummary?: string
   ): RiskReportResult {
-    const sd = llmResult.structuredData;
 
-    // ── Step 1: Derive all 10 sub-scores from LLM extractions + crawl data ──
-    const scores: PolicySubScores = {
-      DS: deriveDSScore(sd, trackerAnalysis),
-      TS: deriveTSScore(sd, trackerAnalysis),
-      CS: deriveCSScore(sd, trackerAnalysis, cookieAnalysis),
-      RP: deriveRPScore(sd, cookieAnalysis),
-      PL: derivePLScore(sd),
-      CM: deriveCMScore(sd),
-      UR: deriveURScore(sd),
-      SM: deriveSMScore(sd, securityAnalysis),
-      RC: deriveRCScore(sd),
-      TR: deriveTRScore(sd, llmResult),
+    // ── Build EvidenceBasis from all crawl + policy data ──────────────────────
+    const maxCookieLifetimeDays = cookieAnalysis.cookies.reduce((max, c) => {
+      if (!c.expires) return max;
+      const expiry = new Date(c.expires);
+      if (isNaN(expiry.getTime())) return max;
+      const days = Math.max(0, (expiry.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+      return Math.max(max, days);
+    }, 0);
+
+    const missingSecurityHeaders = securityAnalysis.findings
+      .filter((f) => f.title.startsWith('Missing'))
+      .map((f) => f.title.replace('Missing ', '').replace(' header', ''));
+
+    const silentSections = Object.entries(policyResult.structuredData)
+      .filter(([, v]) => v.status === 'silent')
+      .map(([k]) => k);
+
+    const evidenceBasis: EvidenceBasis = {
+      advertisingTrackers: trackerAnalysis.trackers.filter((t) => t.type === 'advertising').length,
+      analyticsTrackers: trackerAnalysis.trackers.filter((t) => t.type === 'analytics').length,
+      thirdPartyCookies: cookieAnalysis.cookies.filter((c) => c.isThirdParty).length,
+      firstPartyCookies: cookieAnalysis.cookies.filter((c) => !c.isThirdParty).length,
+      maxCookieLifetimeDays,
+      missingSecurityHeaders,
+      sensitiveDataTermsFound: policyResult.evidenceCounts.sensitiveTermCount,
+      piiTermsFound: policyResult.evidenceCounts.piiTermCount,
+      userRightsFound: policyResult.evidenceCounts.userRightsCount,
+      securityStrongTermsFound: policyResult.evidenceCounts.securityStrongTermCount,
+      vaguePurposeTermsFound: policyResult.evidenceCounts.vaguePurposeTermCount,
+      silentSections,
+      policyPagesAnalyzed: policyResult.evidenceCounts.policyPagesAnalyzed,
+      retentionPeriodsFound: policyResult.evidenceCounts.retentionPeriodsFound,
+      hasPrivacyPolicy: policyResult.hasPrivacyPolicy,
+      hasCookiePolicy: policyResult.hasCookiePolicy,
+      policyWordCount: policyResult.policyWordCount,
     };
 
-    // If no privacy policy was found at all — elevate all critical dimensions
-    if (!hasPrivacyPolicy) {
-      scores.TR = Math.max(scores.TR, 9.0);
-      scores.RC = Math.max(scores.RC, 8.5);
-      scores.UR = Math.max(scores.UR, 8.0);
-    }
+    const sd = policyResult.structuredData;
 
-    // ── Step 2: Weighted sum R = 10 × μ × Σ(wᵢ × Vᵢ) ─────────────────────
+    // ── Derive all 10 sub-scores (smooth linear formulas) ─────────────────────
+    const scores: PolicySubScores = {
+      DS: deriveDSScore(evidenceBasis, trackerAnalysis),
+      TS: deriveTSScore(evidenceBasis, trackerAnalysis, sd.third_party_sharing.status === 'silent'),
+      CS: deriveCSScore(evidenceBasis),
+      RP: deriveRPScore(evidenceBasis, cookieAnalysis),
+      PL: derivePLScore(evidenceBasis, sd.purpose.status === 'silent'),
+      CM: deriveCMScore(evidenceBasis, sd.user_rights.status === 'silent'),
+      UR: deriveURScore(evidenceBasis, sd.user_rights.status === 'silent'),
+      SM: deriveSMScore(evidenceBasis, sd.security.status === 'silent'),
+      RC: deriveRCScore(evidenceBasis, silentSections),
+      TR: deriveTRScore(evidenceBasis, silentSections),
+    };
+
+    // ── Weighted sum ──────────────────────────────────────────────────────────
     let weightedSum = 0.0;
     for (const key of Object.keys(VARIABLE_WEIGHTS) as Array<keyof PolicySubScores>) {
       weightedSum += VARIABLE_WEIGHTS[key] * scores[key];
     }
 
-    // ── Step 3: Amplification multiplier μ (PDF Section 3.3) ─────────────────
-    // 25% non-linear surge when high data sensitivity AND high third-party sharing co-occur
+    // ── Interaction multiplier μ (only when both DS≥8 AND TS≥7) ──────────────
     const interactionMultiplierApplied = scores.DS >= 8.0 && scores.TS >= 7.0;
-    const mu = interactionMultiplierApplied ? 1.25 : 1.00;
+    const mu = interactionMultiplierApplied ? 1.25 : 1.0;
 
-    // ── Step 4: Final score R = min(100, 10 × μ × weightedSum) ───────────────
+    // ── Final score R = min(100, 10 × μ × weightedSum) ───────────────────────
     const rawScore = 10.0 * mu * weightedSum;
     const overallScore = Math.min(100.0, Math.round(rawScore * 10) / 10);
 
-    // ── Step 5: Risk Level Classification Matrix (PDF Table 2) ───────────────
+    // ── Risk level classification ─────────────────────────────────────────────
     let overallRisk: RiskLevel;
     if (overallScore >= 75.0) overallRisk = 'CRITICAL';
     else if (overallScore >= 50.0) overallRisk = 'HIGH';
     else if (overallScore >= 25.0) overallRisk = 'MEDIUM';
     else overallRisk = 'LOW';
 
-    // ── Step 6: Build findings from LLM + crawl data ─────────────────────────
-    const findings = [...llmResult.findings];
-
-    // Add crawl-derived findings
-    for (const tracker of trackerAnalysis.trackers) {
-      if (!findings.some(f => f.title.includes(tracker.name))) {
-        findings.push({
-          category: 'Trackers',
-          severity: tracker.type === 'advertising' ? 'High' : 'Medium',
-          title: `${tracker.name} tracking detected`,
-          evidence: tracker.evidence || tracker.risk || '',
-          recommendation: `Ensure ${tracker.name} is disclosed in privacy and cookie policies`,
-        });
-      }
-    }
-
-    for (const f of securityAnalysis.findings) {
-      if (!findings.some(e => e.title === f.title)) {
-        findings.push({
-          category: 'Security',
-          severity: f.severity,
-          title: f.title,
-          evidence: f.evidence,
-          recommendation: f.recommendation,
-        });
-      }
-    }
+    // ── Build findings from algorithmic analysis ──────────────────────────────
+    const findings = buildAlgorithmicFindings(
+      evidenceBasis,
+      securityAnalysis,
+      trackerAnalysis,
+      policyResult
+    );
 
     if (interactionMultiplierApplied) {
       findings.push({
         category: 'Scoring Note',
         severity: 'Info',
         title: 'Compounding risk multiplier applied (μ = 1.25)',
-        evidence: `High data sensitivity (DS=${scores.DS}) combined with high third-party sharing (TS=${scores.TS}) triggered a 25% non-linear risk amplification per the PDF scoring framework.`,
-        recommendation: 'Reduce data sensitivity exposure or limit third-party data sharing.',
+        evidence: `High data sensitivity (DS=${scores.DS.toFixed(1)}) combined with high third-party sharing (TS=${scores.TS.toFixed(1)}) triggered a 25% non-linear risk amplification.`,
+        recommendation: 'Reduce sensitive data collection or limit third-party data sharing.',
       });
     }
 
-    if (!hasPrivacyPolicy) {
-      findings.unshift({
-        category: 'Privacy Policy',
-        severity: 'Critical',
-        title: 'No privacy policy found',
-        evidence: 'Discovery engine could not locate a privacy policy page',
-        recommendation: 'Publish a comprehensive privacy policy accessible from the homepage footer',
-      });
-    }
+    // ── Summary (use LLM summary if provided, else rule-based) ───────────────
+    const summary =
+      llmSummary ||
+      buildAlgorithmicSummary(domain, overallScore, overallRisk, evidenceBasis, findings.length);
 
-    // ── Step 7: Sort findings by severity ─────────────────────────────────────
-    const severityOrder: Record<string, number> = {
-      Critical: 0, CRITICAL: 0,
-      High: 1, HIGH: 1,
-      Medium: 2, MEDIUM: 2,
-      Low: 3, LOW: 3,
-      Info: 4, INFO: 4,
-    };
-    findings.sort((a, b) => (severityOrder[a.severity] ?? 5) - (severityOrder[b.severity] ?? 5));
-
-    // ── Step 8: Legacy score map for UI / DB compatibility ────────────────────
-    // Maps the PDF sub-scores back to the existing DB schema field names
-    // (inverted: PDF scores are risk 0–10; legacy scores are quality 0–100)
+    // ── Legacy score map for DB/UI compatibility (inverted: risk→quality) ─────
     const legacyScores: Record<string, number> = {
       privacyTransparency: Math.round((1 - scores.TR / 10) * 100),
       cookieCompliance:    Math.round((1 - scores.RP / 10) * 100),
@@ -400,16 +528,15 @@ export class RiskEngine {
       overallScore,
       scores,
       legacyScores,
-      findings: findings.slice(0, 50),
-      summary: llmResult.summary,
+      evidenceBasis,
+      findings,
+      summary,
       interactionMultiplierApplied,
     };
   }
 
   getCategoryRisk(score: number): { level: RiskLevel; label: string; color: string } {
-    // Score here is a PDF sub-score (0–10, where 10 = highest risk)
-    // Convert to risk level thresholds proportionally
-    const riskScore = score * 10; // scale to 0–100
+    const riskScore = score * 10;
     let level: RiskLevel;
     if (riskScore >= 75) level = 'CRITICAL';
     else if (riskScore >= 50) level = 'HIGH';

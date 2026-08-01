@@ -637,7 +637,7 @@ export class LLMAnalyzer {
         const completion = await client.chat.completions.create({
           model: config.GROQ_ANALYSIS_MODEL,
           messages: currentMessages as any,
-          temperature: 0.3,
+          temperature: 0,
           max_tokens: 2048,
           response_format: { type: 'json_object' },
         });
@@ -847,6 +847,54 @@ Please note:
       message: `I'm here to help you understand the privacy risks for ${input.domain}. Based on our scan, we found ${input.cookies.length} cookies and ${input.trackers.length} trackers. Let me know if you would like me to trigger a fresh scan!`,
       triggerRescan: false
     };
+  }
+  /**
+   * Generates an optional human-readable 2-3 sentence summary narrative.
+   * This is purely cosmetic — it is NOT used in scoring.
+   * Falls back gracefully if no API key is configured.
+   */
+  async generateSummary(
+    overallScore: number,
+    overallRisk: string,
+    domain: string,
+    advertisingTrackers: number,
+    analyticsTrackers: number,
+    thirdPartyCookies: number,
+    silentSections: string[],
+    hasPrivacyPolicy: boolean,
+    findingCount: number
+  ): Promise<string | null> {
+    const client = getClient();
+    if (!client) return null;
+
+    const context = `
+Site: ${domain}
+Risk Score: ${overallScore}/100 (${overallRisk})
+Privacy Policy Found: ${hasPrivacyPolicy}
+Advertising Trackers: ${advertisingTrackers}
+Analytics Trackers: ${analyticsTrackers}
+Third-Party Cookies: ${thirdPartyCookies}
+Policy Sections Missing: ${silentSections.join(', ') || 'none'}
+Total Findings: ${findingCount}
+`.trim();
+
+    const systemMsg = `You are a privacy analyst writing a 2-3 sentence plain-language executive summary of a website privacy risk assessment. Be factual and specific. Do not mention technical terms like algorithms, LLMs, or RAG. Do not repeat numbers from the input — synthesize them into natural language. Return only the summary text, no headers, no bullet points.`;
+
+    try {
+      const completion = await client.chat.completions.create({
+        model: config.GROQ_MODEL,
+        messages: [
+          { role: 'system', content: systemMsg },
+          { role: 'user', content: context },
+        ],
+        temperature: 0,
+        max_tokens: 200,
+      });
+      return completion.choices[0]?.message?.content?.trim() || null;
+    } catch (err) {
+      logger.warn({ err }, 'generateSummary failed, falling back to rule-based summary');
+      return null;
+    }
   }
 }
 

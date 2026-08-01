@@ -126,6 +126,27 @@ export interface LLMAnalysisResult {
   cookieExplanations?: Record<string, { description: string; confidence: number }>;
 }
 
+export interface EvidenceBasis {
+  advertisingTrackers: number;
+  analyticsTrackers: number;
+  thirdPartyCookies: number;
+  firstPartyCookies: number;
+  maxCookieLifetimeDays: number;
+  missingSecurityHeaders: string[];
+  sensitiveDataTermsFound: number;
+  piiTermsFound: number;
+  userRightsFound: number;
+  securityStrongTermsFound: number;
+  vaguePurposeTermsFound: number;
+  silentSections: string[];
+  policyPagesAnalyzed: string[];
+  retentionPeriodsFound: string[];
+  hasPrivacyPolicy: boolean;
+  hasCookiePolicy: boolean;
+  policyWordCount: number;
+}
+
+
 export interface ScanJobData {
   scanId: string;
   url: string;

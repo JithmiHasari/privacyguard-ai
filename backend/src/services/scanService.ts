@@ -6,6 +6,7 @@ import { trackerDetector } from './crawler/trackerDetector.js';
 import { technologyDetector } from './technologyDetector/technologyDetector.js';
 import { securityAnalyzer } from './crawler/securityAnalyzer.js';
 import { llmAnalyzer } from './llm/llmAnalyzer.js';
+import { policyAnalyzer } from './policyAnalyzer/policyAnalyzer.js';
 import { riskEngine } from './riskEngine/riskEngine.js';
 import { extractDomain, hashContent, normalizeUrl } from '../utils/helpers.js';
 import { logger } from '../utils/logger.js';
@@ -156,9 +157,9 @@ export class ScanService {
         });
       }
 
-      await this.updateProgress(scanId, ScanStatus.GENERATING_REPORT, 80, 'Generating AI risk assessment...');
+      await this.updateProgress(scanId, ScanStatus.GENERATING_REPORT, 80, 'Analyzing policy structure...');
 
-      // Phase 4: LLM Analysis
+      // Phase 4: Deterministic policy analysis (no LLM for scoring)
       const policyContents = pageResults
         .filter((r) => {
           const pageInfo = discoveredPages.find((p) => p.url === r.url);
@@ -170,34 +171,39 @@ export class ScanService {
           content: r.content,
         }));
 
-      const hasPrivacyPolicy = policyContents.some((p) => p.type.includes('privacy'));
+      // Algorithmic structured data extraction — deterministic, reproducible
+      const policyResult = policyAnalyzer.analyze(policyContents);
 
-      const llmResult = await llmAnalyzer.analyze({
-        policyContents,
-        cookies: cookieAnalysis.cookies,
-        trackers: trackerAnalysis.trackers,
-        technologies,
-        securityHeaders,
+      // Phase 5: Algorithmic risk scoring
+      await this.updateProgress(scanId, ScanStatus.GENERATING_REPORT, 88, 'Computing risk scores...');
+
+      // Optional: LLM summary (cosmetic only — not used in scoring)
+      const llmSummary = await llmAnalyzer.generateSummary(
+        0, // placeholder, filled after scoring
+        'calculating',
         domain,
-      });
-
-      // Give unknown cookie names a focused Gemini lookup so the Cookies
-      // report contains name-specific descriptions instead of generic text.
-      const geminiCookieExplanations = await llmAnalyzer.explainCookies(cookieAnalysis.cookies, domain);
-      llmResult.cookieExplanations = {
-        ...llmResult.cookieExplanations,
-        ...geminiCookieExplanations,
-      };
+        trackerAnalysis.trackers.filter(t => t.type === 'advertising').length,
+        trackerAnalysis.trackers.filter(t => t.type === 'analytics').length,
+        cookieAnalysis.cookies.filter(c => c.isThirdParty).length,
+        policyResult.evidenceCounts.policyPagesAnalyzed,
+        policyResult.hasPrivacyPolicy,
+        0
+      ).catch(() => null);
 
       const report = riskEngine.computeReport(
-        llmResult,
+        policyResult,
         cookieAnalysis,
         trackerAnalysis,
         securityAnalysisResult,
-        hasPrivacyPolicy
+        domain,
+        llmSummary ?? undefined
       );
 
-      // --- NEW RAG AND CONSISTENCY ---
+      // Optional LLM cookie explanations (cosmetic, not scored)
+      const geminiCookieExplanations = await llmAnalyzer.explainCookies(cookieAnalysis.cookies, domain)
+        .catch(() => ({}));
+
+      // RAG-based narrative (also cosmetic)
       const { generateRiskScore } = await import('./rag/riskScorer.js');
       const { analyzeConsistency } = await import('./consistency/consistencyAnalyzer.js');
 
@@ -212,22 +218,12 @@ export class ScanService {
         tracker_count: trackerAnalysis.trackers.length,
         third_party_domain_count: trackerAnalysis.trackers.filter(t => t.type !== 'first-party').length,
         third_party_domains: [...new Set(trackerAnalysis.trackers.map(t => t.domain))],
-        storage_keys: allStorageKeys 
-      };
-      
-      const defaultSection = { status: 'silent' as const, details: [], evidence_quotes: [] };
-      const structuredDataForRAG = (llmResult as any).structuredData || {
-        data_collected: defaultSection,
-        purpose: defaultSection,
-        third_party_sharing: defaultSection,
-        user_rights: defaultSection,
-        retention: defaultSection,
-        security: defaultSection,
-        risks: defaultSection
+        storage_keys: allStorageKeys
       };
 
-      const ragReport = await generateRiskScore(structuredDataForRAG);
-      const consistencyReport = await analyzeConsistency(structuredDataForRAG, behaviorData);
+      const ragReport = await generateRiskScore(policyResult.structuredData).catch(() => ({ narrative: null }));
+      const consistencyReport = await analyzeConsistency(policyResult.structuredData, behaviorData)
+        .catch(() => ({ consistency_score: 100, inconsistencies: [] }));
 
       // Save risk report
       const severityMap: Record<string, FindingSeverity> = {
@@ -255,18 +251,18 @@ export class ScanService {
           scanId,
           overallRisk: riskLevelMap[report.overallRisk] || RiskLevel.MEDIUM,
           overallScore: report.overallScore,
-          // Use legacy-mapped scores (0–100 quality scale) for DB/UI compatibility
           scores: report.legacyScores as object,
           securityHeaders: securityHeaders as object[],
           sslInfo: securityAnalysisResult.ssl as object,
-          // Embed PDF sub-scores alongside LLM analysis for full transparency
           llmAnalysis: {
-            ...(llmResult as object),
+            structuredData: policyResult.structuredData as unknown as object,
+            evidenceBasis: report.evidenceBasis as unknown as object,
             pdfSubScores: report.scores as unknown as object,
+            cookieExplanations: geminiCookieExplanations as unknown as object,
             interactionMultiplierApplied: report.interactionMultiplierApplied,
           },
           summary: report.summary,
-          ragNarrative: ragReport.narrative,
+          ragNarrative: ragReport.narrative ?? report.summary,
           consistencyScore: consistencyReport.consistency_score,
           inconsistencies: consistencyReport.inconsistencies as object[],
           findings: {
