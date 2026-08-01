@@ -1,0 +1,39 @@
+{
+  "site_id": "site_spaceylon_com",
+  "domain": "spaceylon.com",
+  "data_collected": {
+    "status": "disclosed",
+    "details": "Browsing/technical data (IP, URL, geolocation, browser/OS, referral, navigation) even without registering; registration data (name, addresses, email, phone, card, DOB, gender, password); subscription/newsletter preferences",
+    "agreement": true
+  },
+  "purpose": {
+    "status": "disclosed",
+    "details": "Site administration/personalization, order fulfillment, invoicing/payment collection, non-marketing communications, requested notifications, marketing/newsletters (consent-based), providing third parties non-identifying statistics",
+    "agreement": true
+  },
+  "third_party_sharing": {
+    "status": "disclosed",
+    "details": "Employees/agents/suppliers/subcontractors as necessary; payment processor 2checkout.com; disclosure for legal compliance, legal proceedings, fraud/credit-risk defense, business sale; advertisers/payment providers may set own cookies",
+    "agreement": true
+  },
+  "user_rights": {
+    "status": "disclosed",
+    "details": "Opt out of marketing processing anytime by email; explicit 30-day data deletion request process (Section 13)",
+    "agreement": true
+  },
+  "retention": {
+    "status": "silent",
+    "details": "No general default retention duration specified; only the 30-day deletion-on-request commitment is stated, with legal exceptions (e.g., payment records)",
+    "agreement": true
+  },
+  "security": {
+    "status": "disclosed",
+    "details": "Reasonable technical/organizational precautions; explicitly acknowledges internet transmission is inherently insecure and cannot be guaranteed",
+    "agreement": true
+  },
+  "risks": {
+    "status": "disclosed",
+    "details": "International transfer to countries without equivalent data protection laws; user-submitted content published publicly and uncontrollable once online; third-party ad tracking across the web via cookies",
+    "agreement": true
+  }
+}

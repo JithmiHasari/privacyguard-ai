@@ -1,0 +1,80 @@
+{
+  "id": "site_Temu",
+  "url": "https://www.temu.com",
+  "scanId": "eda46162-6cc7-4ad7-9920-53eda2a0c18c",
+  "fetchedAt": "2026-07-30T13:57:54.098Z",
+  "structuredData": {
+    "risks": {
+      "status": "disclosed",
+      "details": [
+        "No privacy policy found"
+      ],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "disclosed",
+      "details": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "x-xss-protection"
+      ],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "disclosed",
+      "details": [
+        "region",
+        "language",
+        "currency",
+        "api_uid",
+        "__cf_bm"
+      ],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 65,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 35,
+    "dataCollection": 62,
+    "thirdPartyRisk": 60,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 35,
+    "privacyTransparency": 10,
+    "internationalTransfer": 15
+  },
+  "consistency": {
+    "score": 100,
+    "inconsistencies": []
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 61,
+    "summary": "Privacy assessment for temu.com: 1 findings identified. No privacy policy detected. 0 trackers and 5 cookies detected.",
+    "scanDate": "2026-07-30T13:57:30.991Z"
+  }
+}

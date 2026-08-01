@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "PrivacyGuard AI Scan",
+  "description": "Trigger a privacy policy scan of the current page and view results in the dashboard.",
+  "version": "1.0",
+  "permissions": ["activeTab", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon.png",
+      "48": "icons/icon.png",
+      "128": "icons/icon.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon.png",
+    "48": "icons/icon.png",
+    "128": "icons/icon.png"
+  }
+}

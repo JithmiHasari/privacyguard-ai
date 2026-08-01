@@ -1,0 +1,34 @@
+{
+  "id": "site_ikman_lk",
+  "annotator": "master_ground_truth",
+  "categories": {
+    "data_collected": {
+      "present": true,
+      "notes": "Email, contact info, financial info (service-dependent), computer sign-on data, page-view stats, traffic data, IP address, standard web log data"
+    },
+    "purpose": {
+      "present": true,
+      "notes": "Provide services, resolve disputes, collect fees, troubleshoot, encourage safe trading, enforce policies, personalize experience, measure interest, improve services, send marketing/promotional offers"
+    },
+    "third_party_sharing": {
+      "present": true,
+      "notes": "Shares phone/email with sellers user contacted; uses ad-tech/analytics partners (AppNexus, Facebook, Google, Open X, PubMatic, PubNub, Sendgrid, WebEngage); shares usage data with social media/advertising/analytics partners; Google Analytics remarketing with third-party vendors"
+    },
+    "user_rights": {
+      "present": true,
+      "notes": "Can request review/removal of data via support email; unsubscribe from marketing emails; opt out of Google Analytics Display Advertising via Ads Preferences Manager; decline cookies via browser settings"
+    },
+    "retention": {
+      "present": false,
+      "notes": "No specific retention period stated; only describes an on-request deletion process, not a defined storage duration"
+    },
+    "security": {
+      "present": true,
+      "notes": "General security measures: encryption, passwords, physical security; no specifics on standards/certifications"
+    },
+    "risks": {
+      "present": true,
+      "notes": "User forfeits privacy rights if violating terms/laws; broad sharing with 8 third-party ad/analytics vendors; contact info shared directly with sellers; indefinite retention risk due to no stated limit; cross-site tracking via Google remarketing"
+    }
+  }
+}

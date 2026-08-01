@@ -1,0 +1,81 @@
+{
+  "id": "site_pinterest_com",
+  "url": "https://www.pinterest.com",
+  "scanId": "e76e000c-b7ee-4629-9252-8c6d7dc2dee1",
+  "fetchedAt": "2026-07-30T14:01:47.754Z",
+  "structuredData": {
+    "risks": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 10,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 35,
+    "dataCollection": 62,
+    "thirdPartyRisk": 15,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 35,
+    "privacyTransparency": 10,
+    "internationalTransfer": 15
+  },
+  "consistency": {
+    "score": 0,
+    "inconsistencies": [
+      {
+        "type": "undisclosed_cookies",
+        "severity": "HIGH",
+        "description": "The website sets essential, authentication, and analytics cookies, but the privacy policy is completely silent regarding cookie usage and data collection."
+      },
+      {
+        "type": "undisclosed_third_parties",
+        "severity": "HIGH",
+        "description": "The website contacts 5 third-party domains, yet the privacy policy provides no disclosures regarding third-party data sharing or network requests."
+      },
+      {
+        "type": "undisclosed_trackers",
+        "severity": "HIGH",
+        "description": "The website loads 5 known tracker scripts/beacons without any mention of tracking, analytics, or behavioral monitoring in its privacy policy."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "CRITICAL",
+    "overallScore": 94,
+    "summary": "Pinterest maintains a detailed and transparent privacy policy with comprehensive disclosures regarding user rights, data usage, and international transfers. However, compliance risk is elevated by extensive third-party advertising tracking (Meta Pixel, Google DoubleClick/AdSense) and the presence of an insecure routing cookie. Implementing missing HTTP security headers and enforcing consent controls for ad trackers will strengthen overall compliance.",
+    "scanDate": "2026-07-30T14:00:58.736Z"
+  }
+}

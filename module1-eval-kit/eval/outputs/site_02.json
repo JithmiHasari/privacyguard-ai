@@ -1,0 +1,69 @@
+{
+  "id": "site_02",
+  "url": "https://another-example.com",
+  "scanId": "97913fb8-cc79-4e85-8e8a-b236a244eb43",
+  "fetchedAt": "2026-07-29T11:32:07.418Z",
+  "structuredData": {
+    "risks": {
+      "status": "disclosed",
+      "details": [
+        "Missing standard HTTP security headers including HSTS and CSP"
+      ],
+      "evidence_quotes": [
+        "Missing security headers: content-security-policy, strict-transport-security, x-frame-options, x-content-type-options, referrer-policy, permissions-policy"
+      ]
+    },
+    "purpose": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 10,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 20,
+    "dataCollection": 90,
+    "thirdPartyRisk": 60,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 20,
+    "privacyTransparency": 10,
+    "internationalTransfer": 15
+  },
+  "consistency": {
+    "score": 100,
+    "inconsistencies": []
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 59,
+    "summary": "another-example.com uses no detected cookies or third-party trackers, resulting in optimal cookie compliance and third-party risk scores. However, the site presents high risk due to missing security headers (such as HSTS and CSP) and a lack of accessible privacy policy disclosures. Implementing core HTTP security headers and publishing a transparent privacy policy will significantly improve compliance and user security.",
+    "scanDate": "2026-07-29T11:32:03.264Z"
+  }
+}

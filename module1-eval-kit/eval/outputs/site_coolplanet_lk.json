@@ -1,0 +1,107 @@
+{
+  "id": "site_coolplanet_lk",
+  "url": "https://www.coolplanet.lk",
+  "scanId": "7f2f8e89-6118-43a9-b839-c906b6736dca",
+  "fetchedAt": "2026-07-30T05:31:12.086Z",
+  "structuredData": {
+    "risks": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "disclosed",
+      "details": [
+        "Provide services",
+        "Market products and services",
+        "Improve website functionality"
+      ],
+      "evidence_quotes": [
+        "We use your personal information for a variety of business purposes, including to provide our Services, for administrative purposes, and to market our products and Services.",
+        "We use pixel tags or cookies that enable us to deliver relevant content to you via various advertising channels, such as Facebook and Google."
+      ]
+    },
+    "security": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "disclosed",
+      "details": [
+        "Cookies",
+        "IP addresses",
+        "Device information"
+      ],
+      "evidence_quotes": [
+        "We use cookies to optimize your experience on our Site and to provide our services.",
+        "We collect certain information about your device, your interaction with the Site, and information necessary to process your purchases."
+      ]
+    },
+    "third_party_sharing": {
+      "status": "disclosed",
+      "details": [
+        "Google Tag Manager",
+        "Meta Pixel",
+        "Google DoubleClick"
+      ],
+      "evidence_quotes": [
+        "We share your Personal Information with service providers to help us provide our services and fulfill our contracts with you.",
+        "We use third-party services, such as Google Tag Manager, Meta Pixel, and Google DoubleClick, to deliver targeted advertisements and improve website functionality."
+      ]
+    }
+  },
+  "scores": {
+    "security": 10,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 10,
+    "dataCollection": 62,
+    "thirdPartyRisk": 15,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 10,
+    "privacyTransparency": 65,
+    "internationalTransfer": 45
+  },
+  "consistency": {
+    "score": 60,
+    "inconsistencies": [
+      {
+        "type": "undisclosed_third_parties",
+        "severity": "HIGH",
+        "description": "The site contacted 3 third-party domain(s) (www.googletagmanager.com, connect.facebook.net, stats.g.doubleclick.net) but the privacy policy disclosures do not mention third-party data sharing."
+      },
+      {
+        "type": "undisclosed_storage",
+        "severity": "LOW",
+        "description": "The site wrote 14 key(s) to browser storage (localStorage/sessionStorage) but the policy does not mention this."
+      },
+      {
+        "type": "undisclosed_cookies",
+        "severity": "MEDIUM",
+        "description": "The site set 14 cookie(s) but the policy only mentions 'Cookies' without specifying the number."
+      },
+      {
+        "type": "semantic_inconsistency",
+        "severity": "HIGH",
+        "description": "The policy explicitly promises no tracking, yet trackers are loaded."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "CRITICAL",
+    "overallScore": 88,
+    "summary": "The website has a high overall risk due to insecure cookies, third-party trackers, and missing security headers. The website collects personal information, including cookies and IP addresses, and shares it with third-party services. The website also uses analytics and advertising cookies. However, the website does not have a clear data retention policy, and the user rights are not explicitly stated. The website does not have a children's privacy policy, but it is not applicable as the website does not appear to be directed towards children.",
+    "scanDate": "2026-07-30T05:31:06.373Z"
+  }
+}

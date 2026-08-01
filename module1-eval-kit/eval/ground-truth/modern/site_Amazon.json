@@ -1,0 +1,39 @@
+{
+  "site_id": "site_Amazon",
+  "domain": "Amazon",
+  "data_collected": {
+    "status": "disclosed",
+    "details": "Info you give (identity, payment, purchase, browsing, voice/images, contacts), automatic info (IP, device, location, browsing/purchase history, content interaction), info from other sources (carriers, co-branded merchants, credit bureaus)",
+    "agreement": true
+  },
+  "purpose": {
+    "status": "disclosed",
+    "details": "Order processing/delivery, service improvement, ML/AI model development (including generative AI), personalization/recommendations, voice/image services, legal compliance, communication, interest-based advertising, fraud/credit-risk prevention",
+    "agreement": true
+  },
+  "third_party_sharing": {
+    "status": "disclosed",
+    "details": "Third-party sellers/app/skill providers for transactions; third-party service providers (fulfillment, marketing, payment); business transfers (M&A); legal/protection disclosures; ad companies via non-identifying advertising identifiers",
+    "agreement": true
+  },
+  "user_rights": {
+    "status": "disclosed",
+    "details": "Access/update info in account, opt out of marketing emails/notifications, adjust ad preferences, manage cookies, sign out to avoid linking browsing to account, request access/deletion under applicable law",
+    "agreement": true
+  },
+  "retention": {
+    "status": "silent",
+    "details": "No explicit retention duration stated in the provided text; mentions keeping 'a copy of the prior version' when info is updated, but no defined deletion timeline",
+    "agreement": true
+  },
+  "security": {
+    "status": "disclosed",
+    "details": "Encryption during transmission, PCI DSS for card data, physical/electronic/procedural safeguards, identity verification before disclosure, user-controlled device security features",
+    "agreement": true
+  },
+  "risks": {
+    "status": "disclosed",
+    "details": "Extensive automatic collection incl. voice/image data; use of personal data to train generative AI; ad-identifier sharing (de-identified but still profiling-capable); cross-border DPF transfers; credit-bureau-based risk scoring",
+    "agreement": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "site_id": "site_ikman_lk",
+  "domain": "ikman.lk",
+  "data_collected": {
+    "status": "disclosed",
+    "details": "Email, contact info, financial info (service-dependent), computer sign-on data, page-view stats, traffic data, IP address, standard web log data",
+    "agreement": true
+  },
+  "purpose": {
+    "status": "disclosed",
+    "details": "Provide services, resolve disputes, collect fees, troubleshoot, encourage safe trading, enforce policies, personalize experience, measure interest, improve services, send marketing/promotional offers",
+    "agreement": true
+  },
+  "third_party_sharing": {
+    "status": "disclosed",
+    "details": "Shares phone/email with sellers user contacted; uses ad-tech/analytics partners (AppNexus, Facebook, Google, Open X, PubMatic, PubNub, Sendgrid, WebEngage); shares usage data with social media/advertising/analytics partners; Google Analytics remarketing with third-party vendors",
+    "agreement": true
+  },
+  "user_rights": {
+    "status": "disclosed",
+    "details": "Can request review/removal of data via support email; unsubscribe from marketing emails; opt out of Google Analytics Display Advertising via Ads Preferences Manager; decline cookies via browser settings",
+    "agreement": true
+  },
+  "retention": {
+    "status": "silent",
+    "details": "No specific retention period stated; only describes an on-request deletion process, not a defined storage duration",
+    "agreement": true
+  },
+  "security": {
+    "status": "disclosed",
+    "details": "General security measures: encryption, passwords, physical security; no specifics on standards/certifications",
+    "agreement": true
+  },
+  "risks": {
+    "status": "disclosed",
+    "details": "User forfeits privacy rights if violating terms/laws; broad sharing with 8 third-party ad/analytics vendors; contact info shared directly with sellers; indefinite retention risk due to no stated limit; cross-site tracking via Google remarketing",
+    "agreement": true
+  }
+}

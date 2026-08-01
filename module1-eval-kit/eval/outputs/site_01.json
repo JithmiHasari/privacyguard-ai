@@ -1,0 +1,79 @@
+{
+  "id": "site_01",
+  "url": "https://example.com",
+  "scanId": "f0bc071a-5ba2-4b00-98c0-3eac5adc8d48",
+  "fetchedAt": "2026-07-29T11:31:40.645Z",
+  "structuredData": {
+    "risks": {
+      "status": "disclosed",
+      "details": [
+        "Missing HTTP security headers increase vulnerability to XSS, clickjacking, and MIME-type sniffing"
+      ],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "silent",
+      "details": [
+        "Missing HTTP security headers detected during technical inspection"
+      ],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "silent",
+      "details": [
+        "No explicit data collection disclosed or detected via client-side scripts"
+      ],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "explicitly_denied",
+      "details": [
+        "No third-party trackers or cookies detected on the site"
+      ],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 10,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 20,
+    "dataCollection": 90,
+    "thirdPartyRisk": 95,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 20,
+    "privacyTransparency": 10,
+    "internationalTransfer": 15
+  },
+  "consistency": {
+    "score": 100,
+    "inconsistencies": [
+      {
+        "type": "Security Claims",
+        "severity": "MEDIUM",
+        "description": "Missing HTTP security headers detected during technical inspection"
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 56,
+    "summary": "The analyzed website sets no cookies and uses no third-party tracking scripts, resulting in excellent tracker and cookie privacy compliance. However, significant security vulnerabilities exist due to the absence of key HTTP security headers such as CSP, HSTS, and X-Frame-Options. Implementing these essential headers is recommended to protect site visitors from common web attacks.",
+    "scanDate": "2026-07-29T11:31:35.393Z"
+  }
+}

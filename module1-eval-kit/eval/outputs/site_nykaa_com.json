@@ -1,0 +1,65 @@
+{
+  "id": "site_nykaa_com",
+  "url": "https://www.nykaa.com",
+  "scanId": "18137b40-cd60-40ec-b712-e60b7d4475e3",
+  "fetchedAt": "2026-07-30T05:42:09.370Z",
+  "structuredData": {
+    "risks": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 10,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 20,
+    "dataCollection": 90,
+    "thirdPartyRisk": 60,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 20,
+    "privacyTransparency": 10,
+    "internationalTransfer": 15
+  },
+  "consistency": {
+    "score": 100,
+    "inconsistencies": []
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 59,
+    "summary": "The website nykaa.com has a low overall risk score due to the absence of cookies and trackers. However, it lacks essential security headers, which poses a critical risk to the website's security.",
+    "scanDate": "2026-07-30T05:42:04.497Z"
+  }
+}

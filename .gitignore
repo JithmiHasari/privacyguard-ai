@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+*.log
+runtime-logs/
+dist/
+.env
+.env.local
+.DS_Store

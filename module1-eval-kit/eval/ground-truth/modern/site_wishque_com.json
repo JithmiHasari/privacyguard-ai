@@ -1,0 +1,39 @@
+{
+  "site_id": "site_wishque_com",
+  "domain": "wishque.com",
+  "data_collected": {
+    "status": "disclosed",
+    "details": "Name, address, email (from purchases); IP address automatically collected while browsing",
+    "agreement": true
+  },
+  "purpose": {
+    "status": "disclosed",
+    "details": "Complete purchase/delivery transactions; email marketing only with permission",
+    "agreement": true
+  },
+  "third_party_sharing": {
+    "status": "disclosed",
+    "details": "Payment gateways (eWAY, Sampath, PayPal); other third-party service providers only to extent necessary; disclosed if required by law or ToS violation",
+    "agreement": true
+  },
+  "user_rights": {
+    "status": "disclosed",
+    "details": "Opt-in/opt-out consent for marketing; withdraw consent anytime by email; access/correct/amend/delete info via contact; explicit 30-day data deletion request process",
+    "agreement": true
+  },
+  "retention": {
+    "status": "silent",
+    "details": "No general default retention period stated; only the 30-day deletion timeframe applies to explicit user requests, and legally required records (e.g. payment) are kept regardless",
+    "agreement": true
+  },
+  "security": {
+    "status": "disclosed",
+    "details": "Reasonable precautions and industry best practices; EV SSL certificate; no storage of credit card info; encrypted (SSL) communication with payment gateways",
+    "agreement": true
+  },
+  "risks": {
+    "status": "disclosed",
+    "details": "Cross-border processing via foreign payment gateways (e.g., US Patriot Act exposure); no control once redirected to third-party sites; policy last updated 2016 — likely outdated",
+    "agreement": true
+  }
+}

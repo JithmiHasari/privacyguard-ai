@@ -1,0 +1,141 @@
+{
+  "id": "site_odel_lk",
+  "url": "https://odel.lk",
+  "scanId": "e6405f39-83a5-4d53-a904-b258fa613bff",
+  "fetchedAt": "2026-07-30T05:45:20.903Z",
+  "structuredData": {
+    "risks": {
+      "status": "disclosed",
+      "details": [
+        "Broad authorization given to franchisors and associates to market and sell products directly or indirectly",
+        "Separate unsubscribe mechanisms required for email and SMS marketing",
+        "Explicit disclaimer of responsibility for third-party privacy practices or external site links"
+      ],
+      "evidence_quotes": [
+        "You further authorize the franchisor or associate to use this information to sell products to you, directly or indirectly.",
+        "Kindly note that unsubscribing from one medium does not automatically lead to un-subscription from the other.",
+        "Please be aware that we are not responsible for the privacy practices or content of those third parties or other sites, nor for any third party to whom we transfer your data in accordance with our Privacy Policy."
+      ]
+    },
+    "purpose": {
+      "status": "disclosed",
+      "details": [
+        "Processing purchases, order delivery, and customer service claims",
+        "Managing site administration, account features, and user authorization",
+        "Fraud detection, credit checks, and site security enforcement",
+        "Sending marketing communications via email and SMS",
+        "Sharing with franchisors and associates for direct and indirect selling"
+      ],
+      "evidence_quotes": [
+        "We collect, store and process your data for processing your purchase on the Site and any possible later claims, and to provide you with our services.",
+        "We may also use your data in order to manage the Site, collect payment from you, enable you to subsequently use parts of the Site, detect any fraud or Site abuses...",
+        "You further authorize the franchisor or associate to use this information to sell products to you, directly or indirectly."
+      ]
+    },
+    "security": {
+      "status": "disclosed",
+      "details": [
+        "Authorized payment services integration",
+        "Credit check and fraud prevention policies aligned with payment providers"
+      ],
+      "evidence_quotes": [
+        "We use standard and authorized payment services and our Credit Check and Fraud Prevention policies are aligned to these companies."
+      ]
+    },
+    "retention": {
+      "status": "disclosed",
+      "details": [
+        "Order details stored ongoingly for user account access without defined time limits or statutory schedules"
+      ],
+      "evidence_quotes": [
+        "Your actual order details may be stored with us and you may access this information by logging into your account on the Site."
+      ]
+    },
+    "user_rights": {
+      "status": "disclosed",
+      "details": [
+        "Access saved order details via account login",
+        "Unsubscribe from marketing emails via embedded link",
+        "Opt out of SMS updates via designated unsubscribe process",
+        "Duty to update accurate personal information"
+      ],
+      "evidence_quotes": [
+        "Your actual order details may be stored with us and you may access this information by logging into your account on the Site.",
+        "If you would prefer not to receive any of this additional information as detailed in this paragraph (or any part of it) please click the “unsubscribe” link in any email that we send to you or follow the un-subscription process as detailed in the SMS."
+      ]
+    },
+    "data_collected": {
+      "status": "disclosed",
+      "details": [
+        "Title, name, gender",
+        "Email address, postal address, delivery address",
+        "Telephone number, mobile number, fax number",
+        "Payment details, payment card details, bank account details",
+        "Order details and transaction history",
+        "IP address and user identifiers via cookies"
+      ],
+      "evidence_quotes": [
+        "We may collect your title, name, gender, email address, postal address, delivery address (if different), telephone number, mobile number, fax number, payment details, payment card details or bank account details.",
+        "Cookies can be used to recognize your Internet Protocol address, saving you time while you are on, or want to enter, the Site."
+      ]
+    },
+    "third_party_sharing": {
+      "status": "disclosed",
+      "details": [
+        "Delivery couriers and logistics suppliers",
+        "Franchisors and business associates",
+        "Corporate group companies, agents, and subcontractors",
+        "Payment gateways (HSBC Global Pay, Nations Trust Bank)",
+        "Marketing, analytics, and fraud prevention providers"
+      ],
+      "evidence_quotes": [
+        "We may pass your name and address on to a third party in order to make delivery of the product to you (for example to our courier or supplier).",
+        "We may also share your data with our franchisor or associates.",
+        "Payments that you make through the Site will be processed through HSBC Global Pay (VISA and MASTER) Nations Trust Bank (AMEX)."
+      ]
+    }
+  },
+  "scores": {
+    "security": 65,
+    "userRights": 65,
+    "aiDataUsage": 80,
+    "dataRetention": 10,
+    "dataCollection": 62,
+    "thirdPartyRisk": 15,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 10,
+    "privacyTransparency": 90,
+    "internationalTransfer": 95
+  },
+  "consistency": {
+    "score": 60,
+    "inconsistencies": [
+      {
+        "type": "undisclosed_third_parties",
+        "severity": "HIGH",
+        "description": "The site contacted 5 third-party domain(s) (www.googletagmanager.com, connect.facebook.net, www.google-analytics.com, ad.doubleclick.net, static.hotjar.com) but the privacy policy disclosures do not mention third-party data sharing."
+      },
+      {
+        "type": "excessive_trackers",
+        "severity": "MEDIUM",
+        "description": "The policy discloses tracking, but 5 distinct tracker(s) were detected — unusually high for most websites."
+      },
+      {
+        "type": "undisclosed_storage",
+        "severity": "LOW",
+        "description": "The site wrote 5 key(s) to browser storage (localStorage/sessionStorage) but the policy does not mention this."
+      },
+      {
+        "type": "inconsistent_security_claim",
+        "severity": "MEDIUM",
+        "description": "The policy claims to use authorized payment services integration and credit check and fraud prevention policies aligned with payment providers, but the site uses HSBC Global Pay, Nations Trust Bank, and other third-party services for payment processing."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 66,
+    "summary": "Odel.lk presents significant privacy and security risks primarily due to critical server hardening gaps and non-secure cookie handling across its e-commerce platform. While the policy transparently details transactional data collection and payment processing partners, it lacks explicit data subject rights, defined retention schedules, and cookie opt-in controls for embedded tracking scripts like Hotjar and Meta Pixel. Furthermore, 14 of 16 cookies, including main session identifiers, lack the Secure flag.",
+    "scanDate": "2026-07-30T05:45:15.581Z"
+  }
+}

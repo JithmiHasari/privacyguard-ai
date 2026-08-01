@@ -1,0 +1,39 @@
+{
+  "site_id": "site_pinterest_com",
+  "domain": "pinterest.com",
+  "data_collected": {
+    "status": "disclosed",
+    "details": "Account info (name, email, birthday, gender, country, interests, language, optional race/ethnicity); content (Pins, photos, messages); precise location (opt-in); support communications; synced contacts; device/log data; cookies; behavioral inferences (e.g., interests); third-party-sourced ad/partner data",
+    "agreement": true
+  },
+  "purpose": {
+    "status": "disclosed",
+    "details": "Identify users, content/board recommendations (on/off-site behavior), community building/friend suggestions, visual search, opt-in location-based customization, notifications, safety/spam enforcement, age verification via facial estimation and ID matching, legal claims, analytics/research, ML/generative-AI model training (e.g., body-type technology), aggregation/de-identification, personalized advertising on and off platform",
+    "agreement": true
+  },
+  "third_party_sharing": {
+    "status": "disclosed",
+    "details": "At user's direction (linked accounts); ad partners via cookie IDs/IP/hashed email (e.g., Facebook Ads, Google Marketing Platform); vendors/processors; law enforcement/government/researchers; corporate family; business transferees",
+    "agreement": true
+  },
+  "user_rights": {
+    "status": "disclosed",
+    "details": "Access (portable format), correction, deletion/account closure, opt-out of targeted advertising/sharing/sale (US state laws), consent withdrawal, Global Privacy Control signal respected (opted-in US states), non-discrimination, appeal process, EEA/UK/Swiss DPO contact",
+    "agreement": true
+  },
+  "retention": {
+    "status": "disclosed",
+    "details": "Retained only as long as needed to provide the service and fulfill policy purposes; removed or depersonalized once no longer needed for legal/regulatory reasons — no fixed duration",
+    "agreement": true
+  },
+  "security": {
+    "status": "silent",
+    "details": "No dedicated security-measures section in the provided text (e.g., no mention of encryption standards, PCI compliance, or specific safeguards)",
+    "agreement": true
+  },
+  "risks": {
+    "status": "disclosed",
+    "details": "Facial age-estimation matched against government ID; training generative-AI/ML models on user-posted content; extensive named ad-partner data sharing via hashed identifiers; broad location inference even without precise sharing; DNT/GPC honored only for opted-in US states, not globally; cross-border transfer to the US and other countries",
+    "agreement": true
+  }
+}

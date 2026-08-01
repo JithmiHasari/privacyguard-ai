@@ -1,0 +1,39 @@
+{
+  "site_id": "site_Temu",
+  "domain": "Temu",
+  "data_collected": {
+    "status": "disclosed",
+    "details": "Account/profile (phone/email, third-party login profile data), purchase/order/payment/shipping data, customer support chat history, user-generated content, promotion participation, third-party-sourced data (fraud scoring, ad partners, payment processors), automatic device/usage/location/cookie data",
+    "agreement": true
+  },
+  "purpose": {
+    "status": "disclosed",
+    "details": "Account creation/security, order processing/delivery, service optimization, personalization, customer communication/support, contests/promotions, marketing, interest-based advertising (DAA principles), fraud prevention, legal compliance",
+    "agreement": true
+  },
+  "third_party_sharing": {
+    "status": "disclosed",
+    "details": "Affiliates/subsidiaries, service providers (hosting/IT/support/delivery/marketing/fraud/security/analytics), payment processors, ad/analytics partners, user-designated third parties, business/marketing partners, professional advisers/authorities/regulators, business transferees, merchandise partners (limited data), other users (profile visibility)",
+    "agreement": true
+  },
+  "user_rights": {
+    "status": "disclosed",
+    "details": "Access/delete/correct data, delete account in settings, opt out of marketing (email/SMS/push), manage cookies via browser; explicitly does NOT honor Do Not Track signals",
+    "agreement": true
+  },
+  "retention": {
+    "status": "disclosed",
+    "details": "Retained as long as necessary for stated purposes, legal/accounting/reporting requirements, or fraud prevention; factor-based, no fixed period given",
+    "agreement": true
+  },
+  "security": {
+    "status": "disclosed",
+    "details": "Technical/organizational safeguards, PCI-DSS for card data; explicitly acknowledges 'security risk is inherent in all internet technologies'",
+    "agreement": true
+  },
+  "risks": {
+    "status": "disclosed",
+    "details": "Explicit non-compliance with Do Not Track; cross-border cloud storage across multiple jurisdictions; broad ad/analytics third-party sharing; merchandise-partner chat data sharing; fraud-scoring data from external providers",
+    "agreement": true
+  }
+}

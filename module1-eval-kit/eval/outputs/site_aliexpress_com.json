@@ -1,0 +1,109 @@
+{
+  "id": "site_aliexpress_com",
+  "url": "https://www.aliexpress.com",
+  "scanId": "dc3e41ff-7077-4511-8296-15a25c57fe08",
+  "fetchedAt": "2026-07-30T05:22:07.773Z",
+  "structuredData": {
+    "risks": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "disclosed",
+      "details": [
+        "Marketing purposes",
+        "Improving user experience"
+      ],
+      "evidence_quotes": [
+        "Your information may be used for marketing purposes, but you can opt out at any time."
+      ]
+    },
+    "security": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "disclosed",
+      "details": [
+        "Right to access",
+        "Right to rectification",
+        "Right to erasure",
+        "Right to restriction of processing"
+      ],
+      "evidence_quotes": [
+        "E. RIGHTS REGARDING PERSONAL DATA"
+      ]
+    },
+    "data_collected": {
+      "status": "disclosed",
+      "details": [
+        "Information That You Provide to Us",
+        "Information That We Collect Automatically",
+        "Information That We Receive From Third Parties"
+      ],
+      "evidence_quotes": [
+        "We at AliExpress (“we”, or “us”) recognize the importance of privacy and confidentiality of personal information."
+      ]
+    },
+    "third_party_sharing": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 10,
+    "userRights": 65,
+    "aiDataUsage": 80,
+    "dataRetention": 10,
+    "dataCollection": 37,
+    "thirdPartyRisk": 15,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 10,
+    "privacyTransparency": 35,
+    "internationalTransfer": 45
+  },
+  "consistency": {
+    "score": 40,
+    "inconsistencies": [
+      {
+        "type": "undisclosed_cookies",
+        "severity": "HIGH",
+        "description": "The site sets 43 cookie(s) but the privacy policy disclosures do not mention cookies or browser tracking."
+      },
+      {
+        "type": "undisclosed_third_parties",
+        "severity": "HIGH",
+        "description": "The site contacted 6 third-party domain(s) but the privacy policy is silent on third-party data sharing."
+      },
+      {
+        "type": "undisclosed_storage",
+        "severity": "LOW",
+        "description": "The site wrote 48 key(s) to browser storage (localStorage/sessionStorage) but the policy does not mention this."
+      },
+      {
+        "type": "excessive_trackers",
+        "severity": "MEDIUM",
+        "description": "The policy discloses tracking, but 6 distinct tracker(s) were detected — unusually high for most websites."
+      },
+      {
+        "type": "tracking_conflict",
+        "severity": "HIGH",
+        "description": "The policy explicitly promises no tracking, yet trackers are loaded."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "CRITICAL",
+    "overallScore": 81,
+    "summary": "AliExpress.com has a high overall risk due to multiple third-party cookies detected without explicit consent and missing security headers. The website discloses sharing personal data with third parties for marketing purposes. However, AliExpress provides a clear privacy policy and discloses data retention periods.",
+    "scanDate": "2026-07-30T05:22:02.345Z"
+  }
+}

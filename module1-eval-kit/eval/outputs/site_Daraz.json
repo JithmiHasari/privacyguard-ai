@@ -1,0 +1,71 @@
+{
+  "id": "site_Daraz",
+  "url": "https://www.daraz.com",
+  "scanId": "2a9bc7d9-85d1-4a36-9c3c-080fd6d64432",
+  "fetchedAt": "2026-07-30T13:53:54.446Z",
+  "structuredData": {
+    "risks": {
+      "status": "disclosed",
+      "details": [
+        "No privacy policy found",
+        "Multiple security headers missing"
+      ],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "disclosed",
+      "details": [
+        "Google Tag Manager",
+        "Google Analytics"
+      ],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 10,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 20,
+    "dataCollection": 62,
+    "thirdPartyRisk": 65,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 20,
+    "privacyTransparency": 10,
+    "internationalTransfer": 15
+  },
+  "consistency": {
+    "score": 100,
+    "inconsistencies": []
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 62,
+    "summary": "Privacy assessment for daraz.com: 2 findings identified. No privacy policy detected. 2 trackers and 0 cookies detected.",
+    "scanDate": "2026-07-30T13:53:46.740Z"
+  }
+}

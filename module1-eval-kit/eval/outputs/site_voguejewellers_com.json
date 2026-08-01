@@ -1,0 +1,119 @@
+{
+  "id": "site_voguejewellers_com",
+  "url": "https://www.voguejewellers.com",
+  "scanId": "e9993f27-cfda-4136-a090-6c8ef79830d0",
+  "fetchedAt": "2026-07-30T03:30:14.058Z",
+  "structuredData": {
+    "risks": {
+      "status": "disclosed",
+      "details": [
+        "vague retention language",
+        "broad data-sharing consent"
+      ],
+      "evidence_quotes": [
+        "By using our website, you consent to the collection, storage and usage of any information provided to us. Any changes to our privacy policy will be posted on this page, so that you will always be informed of our current policies."
+      ]
+    },
+    "purpose": {
+      "status": "disclosed",
+      "details": [
+        "respond to requests",
+        "contact users via mail, email, or phone",
+        "inform users of new products, services, or promotions"
+      ],
+      "evidence_quotes": [
+        "We may use this information to respond to your requests, or to contact you via mail, e-mail or phone to inform you of new products, services or promotions we may offer."
+      ]
+    },
+    "security": {
+      "status": "disclosed",
+      "details": [
+        "HTTPS",
+        "secure personnel",
+        "devices to maintain integrity of information"
+      ],
+      "evidence_quotes": [
+        "While no data transmissions over the Internet can be 100% secure, we strive to protect your personal information. Vogue Jewellers has taken steps to safeguard information collected online."
+      ]
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "disclosed",
+      "details": [
+        "access to personal information",
+        "request deletion of personal information"
+      ],
+      "evidence_quotes": [
+        "Any information provided to us to facilitate our operations or any contact with customer service personnel from Vogue Jewellers (Pvt) Ltd is always kept confidential."
+      ]
+    },
+    "data_collected": {
+      "status": "disclosed",
+      "details": [
+        "name",
+        "address",
+        "email address",
+        "telephone number"
+      ],
+      "evidence_quotes": [
+        "In order to respond to your questions, fulfill your requests or manage your accounts, it will be necessary to ask for personal information such as your name, address, e-mail address and telephone number."
+      ]
+    },
+    "third_party_sharing": {
+      "status": "disclosed",
+      "details": [
+        "third-party technical services"
+      ],
+      "evidence_quotes": [
+        "Vogue Jewellers allows access to database information by third parties providing technical services, but only to the extent that access to the information will allow the third parties concerned to provide you with such services."
+      ]
+    }
+  },
+  "scores": {
+    "security": 65,
+    "userRights": 65,
+    "aiDataUsage": 80,
+    "dataRetention": 10,
+    "dataCollection": 62,
+    "thirdPartyRisk": 65,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 10,
+    "privacyTransparency": 65,
+    "internationalTransfer": 95
+  },
+  "consistency": {
+    "score": 60,
+    "inconsistencies": [
+      {
+        "type": "undisclosed_cookies",
+        "severity": "HIGH",
+        "description": "The site sets 10 cookie(s) but the privacy policy disclosures do not mention cookies or browser tracking."
+      },
+      {
+        "type": "undisclosed_trackers",
+        "severity": "HIGH",
+        "description": "The site loaded 2 known tracker script(s) / beacon(s) but the privacy policy disclosures do not cover analytics or advertising tracking."
+      },
+      {
+        "type": "insecure_cookies_vs_policy",
+        "severity": "MEDIUM",
+        "description": "The policy claims strong security measures, yet 9 cookie(s) are missing the Secure and/or HttpOnly flags, making them accessible via JavaScript or plain HTTP."
+      },
+      {
+        "type": "undisclosed_storage",
+        "severity": "LOW",
+        "description": "The site wrote 1 key(s) to browser storage (localStorage/sessionStorage) but the policy does not mention this."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "MEDIUM",
+    "overallScore": 42,
+    "summary": "Vogue Jewellers' privacy policy is incomplete and lacks transparency. The website uses 10 cookies, but only 2 are secure. The policy also allows for third-party data sharing without user consent. Additionally, several security headers are missing, leaving the website vulnerable to common web attacks.",
+    "scanDate": "2026-07-30T03:30:10.472Z"
+  }
+}

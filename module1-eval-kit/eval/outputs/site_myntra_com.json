@@ -1,0 +1,71 @@
+{
+  "id": "site_myntra_com",
+  "url": "https://www.myntra.com",
+  "scanId": "0a4ccf0e-ccda-42ad-9333-e52a93612d1c",
+  "fetchedAt": "2026-07-30T05:41:43.446Z",
+  "structuredData": {
+    "risks": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 10,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 20,
+    "dataCollection": 90,
+    "thirdPartyRisk": 60,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 20,
+    "privacyTransparency": 10,
+    "internationalTransfer": 15
+  },
+  "consistency": {
+    "score": 100,
+    "inconsistencies": [
+      {
+        "type": "LOW",
+        "severity": "LOW",
+        "description": "No cookies or trackers were observed, but the policy does not explicitly state this."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 59,
+    "summary": "This website has a low overall risk for privacy and security. However, it is missing several security headers, which is a critical risk that needs to be addressed.",
+    "scanDate": "2026-07-30T05:41:37.542Z"
+  }
+}

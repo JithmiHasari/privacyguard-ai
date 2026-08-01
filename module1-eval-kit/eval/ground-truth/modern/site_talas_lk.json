@@ -1,0 +1,39 @@
+{
+  "site_id": "site_talas_lk",
+  "domain": "talas.lk",
+  "data_collected": {
+    "status": "disclosed",
+    "details": "Site usage data (pages viewed, resources accessed, traffic/location/communication data); voluntarily provided registration/purchase info; info shared via any communication with them",
+    "agreement": true
+  },
+  "purpose": {
+    "status": "disclosed",
+    "details": "Provide requested services/info about products; send info on other potentially interesting products (consent-based); notify of site/service changes; share similar-product info to past purchasers",
+    "agreement": true
+  },
+  "third_party_sharing": {
+    "status": "disclosed",
+    "details": "Transfers to third parties as necessary for site operation; selected third parties for marketing only with prior consent (withdrawable); advertiser cookies outside their control",
+    "agreement": true
+  },
+  "user_rights": {
+    "status": "silent",
+    "details": "No dedicated section on access, correction, or deletion rights; only consent withdrawal for third-party marketing sharing is explicitly mentioned",
+    "agreement": true
+  },
+  "retention": {
+    "status": "silent",
+    "details": "No retention period or data-lifecycle policy stated anywhere in the document",
+    "agreement": true
+  },
+  "security": {
+    "status": "disclosed",
+    "details": "Reasonable steps for secure storage/processing; explicitly states internet transmission is not totally secure and cannot be guaranteed",
+    "agreement": true
+  },
+  "risks": {
+    "status": "disclosed",
+    "details": "No stated retention period; no formal user rights/access process; advertiser cookies outside their control; combined with lack of specificity throughout the policy",
+    "agreement": true
+  }
+}

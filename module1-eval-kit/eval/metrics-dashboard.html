@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation Metrics Dashboard</title>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 2rem;
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, var(--bg-color));
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+            color: #e2e8f0;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .full-width .chart-container {
+            height: 400px;
+        }
+
+        /* KPI Row */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0.5rem 0;
+        }
+
+        .kpi-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Confusion Matrix Styles */
+        .matrix-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 1rem 0;
+        }
+
+        .matrix-table {
+            border-collapse: collapse;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .matrix-table th, .matrix-table td {
+            padding: 1rem;
+            border: 1px solid var(--glass-border);
+            width: 120px;
+            height: 80px;
+        }
+
+        .matrix-table th {
+            font-weight: 600;
+            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.5);
+            font-size: 0.9rem;
+        }
+
+        .matrix-cell {
+            font-size: 1.8rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .matrix-cell.tp { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .matrix-cell.tn { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .matrix-cell.fp { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
+        .matrix-cell.fn { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
+
+        .cell-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .matrix-axes-label-top {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .matrix-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .matrix-axes-label-left {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-right: 1rem;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Evaluation Metrics Dashboard</h1>
+        <p>Comprehensive academic matrices and charts for performance validation</p>
+    </div>
+
+    <!-- KPI Highlights -->
+    <div class="kpi-row">
+        <div class="kpi-card">
+            <div class="kpi-label">Macro Precision (Extraction)</div>
+            <div class="kpi-value">90.5%</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Precision (Tracker Detection)</div>
+            <div class="kpi-value">100%</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Scan Success Rate</div>
+            <div class="kpi-value">90.0%</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Avg Latency</div>
+            <div class="kpi-value">71.3s</div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        
+        <!-- Stage 1: Clause Extraction -->
+        <div class="glass-card full-width">
+            <div class="card-header">
+                <h2 class="card-title">Stage 1: Clause Extraction Accuracy (Module 1)</h2>
+            </div>
+            <div class="chart-container">
+                <canvas id="extractionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Academic Confusion Matrices -->
+        <div class="glass-card">
+            <div class="card-header">
+                <h2 class="card-title">Confusion Matrix: Clause Extraction (Aggregated)</h2>
+            </div>
+            <div class="matrix-container">
+                <div class="matrix-axes-label-top">Ground Truth (Actual)</div>
+                <div class="matrix-wrapper">
+                    <div class="matrix-axes-label-left">System (Predicted)</div>
+                    <table class="matrix-table">
+                        <tr>
+                            <th></th>
+                            <th>Positive</th>
+                            <th>Negative</th>
+                        </tr>
+                        <tr>
+                            <th>Positive</th>
+                            <td class="matrix-cell tp">32<span class="cell-label">True Positives</span></td>
+                            <td class="matrix-cell fp">1<span class="cell-label">False Positives</span></td>
+                        </tr>
+                        <tr>
+                            <th>Negative</th>
+                            <td class="matrix-cell fn">12<span class="cell-label">False Negatives</span></td>
+                            <td class="matrix-cell tn">4<span class="cell-label">True Negatives</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="card-header">
+                <h2 class="card-title">Confusion Matrix: Consistency Engine (Module 3)</h2>
+            </div>
+            <div class="matrix-container">
+                <div class="matrix-axes-label-top">Ground Truth (Actual Mismatch)</div>
+                <div class="matrix-wrapper">
+                    <div class="matrix-axes-label-left">System Flagged</div>
+                    <table class="matrix-table">
+                        <tr>
+                            <th></th>
+                            <th>Positive</th>
+                            <th>Negative</th>
+                        </tr>
+                        <tr>
+                            <th>Positive</th>
+                            <td class="matrix-cell tp">0<span class="cell-label">True Positives</span></td>
+                            <td class="matrix-cell fp">2<span class="cell-label">False Positives</span></td>
+                        </tr>
+                        <tr>
+                            <th>Negative</th>
+                            <td class="matrix-cell fn">0<span class="cell-label">False Negatives</span></td>
+                            <td class="matrix-cell tn">8<span class="cell-label">True Negatives</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stage 2: Tracker Detection -->
+        <div class="glass-card">
+            <div class="card-header">
+                <h2 class="card-title">Stage 2: Tracker Detection Distributions</h2>
+            </div>
+            <div class="chart-container">
+                <canvas id="trackerChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Stage 4: E2E Robustness -->
+        <div class="glass-card">
+            <div class="card-header">
+                <h2 class="card-title">System Reliability & Completeness</h2>
+            </div>
+            <div class="chart-container">
+                <canvas id="robustnessChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Set default Chart.js styles for dark theme
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'Outfit', sans-serif";
+        Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(15, 23, 42, 0.9)';
+        Chart.defaults.plugins.tooltip.titleColor = '#fff';
+        Chart.defaults.plugins.tooltip.padding = 12;
+        Chart.defaults.plugins.tooltip.cornerRadius = 8;
+        Chart.defaults.plugins.legend.labels.usePointStyle = true;
+
+        // 1. Clause Extraction Chart (Grouped Bar)
+        const ctxExtraction = document.getElementById('extractionChart').getContext('2d');
+        new Chart(ctxExtraction, {
+            type: 'bar',
+            data: {
+                labels: ['Data Collection', 'Purpose', '3rd-Party Sharing', 'User Rights', 'Data Retention', 'Security', 'Risks'],
+                datasets: [
+                    {
+                        label: 'Precision',
+                        data: [1.0, 1.0, 1.0, 1.0, 0.5, 0.833, 1.0],
+                        backgroundColor: 'rgba(59, 130, 246, 0.8)', // blue
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Recall',
+                        data: [1.0, 1.0, 0.857, 0.667, 0.4, 0.833, 1.0],
+                        backgroundColor: 'rgba(139, 92, 246, 0.8)', // purple
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'F1 Score',
+                        data: [1.0, 1.0, 0.923, 0.8, 0.444, 0.833, 1.0],
+                        backgroundColor: 'rgba(16, 185, 129, 0.8)', // emerald
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 1.1,
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'top' }
+                }
+            }
+        });
+
+        // 2. Tracker Detection Chart (Doughnut)
+        const ctxTracker = document.getElementById('trackerChart').getContext('2d');
+        new Chart(ctxTracker, {
+            type: 'doughnut',
+            data: {
+                labels: ['True Positives (Detected)', 'False Negatives (Missed)'],
+                datasets: [{
+                    data: [21, 13],
+                    backgroundColor: [
+                        'rgba(16, 185, 129, 0.8)', // emerald
+                        'rgba(244, 63, 94, 0.8)'   // rose
+                    ],
+                    borderColor: 'rgba(30, 41, 59, 1)',
+                    borderWidth: 2,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: { position: 'bottom' },
+                    title: {
+                        display: true,
+                        text: 'Note: False Positives = 0',
+                        color: '#94a3b8'
+                    }
+                }
+            }
+        });
+
+        // 3. Robustness Chart (Polar Area or Bar for diverse metrics)
+        const ctxRobustness = document.getElementById('robustnessChart').getContext('2d');
+        new Chart(ctxRobustness, {
+            type: 'polarArea',
+            data: {
+                labels: ['Scan Success (%)', 'Report Completeness (%)', 'Consistency TN Rate (%)'],
+                datasets: [{
+                    data: [90, 100, 80], // 8/10 True Negatives for consistency = 80% accuracy
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.6)',
+                        'rgba(16, 185, 129, 0.6)',
+                        'rgba(139, 92, 246, 0.6)'
+                    ],
+                    borderColor: 'rgba(30, 41, 59, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        min: 0,
+                        max: 100,
+                        ticks: { backdropColor: 'transparent', color: '#94a3b8' },
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "amazon.com": ["doubleclick.net", "google-analytics.com", "amazon-adsystem.com"],
+  "daraz.lk": ["googlesyndication.com", "google-analytics.com", "facebook.net"],
+  "ikman.lk": ["googlesyndication.com", "googletagmanager.com", "doubleclick.net", "google-analytics.com", "facebook.net", "tiktok.com"],
+  "keellssuper.com": ["google-analytics.com", "facebook.net"],
+  "pinterest.com": ["google-analytics.com", "googletagmanager.com", "facebook.net", "doubleclick.net", "googlesyndication.com"],
+  "spaceylon.com": ["googletagmanager.com", "facebook.net"],
+  "talas.lk": ["googletagmanager.com", "facebook.net"],
+  "temu.com": ["facebook.net", "tiktok.com", "google-analytics.com"],
+  "voguejewellers.com": ["googletagmanager.com", "google-analytics.com", "facebook.net"],
+  "wishque.com": ["googletagmanager.com", "facebook.net", "doubleclick.net", "google-analytics.com", "clarity.ms"]
+}

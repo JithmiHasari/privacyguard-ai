@@ -1,0 +1,39 @@
+{
+  "site_id": "site_Keells",
+  "domain": "Keells",
+  "data_collected": {
+    "status": "disclosed",
+    "details": "Identity/contact (name, membership ID, address, email, phone, biometrics); financial/transactional (bank/card, purchase history); user/interaction data incl. CCTV, surveys, Scan-as-you-Shop; marketing data; location data; technical device data; aggregated data; gamification/promotional participation data",
+    "agreement": true
+  },
+  "purpose": {
+    "status": "disclosed",
+    "details": "Order fulfillment, loyalty program administration, marketing (consent-based), personalization, market research, fraud prevention, legal compliance, gamification/promotional campaign administration",
+    "agreement": true
+  },
+  "third_party_sharing": {
+    "status": "disclosed",
+    "details": "Internal: other John Keells Holdings Group companies. External: service providers/contractors/delivery partners, suppliers, business partners across JKH sectors, professional advisers, law enforcement/regulators, business transferees, gamification/campaign vendors, Google-based analytics",
+    "agreement": true
+  },
+  "user_rights": {
+    "status": "disclosed",
+    "details": "PDPA rights: access, correction, erasure, object to processing, withdraw consent; contact via Data Subject Rights Portal or DPO; no fee normally; 21-day response target",
+    "agreement": true
+  },
+  "retention": {
+    "status": "disclosed",
+    "details": "Retained 'as long as necessary' based on data sensitivity/purpose/legal need; may anonymize and use indefinitely for research; promo/fraud data kept per legal/audit needs",
+    "agreement": true
+  },
+  "security": {
+    "status": "disclosed",
+    "details": "Appropriate administrative/physical/technical measures; need-to-know access restriction; breach notification procedures; automated/manual fraud monitoring for promotions",
+    "agreement": true
+  },
+  "risks": {
+    "status": "disclosed",
+    "details": "CCTV footage shared with law enforcement/courts; use of biometric data; broad cross-group/business-partner sharing; international data transfer; vague/open-ended retention",
+    "agreement": true
+  }
+}

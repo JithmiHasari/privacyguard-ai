@@ -1,0 +1,105 @@
+{
+  "id": "site_shopee_com",
+  "url": "https://shopee.sg",
+  "scanId": "e3823f3b-3b91-4e0b-98e3-c5da6d1fef2d",
+  "fetchedAt": "2026-07-30T05:47:43.331Z",
+  "structuredData": {
+    "risks": {
+      "status": "silent",
+      "details": [
+        "insecure cookies, missing security headers, and use of Google Tag Manager"
+      ],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "silent",
+      "details": [
+        "data collection for analytics and unknown purposes"
+      ],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "silent",
+      "details": [
+        "missing security headers"
+      ],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [
+        "data retention period not clearly disclosed"
+      ],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [
+        "user rights not clearly disclosed"
+      ],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "silent",
+      "details": [
+        "user data, including analytics and unknown purposes"
+      ],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "silent",
+      "details": [
+        "data shared with Google Tag Manager"
+      ],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 10,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 10,
+    "dataCollection": 62,
+    "thirdPartyRisk": 30,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 10,
+    "privacyTransparency": 10,
+    "internationalTransfer": 15
+  },
+  "consistency": {
+    "score": 40,
+    "inconsistencies": [
+      {
+        "type": "undisclosed_cookies",
+        "severity": "HIGH",
+        "description": "The site sets 16 cookie(s) but the privacy policy is silent on cookies and browser tracking."
+      },
+      {
+        "type": "undisclosed_third_parties",
+        "severity": "HIGH",
+        "description": "The site contacted 1 third-party domain(s) but the privacy policy is silent on third-party data sharing."
+      },
+      {
+        "type": "undisclosed_trackers",
+        "severity": "HIGH",
+        "description": "The site loaded 1 known tracker script(s) / beacon(s) but the privacy policy is silent on analytics, advertising, or tracking."
+      },
+      {
+        "type": "undisclosed_storage",
+        "severity": "LOW",
+        "description": "The site wrote 15 key(s) to browser storage (localStorage/sessionStorage) but the policy is silent on local storage or web storage usage."
+      },
+      {
+        "type": "security_claim",
+        "severity": "MEDIUM",
+        "description": "The site is missing security headers as claimed in the privacy policy."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 65,
+    "summary": "Shopee.sg has a high overall risk due to insecure cookies, missing security headers, and the use of Google Tag Manager. The website collects a large amount of user data, including analytics and unknown purposes. The data retention period is not clearly disclosed, and the website does not provide adequate user rights. The website is also missing essential security headers, making it vulnerable to common web attacks.",
+    "scanDate": "2026-07-30T05:47:37.960Z"
+  }
+}

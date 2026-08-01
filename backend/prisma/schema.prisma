@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ScanStatus {
+  PENDING
+  DISCOVERING
+  CRAWLING
+  ANALYZING
+  GENERATING_REPORT
+  COMPLETED
+  FAILED
+}
+
+enum RiskLevel {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum FindingSeverity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+  INFO
+}
+
+enum CookieCategory {
+  ESSENTIAL
+  ANALYTICS
+  ADVERTISING
+  FUNCTIONAL
+  AUTHENTICATION
+  UNKNOWN
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  scans     Scan[]
+}
+
+model Website {
+  id          String   @id @default(uuid())
+  url         String   @unique
+  domain      String
+  title       String?
+  favicon     String?
+  contentHash String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  scans       Scan[]
+}
+
+model Scan {
+  id          String     @id @default(uuid())
+  websiteId   String
+  website     Website    @relation(fields: [websiteId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  status      ScanStatus @default(PENDING)
+  progress    Int        @default(0)
+  progressMsg String?
+  error       String?
+  startedAt   DateTime?
+  completedAt DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  pages       Page[]
+  cookies     Cookie[]
+  trackers    Tracker[]
+  technologies Technology[]
+  riskReport  RiskReport?
+
+  @@index([websiteId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Page {
+  id          String   @id @default(uuid())
+  scanId      String
+  scan        Scan     @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  url         String
+  title       String?
+  pageType    String?
+  priority    Int      @default(0)
+  contentHash String?
+  content     Json?
+  extractedAt DateTime @default(now())
+
+  @@unique([scanId, url])
+  @@index([scanId])
+}
+
+model Cookie {
+  id         String         @id @default(uuid())
+  scanId     String
+  scan       Scan           @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  name       String
+  domain     String?
+  path       String?
+  expires    String?
+  secure     Boolean        @default(false)
+  httpOnly   Boolean        @default(false)
+  sameSite   String?
+  isThirdParty Boolean      @default(false)
+  category   CookieCategory @default(UNKNOWN)
+  provider   String?
+
+  @@index([scanId])
+}
+
+model Tracker {
+  id       String  @id @default(uuid())
+  scanId   String
+  scan     Scan    @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  name     String
+  domain   String
+  type     String
+  risk     String?
+  evidence String?
+
+  @@index([scanId])
+}
+
+model Technology {
+  id       String @id @default(uuid())
+  scanId   String
+  scan     Scan   @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  name     String
+  category String
+  version  String?
+  confidence Float @default(0.8)
+
+  @@index([scanId])
+}
+
+model RiskReport {
+  id              String    @id @default(uuid())
+  scanId          String    @unique
+  scan            Scan      @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  overallRisk     RiskLevel
+  overallScore    Int
+  scores          Json
+  securityHeaders Json?
+  sslInfo         Json?
+  llmAnalysis     Json?
+  summary         String?
+  ragNarrative    String?
+  consistencyScore Int?
+  inconsistencies Json?
+  createdAt       DateTime  @default(now())
+  findings        Finding[]
+}
+
+model Finding {
+  id             String          @id @default(uuid())
+  riskReportId   String
+  riskReport     RiskReport      @relation(fields: [riskReportId], references: [id], onDelete: Cascade)
+  category       String
+  severity       FindingSeverity
+  title          String
+  description    String?
+  evidence       String?
+  recommendation String?
+  pageUrl        String?
+
+  @@index([riskReportId])
+}

@@ -1,0 +1,83 @@
+{
+  "id": "site_spaceylon_com",
+  "url": "https://www.spaceylon.com",
+  "scanId": "27840f84-0e81-41d2-bf24-2e9835afdb72",
+  "fetchedAt": "2026-07-30T14:02:27.532Z",
+  "structuredData": {
+    "risks": {
+      "status": "disclosed",
+      "details": [
+        "No privacy policy found",
+        "Multiple security headers missing"
+      ],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "disclosed",
+      "details": [
+        "x-content-type-options"
+      ],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "disclosed",
+      "details": [
+        "Google Tag Manager"
+      ],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 65,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 20,
+    "dataCollection": 62,
+    "thirdPartyRisk": 65,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 20,
+    "privacyTransparency": 10,
+    "internationalTransfer": 15
+  },
+  "consistency": {
+    "score": 60,
+    "inconsistencies": [
+      {
+        "type": "undisclosed_third_parties",
+        "severity": "HIGH",
+        "description": "The site contacted 1 third-party domain(s) (www.googletagmanager.com) but the privacy policy disclosures do not mention third-party data sharing."
+      },
+      {
+        "type": "undisclosed_trackers",
+        "severity": "HIGH",
+        "description": "The site loaded 1 known tracker script(s) / beacon(s) but the privacy policy disclosures do not cover analytics or advertising tracking."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 58,
+    "summary": "Privacy assessment for spaceylon.com: 2 findings identified. No privacy policy detected. 1 trackers and 0 cookies detected.",
+    "scanDate": "2026-07-30T14:02:03.824Z"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "site_id": "site_Daraz",
+  "domain": "Daraz",
+  "data_collected": {
+    "status": "disclosed",
+    "details": "Identity/profile data (name, DOB, gender, login, interests, uploaded media; seller business info), account/transaction data (card/bank, billing, orders), usage data, marketing/comms data, location data, additional due-diligence info",
+    "agreement": true
+  },
+  "purpose": {
+    "status": "disclosed",
+    "details": "Service access/account admin, analytics/research/business development, legal/operational (fraud detection, verification, statutory reporting, business transfer), order processing/delivery for buyers, seller-side order/logistics/credit assessment, marketing",
+    "agreement": true
+  },
+  "third_party_sharing": {
+    "status": "disclosed",
+    "details": "Service providers (payment, logistics, marketing, analytics, cloud/hosting, credit risk, auditors, IT), Alibaba group entities/affiliates, courts/law enforcement/regulators, credit-risk/BNPL affiliated entities, any party with consent; international transfer (e.g., Singapore)",
+    "agreement": true
+  },
+  "user_rights": {
+    "status": "disclosed",
+    "details": "Withdraw consent (may limit service), update data via account, request access/correction via account settings or contact, possible admin fee for data retrieval, unsubscribe from marketing",
+    "agreement": true
+  },
+  "retention": {
+    "status": "disclosed",
+    "details": "Retained only as long as required/permitted by law or relevant to the purpose collected; no fixed duration stated; disposed/anonymized once no longer needed",
+    "agreement": true
+  },
+  "security": {
+    "status": "disclosed",
+    "details": "Administrative/physical/technical measures: restricted access, protective tech products, TLS 1.2 encryption for financial details, other legally required measures",
+    "agreement": true
+  },
+  "risks": {
+    "status": "disclosed",
+    "details": "Broad Alibaba Group/affiliate sharing; cross-border transfer to jurisdictions with different protection standards; credit-risk/BNPL data sharing; vague retention period; no responsibility for third-party linked sites",
+    "agreement": true
+  }
+}

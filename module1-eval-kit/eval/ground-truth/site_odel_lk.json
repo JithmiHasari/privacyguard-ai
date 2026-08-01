@@ -1,0 +1,13 @@
+{
+  "id": "site_odel_lk",
+  "annotator": "dual_annotator_merged",
+  "categories": {
+    "data_collected": { "present": true, "notes": "Collects personal details like name, email, phone number, address, and purchase details." },
+    "purpose": { "present": true, "notes": "Mainly used to process orders, deliver products, and send promotional offers." },
+    "third_party_sharing": { "present": true, "notes": "Shares info with delivery partners and payment gateways to process transactions." },
+    "user_rights": { "present": true, "notes": "Users can contact support to update their information or unsubscribe from newsletters." },
+    "retention": { "present": true, "notes": "Retains data to maintain customer accounts and purchase history." },
+    "security": { "present": true, "notes": "Standard industry security practices are applied to safeguard data." },
+    "risks": { "present": false, "notes": "No specific risks mentioned." }
+  }
+}

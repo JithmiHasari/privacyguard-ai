@@ -1,0 +1,100 @@
+{
+  "id": "site_Keells",
+  "url": "https://www.keells.com",
+  "scanId": "3d3871c5-2127-4963-9997-ebdb5c2227bf",
+  "fetchedAt": "2026-07-30T13:55:41.522Z",
+  "structuredData": {
+    "risks": {
+      "status": "disclosed",
+      "details": [
+        "Google DoubleClick detected"
+      ],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "disclosed",
+      "details": [
+        "website operation",
+        "analytics"
+      ],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "disclosed",
+      "details": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection",
+        "cross-origin-opener-policy",
+        "cross-origin-resource-policy"
+      ],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "disclosed",
+      "details": [
+        "terms of service"
+      ],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "disclosed",
+      "details": [
+        "Path",
+        "_ga",
+        "_ga_Q8ZKSNMSVE"
+      ],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "disclosed",
+      "details": [
+        "Google Tag Manager",
+        "Google DoubleClick"
+      ],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 65,
+    "userRights": 40,
+    "aiDataUsage": 80,
+    "dataRetention": 10,
+    "dataCollection": 62,
+    "thirdPartyRisk": 15,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 10,
+    "privacyTransparency": 35,
+    "internationalTransfer": 95
+  },
+  "consistency": {
+    "score": 85,
+    "inconsistencies": [
+      {
+        "type": "undisclosed_storage",
+        "severity": "LOW",
+        "description": "The site stores data in browser storage (localStorage/sessionStorage) with keys 'sessionId' and 'gatsby-reload-compilation-hash-match', which is not explicitly disclosed in the privacy policy."
+      },
+      {
+        "type": "insecure_cookies_vs_policy",
+        "severity": "MEDIUM",
+        "description": "The privacy policy claims strict security measures (such as Strict-Transport-Security), yet analytics cookies ('_ga' and '_ga_Q8ZKSNMSVE') are set without the Secure flag."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 71,
+    "summary": "Privacy assessment for keells.com: 1 findings identified. Privacy policy found. 2 trackers and 3 cookies detected.",
+    "scanDate": "2026-07-30T13:55:32.825Z"
+  }
+}

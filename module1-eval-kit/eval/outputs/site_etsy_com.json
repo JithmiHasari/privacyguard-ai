@@ -1,0 +1,76 @@
+{
+  "id": "site_etsy_com",
+  "url": "https://www.etsy.com",
+  "scanId": "ce86d99c-e06f-4ec4-941a-6377e12372a1",
+  "fetchedAt": "2026-07-30T05:34:03.477Z",
+  "structuredData": {
+    "risks": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 10,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 35,
+    "dataCollection": 90,
+    "thirdPartyRisk": 60,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 35,
+    "privacyTransparency": 10,
+    "internationalTransfer": 15
+  },
+  "consistency": {
+    "score": 80,
+    "inconsistencies": [
+      {
+        "type": "undisclosed_cookies",
+        "severity": "HIGH",
+        "description": "The site sets 2 cookie(s) but the privacy policy is silent on cookies and browser tracking."
+      },
+      {
+        "type": "undisclosed_storage",
+        "severity": "LOW",
+        "description": "The site wrote 1 key(s) to browser storage (localStorage/sessionStorage) but the policy is silent on local storage or web storage usage."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 57,
+    "summary": "Etsy.com has a medium overall risk due to insecure cookies and missing security headers. The website has a transparent privacy policy, but it lacks specific details on data retention and international data transfers.",
+    "scanDate": "2026-07-30T05:33:57.288Z"
+  }
+}

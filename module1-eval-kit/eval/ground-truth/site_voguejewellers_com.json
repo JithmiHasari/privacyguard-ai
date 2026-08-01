@@ -1,0 +1,34 @@
+{
+  "id": "site_voguejewellers_com",
+  "annotator": "master_ground_truth",
+  "categories": {
+    "data_collected": {
+      "present": true,
+      "notes": "Name, address, email, telephone number; additional info during competitions/promotions/special offers; email for mailing list subscribers"
+    },
+    "purpose": {
+      "present": true,
+      "notes": "Respond to requests/fulfill orders/manage accounts; contact about new products/services/promotions; administer competitions and mailing list"
+    },
+    "third_party_sharing": {
+      "present": true,
+      "notes": "No trade/sale/rental of crucial personal info without express permission, except to comply with laws/police investigations/legal proceedings; limited technical-service third-party database access under confidentiality"
+    },
+    "user_rights": {
+      "present": false,
+      "notes": "No dedicated section describing access, correction, or deletion rights; only implied consent by using the site is mentioned"
+    },
+    "retention": {
+      "present": false,
+      "notes": "No retention period or data lifecycle information provided anywhere in the document"
+    },
+    "security": {
+      "present": true,
+      "notes": "Data transmission cannot be 100% secure, but appropriate devices and secure personnel are used to protect information"
+    },
+    "risks": {
+      "present": true,
+      "notes": "No retention period disclosed; no formal user rights/access mechanism; overall policy lacks cookie and international-transfer disclosures common to comparable sites"
+    }
+  }
+}

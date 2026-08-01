@@ -1,0 +1,139 @@
+{
+  "id": "site_ikman_lk",
+  "url": "https://ikman.lk",
+  "scanId": "0e66fb03-30a5-4af3-8f9d-6060bc5f9a1f",
+  "fetchedAt": "2026-07-30T13:59:03.950Z",
+  "structuredData": {
+    "risks": {
+      "status": "disclosed",
+      "details": [
+        "Users forfeit privacy rights if they violate terms or applicable laws",
+        "Automatic contact information sharing with third-party sellers when expressing interest",
+        "Broad, perpetual license granted over user uploaded media and content"
+      ],
+      "evidence_quotes": [
+        "If you violate the laws of your country of residence and/or the terms of use of the Service you forfeit your privacy rights over your personal information.",
+        "ikman will share your phone number and/or email address with the Sellers to whom you have contacted or shown interest through our platform... You hereby give consent to such sharing...",
+        "Advertisers grant ikman and Saltside Technologies AB a perpetual, royalty-free, irrevocable, non-exclusive right and license to use, reproduce, modify, adapt, publish..."
+      ]
+    },
+    "purpose": {
+      "status": "disclosed",
+      "details": [
+        "Connecting buyers with sellers for products/offers",
+        "Administering, supporting, maintaining, and improving the site",
+        "Marketing and research",
+        "Enforcing policies and legal requirements"
+      ],
+      "evidence_quotes": [
+        "ikman will share your phone number and/or email address with the Sellers to whom you have contacted or shown interest through our platform, to make sure you get the best possible offers...",
+        "for the purposes of administering, supporting and maintaining ikman, as well as for improving ikman, for example by using the information for research, marketing, product development and planning."
+      ]
+    },
+    "security": {
+      "status": "disclosed",
+      "details": [
+        "Encryption",
+        "Passwords",
+        "Physical security measures",
+        "Image watermarking"
+      ],
+      "evidence_quotes": [
+        "We use lots of tools (encryption, passwords, physical security) to protect your personal information against unauthorized access and disclosure."
+      ]
+    },
+    "retention": {
+      "status": "silent",
+      "details": [
+        "No general data retention periods specified for active user accounts or posted ads.",
+        "Only specifies that friends' email addresses used in sharing tools are not permanently stored."
+      ],
+      "evidence_quotes": [
+        "If you use our tools to send content to a friend, we don't permanently store your friends' addresses or use or disclose them for marketing purposes."
+      ]
+    },
+    "user_rights": {
+      "status": "disclosed",
+      "details": [
+        "Right to review or request removal of data from active databases",
+        "Right to unsubscribe from marketing communications",
+        "Opt-out of Google Analytics Display Advertising"
+      ],
+      "evidence_quotes": [
+        "If at any time you wish to have your information reviewed or removed from our active databases, please contact us at support@ikman.lk",
+        "Additionally, you will be able to unsubscribe anytime by clicking on the unsubscribe link at the bottom of all our email communications.",
+        "Visitors can opt-out of Google Analytics for Display Advertising and customize Google Display Network ads using the Ads Preferences Manager."
+      ]
+    },
+    "data_collected": {
+      "status": "disclosed",
+      "details": [
+        "User personal information provided voluntarily",
+        "Phone number and email address",
+        "IP address",
+        "Posted ad content and images"
+      ],
+      "evidence_quotes": [
+        "If you choose to provide us with personal information, you are consenting to the transfer and storage of that information on our servers.",
+        "ikman will share your phone number and/or email address with the Sellers...",
+        "IP addresses may also be registered in order to ensure compliance with the terms and conditions."
+      ]
+    },
+    "third_party_sharing": {
+      "status": "disclosed",
+      "details": [
+        "Sellers on the platform",
+        "Third-party advertising partners (Google Display Network, Meta, TikTok)",
+        "Company affiliates and law enforcement/authorities"
+      ],
+      "evidence_quotes": [
+        "ikman will share your phone number and/or email address with the Sellers to whom you have contacted or shown interest through our platform...",
+        "Third-party vendors, including Google, may show our ads on various websites across the Internet...",
+        "ikman and Saltside Technologies AB also reserves the right to disclose it to Company Affiliates and any other person..."
+      ]
+    }
+  },
+  "scores": {
+    "security": 90,
+    "userRights": 65,
+    "aiDataUsage": 80,
+    "dataRetention": 10,
+    "dataCollection": 37,
+    "thirdPartyRisk": 15,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 10,
+    "privacyTransparency": 90,
+    "internationalTransfer": 95
+  },
+  "consistency": {
+    "score": 55,
+    "inconsistencies": [
+      {
+        "type": "undisclosed_cookies",
+        "severity": "HIGH",
+        "description": "The site sets 10 cookie(s) but the privacy policy disclosures do not mention cookies or browser tracking."
+      },
+      {
+        "type": "excessive_trackers",
+        "severity": "MEDIUM",
+        "description": "The policy discloses tracking, but 6 distinct tracker(s) were detected — unusually high for most websites."
+      },
+      {
+        "type": "undisclosed_storage",
+        "severity": "LOW",
+        "description": "The site wrote 6 key(s) to browser storage (localStorage/sessionStorage) but the policy does not mention this."
+      },
+      {
+        "type": "insecure_cookies_vs_policy",
+        "severity": "MEDIUM",
+        "description": "The policy claims strong security measures, yet 10 cookie(s) are missing the Secure and/or HttpOnly flags, making them accessible via JavaScript or plain HTTP."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 68,
+    "summary": "ikman.lk exhibits significant privacy and security risks due to critical technical omissions and aggressive policy terms. Notably, all detected cookies lack the 'Secure' flag, key HTTP security headers like HSTS are missing, and the privacy policy contains a non-compliant clause claiming users forfeit their privacy rights upon violating terms. Additionally, the platform employs multiple third-party marketing trackers without detailed retention schedules or transparent collection lists.",
+    "scanDate": "2026-07-30T13:58:48.002Z"
+  }
+}

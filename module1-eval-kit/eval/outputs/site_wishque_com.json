@@ -1,0 +1,125 @@
+{
+  "id": "site_wishque_com",
+  "url": "https://www.wishque.com",
+  "scanId": "811e8bdb-cdab-4ea9-a7d3-2e944025d9e1",
+  "fetchedAt": "2026-07-30T14:04:00.561Z",
+  "structuredData": {
+    "risks": {
+      "status": "disclosed",
+      "details": [
+        "No cookie policy despite multiple cookies",
+        "Meta Pixel detected",
+        "Google DoubleClick detected",
+        "Multiple security headers missing",
+        "Undisclosed third-party cookies"
+      ],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "disclosed",
+      "details": [
+        "website operation",
+        "analytics"
+      ],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "disclosed",
+      "details": [
+        "PHPSESSID",
+        "WQ_CURRENCY_COOKIE",
+        "WQ_COUNTRY_CODE",
+        "WQ_CUSTOMER_SESSION_TOKEN",
+        "_gcl_au",
+        "cee",
+        "_ga",
+        "CLID",
+        "_fbp",
+        "__utma",
+        "__utmc",
+        "__utmz",
+        "__utmt_UA-81897546-1",
+        "_clck",
+        "AWSALBCORS",
+        "MUID",
+        "MR",
+        "SRM_B",
+        "_clsk",
+        "SM",
+        "MUID",
+        "MR",
+        "ANONCHK",
+        "__zlcmid",
+        "__utmb",
+        "IDE",
+        "_ga_B45WCR92CZ",
+        "screen_width"
+      ],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "disclosed",
+      "details": [
+        "Google Tag Manager",
+        "Meta Pixel",
+        "Google DoubleClick",
+        "Google Analytics",
+        "Microsoft Clarity"
+      ],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 10,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 10,
+    "dataCollection": 37,
+    "thirdPartyRisk": 15,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 10,
+    "privacyTransparency": 35,
+    "internationalTransfer": 45
+  },
+  "consistency": {
+    "score": 65,
+    "inconsistencies": [
+      {
+        "type": "undisclosed_third_parties",
+        "severity": "HIGH",
+        "description": "The site contacted 5 third-party domain(s) (www.googletagmanager.com, connect.facebook.net, ad.doubleclick.net, ssl.google-analytics.com, www.clarity.ms) but the privacy policy disclosures do not mention third-party data sharing."
+      },
+      {
+        "type": "excessive_trackers",
+        "severity": "MEDIUM",
+        "description": "The policy discloses tracking, but 5 distinct tracker(s) were detected — unusually high for most websites."
+      },
+      {
+        "type": "undisclosed_storage",
+        "severity": "LOW",
+        "description": "The site wrote 8 key(s) to browser storage (localStorage/sessionStorage) but the policy does not mention this."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "CRITICAL",
+    "overallScore": 90,
+    "summary": "Privacy assessment for wishque.com: 5 findings identified. Privacy policy found. 5 trackers and 28 cookies detected.",
+    "scanDate": "2026-07-30T14:03:54.144Z"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  { "id": "site_Amazon", "url": "https://www.amazon.com" },
+  { "id": "site_Daraz", "url": "https://www.daraz.com" },
+  { "id": "site_Keells", "url": "https://www.keells.com" },
+  { "id": "site_Temu", "url": "https://www.temu.com" },
+  { "id": "site_ikman_lk", "url": "https://ikman.lk" },
+  { "id": "site_pinterest_com", "url": "https://www.pinterest.com" },
+  { "id": "site_spaceylon_com", "url": "https://www.spaceylon.com" },
+  { "id": "site_talas_lk", "url": "https://talas.lk" },
+  { "id": "site_voguejewellers_com", "url": "https://www.voguejewellers.com" },
+  { "id": "site_wishque_com", "url": "https://www.wishque.com" }
+]

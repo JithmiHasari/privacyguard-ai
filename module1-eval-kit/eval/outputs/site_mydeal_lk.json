@@ -1,0 +1,71 @@
+{
+  "id": "site_mydeal_lk",
+  "url": "https://mydeal.lk",
+  "scanId": "9232a8b3-0bcc-46c0-8bb9-19b3c3b0024a",
+  "fetchedAt": "2026-07-30T05:39:48.582Z",
+  "structuredData": {
+    "risks": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "purpose": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "security": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "retention": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "user_rights": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "data_collected": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    },
+    "third_party_sharing": {
+      "status": "silent",
+      "details": [],
+      "evidence_quotes": []
+    }
+  },
+  "scores": {
+    "security": 10,
+    "userRights": 10,
+    "aiDataUsage": 80,
+    "dataRetention": 20,
+    "dataCollection": 90,
+    "thirdPartyRisk": 60,
+    "childrenPrivacy": 80,
+    "cookieCompliance": 20,
+    "privacyTransparency": 10,
+    "internationalTransfer": 15
+  },
+  "consistency": {
+    "score": 100,
+    "inconsistencies": [
+      {
+        "type": "LOW",
+        "severity": "LOW",
+        "description": "No cookies or trackers were observed, but the policy does not explicitly state this."
+      }
+    ]
+  },
+  "overview": {
+    "overallRisk": "HIGH",
+    "overallScore": 59,
+    "summary": "This website has a low overall risk due to the absence of detected cookies and trackers. However, it lacks several essential security headers, which poses a critical risk to user security.",
+    "scanDate": "2026-07-30T05:39:41.983Z"
+  }
+}

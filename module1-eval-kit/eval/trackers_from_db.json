@@ -1,0 +1,124 @@
+{
+  "amazon.com": [
+    {
+      "name": "Google DoubleClick",
+      "domain": "cm.g.doubleclick.net",
+      "type": "advertising"
+    }
+  ],
+  "daraz.lk": [
+    {
+      "name": "Google AdSense",
+      "domain": "pagead2.googlesyndication.com",
+      "type": "advertising"
+    }
+  ],
+  "ikman.lk": [
+    {
+      "name": "Google AdSense",
+      "domain": "pagead2.googlesyndication.com",
+      "type": "advertising"
+    },
+    {
+      "name": "Google Tag Manager",
+      "domain": "www.googletagmanager.com",
+      "type": "analytics"
+    },
+    {
+      "name": "Google DoubleClick",
+      "domain": "ad.doubleclick.net",
+      "type": "advertising"
+    },
+    {
+      "name": "Google Analytics",
+      "domain": "www.google-analytics.com",
+      "type": "analytics"
+    },
+    {
+      "name": "Meta Pixel",
+      "domain": "connect.facebook.net",
+      "type": "advertising"
+    },
+    {
+      "name": "TikTok Pixel",
+      "domain": "analytics.tiktok.com",
+      "type": "advertising"
+    }
+  ],
+  "keellssuper.com": [],
+  "pinterest.com": [
+    {
+      "name": "Google Analytics",
+      "domain": "google-analytics.com",
+      "type": "analytics"
+    },
+    {
+      "name": "Google Tag Manager",
+      "domain": "googletagmanager.com",
+      "type": "analytics"
+    },
+    {
+      "name": "Meta Pixel",
+      "domain": "facebook.net",
+      "type": "advertising"
+    },
+    {
+      "name": "Google DoubleClick",
+      "domain": "doubleclick.net",
+      "type": "advertising"
+    },
+    {
+      "name": "Google AdSense",
+      "domain": "googlesyndication.com",
+      "type": "advertising"
+    }
+  ],
+  "spaceylon.com": [
+    {
+      "name": "Google Tag Manager",
+      "domain": "www.googletagmanager.com",
+      "type": "analytics"
+    }
+  ],
+  "talas.lk": [],
+  "temu.com": [],
+  "voguejewellers.com": [
+    {
+      "name": "Google Tag Manager",
+      "domain": "www.googletagmanager.com",
+      "type": "analytics"
+    },
+    {
+      "name": "Google Analytics",
+      "domain": "www.google-analytics.com",
+      "type": "analytics"
+    }
+  ],
+  "wishque.com": [
+    {
+      "name": "Google Tag Manager",
+      "domain": "www.googletagmanager.com",
+      "type": "analytics"
+    },
+    {
+      "name": "Meta Pixel",
+      "domain": "connect.facebook.net",
+      "type": "advertising"
+    },
+    {
+      "name": "Google DoubleClick",
+      "domain": "ad.doubleclick.net",
+      "type": "advertising"
+    },
+    {
+      "name": "Google Analytics",
+      "domain": "ssl.google-analytics.com",
+      "type": "analytics"
+    },
+    {
+      "name": "Microsoft Clarity",
+      "domain": "www.clarity.ms",
+      "type": "analytics"
+    }
+  ]
+}
