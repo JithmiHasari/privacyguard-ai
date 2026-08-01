@@ -533,7 +533,7 @@ function FindingsSection({
       <div className="space-y-6">
         {Object.entries(grouped).map(([category, items]) => (
           <div key={category}>
-            <h3 className="text-xs font-bold text-muted uppercase tracking-wider mb-3 capitalize">{category}</h3>
+            <h3 className="text-xs font-bold text-muted tracking-wider mb-3 capitalize">{category}</h3>
             <div className="space-y-2">
               {items.map((finding) => (
                 <div key={finding.id} className="card-sub-panel rounded-xl overflow-hidden p-0">
@@ -597,7 +597,7 @@ function TechnologiesSection({ report }: { report: ReportResponse }) {
       <h2 className="text-lg font-bold mb-4" style={{ color: 'var(--text-main)' }}>Detected Technologies ({techs.length})</h2>
       {Object.entries(grouped).map(([category, items]) => (
         <div key={category} className="mb-6">
-          <h3 className="text-xs font-bold text-muted uppercase tracking-wider mb-3 capitalize">
+          <h3 className="text-xs font-bold text-muted tracking-wider mb-3 capitalize">
             {category}
           </h3>
           <div className="flex flex-wrap gap-2.5">
