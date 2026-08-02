@@ -57,6 +57,59 @@ function clamp(val: number, min = 0.5, max = 9.5): number {
   return Math.max(min, Math.min(max, val));
 }
 
+// ─── Domain Context Sensitivity Classification ─────────────────────────────
+
+export interface DomainContext {
+  category: 'CONFIDENTIAL_HEALTH' | 'FINANCIAL' | 'CHILDREN' | 'GENERAL_ECOMMERCE' | 'INFORMATIONAL';
+  sensitivityMultiplier: number;
+  reason: string;
+}
+
+export function detectDomainContext(
+  domain: string,
+  sensitiveTermsCount: number,
+  htmlText: string = ''
+): DomainContext {
+  const text = (domain + ' ' + htmlText).toLowerCase();
+
+  // Confidential Medical / HIV / Mental Health / Reproductive Health Detection
+  const healthMatch = /hiv|aids|diagnosis|patient|medical|clinic|testing|therapy|prescription|pharmacy|mental health|reproductive|std|sti|treatment/i.test(text);
+  if (healthMatch || sensitiveTermsCount >= 3) {
+    return {
+      category: 'CONFIDENTIAL_HEALTH',
+      sensitivityMultiplier: 1.85,
+      reason: 'Confidential health & medical service context — third-party tracking carries extreme personal & social harm risks.'
+    };
+  }
+
+  // Financial / Crypto / Banking Detection
+  const financeMatch = /banking|loan|credit card|social security|ssn|tax|crypto|investment|insurance/i.test(text);
+  if (financeMatch) {
+    return {
+      category: 'FINANCIAL',
+      sensitivityMultiplier: 1.50,
+      reason: 'Financial & transaction data context — heightened data security required.'
+    };
+  }
+
+  // Children / Education Detection
+  const kidsMatch = /child|minor|coppa|k-12|school|student|under 13/i.test(text);
+  if (kidsMatch) {
+    return {
+      category: 'CHILDREN',
+      sensitivityMultiplier: 1.65,
+      reason: 'Minors & children data context — COPPA compliance required.'
+    };
+  }
+
+  // Default E-commerce / General site
+  return {
+    category: 'GENERAL_ECOMMERCE',
+    sensitivityMultiplier: 1.0,
+    reason: 'Standard commercial website context.'
+  };
+}
+
 // ─── Smooth Linear Scoring Functions ─────────────────────────────────────────
 // All scores are on a 0–10 risk scale (10 = highest risk)
 // Formulas: deterministic, continuous — same inputs → same output every run.
@@ -67,12 +120,14 @@ function clamp(val: number, min = 0.5, max = 9.5): number {
  */
 function deriveDSScore(
   ec: EvidenceBasis,
-  trackerAnalysis: TrackerAnalysisResult
+  trackerAnalysis: TrackerAnalysisResult,
+  domainContext?: DomainContext
 ): number {
+  const mult = domainContext?.sensitivityMultiplier ?? 1.0;
   const base = 1.0;
-  const sensitiveBonus = ec.sensitiveDataTermsFound * 1.8;
-  const piiBonus = ec.piiTermsFound * 0.5;
-  const advTrackerBonus = ec.advertisingTrackers * 1.2;
+  const sensitiveBonus = ec.sensitiveDataTermsFound * 1.8 * mult;
+  const piiBonus = ec.piiTermsFound * 0.5 * mult;
+  const advTrackerBonus = ec.advertisingTrackers * 1.2 * mult;
   const silentPenalty = !ec.hasPrivacyPolicy ? 3.0 : 0.0;
 
   return clamp(base + sensitiveBonus + piiBonus + advTrackerBonus + silentPenalty);
@@ -85,15 +140,17 @@ function deriveDSScore(
 function deriveTSScore(
   ec: EvidenceBasis,
   trackerAnalysis: TrackerAnalysisResult,
-  silentSharing: boolean
+  silentSharing: boolean,
+  domainContext?: DomainContext
 ): number {
+  const mult = domainContext?.sensitivityMultiplier ?? 1.0;
   const base = 0.5;
-  const advBonus = ec.advertisingTrackers * 1.8;
-  const allTrackerBonus = (ec.advertisingTrackers + ec.analyticsTrackers) * 0.3;
+  const advBonus = ec.advertisingTrackers * 1.8 * mult;
+  const allTrackerBonus = (ec.advertisingTrackers + ec.analyticsTrackers) * 0.3 * mult;
   // Undisclosed sharing (trackers present but no third-party policy section) = high penalty
   const undisclosedPenalty =
-    (ec.advertisingTrackers > 0 || ec.analyticsTrackers > 0) && silentSharing ? 2.0 : 0.0;
-  const thirdPartyCookieBonus = ec.thirdPartyCookies * 0.25;
+    (ec.advertisingTrackers > 0 || ec.analyticsTrackers > 0) && silentSharing ? 2.5 * mult : 0.0;
+  const thirdPartyCookieBonus = ec.thirdPartyCookies * 0.25 * mult;
 
   return clamp(base + advBonus + allTrackerBonus + undisclosedPenalty + thirdPartyCookieBonus);
 }
@@ -450,11 +507,12 @@ export class RiskEngine {
     };
 
     const sd = policyResult.structuredData;
+    const domainContext = detectDomainContext(domain, evidenceBasis.sensitiveDataTermsFound);
 
     // ── Derive all 10 sub-scores (smooth linear formulas) ─────────────────────
     const scores: PolicySubScores = {
-      DS: deriveDSScore(evidenceBasis, trackerAnalysis),
-      TS: deriveTSScore(evidenceBasis, trackerAnalysis, sd.third_party_sharing.status === 'silent'),
+      DS: deriveDSScore(evidenceBasis, trackerAnalysis, domainContext),
+      TS: deriveTSScore(evidenceBasis, trackerAnalysis, sd.third_party_sharing.status === 'silent', domainContext),
       CS: deriveCSScore(evidenceBasis),
       RP: deriveRPScore(evidenceBasis, cookieAnalysis),
       PL: derivePLScore(evidenceBasis, sd.purpose.status === 'silent'),
