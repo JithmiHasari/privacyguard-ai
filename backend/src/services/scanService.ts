@@ -171,8 +171,46 @@ export class ScanService {
           content: r.content,
         }));
 
-      // Algorithmic structured data extraction — deterministic, reproducible
+      // Deterministic, reproducible structured-data extraction — always runs,
+      // and doubles as the guaranteed fallback if LLM extraction is
+      // unavailable or fails on every chunk.
       const policyResult = policyAnalyzer.analyze(policyContents);
+
+      // Chunked, few-shot LLM extraction — primary source of structuredData
+      // when a provider is available. Long policies are split into
+      // overlapping chunks so clauses near the end of the document (e.g.
+      // retention, user rights) aren't truncated away, each chunk is
+      // evidence-contract checked against its own source text, and results
+      // are merged across chunks. Falls back to the deterministic result
+      // above if every chunk fails on both providers.
+      const { extractStructuredDataFromPolicy } = await import('./llm/policyExtractor.js');
+      const extraction = await extractStructuredDataFromPolicy(
+        policyContents,
+        policyResult.structuredData
+      ).catch((err) => {
+        logger.warn({ err }, 'LLM policy extraction threw, using deterministic structuredData');
+        return {
+          structuredData: policyResult.structuredData,
+          source: 'deterministic_fallback' as const,
+          chunksTotal: 0,
+          chunksSucceeded: 0,
+        };
+      });
+
+      logger.info(
+        {
+          scanId,
+          domain,
+          extractionSource: extraction.source,
+          chunksTotal: extraction.chunksTotal,
+          chunksSucceeded: extraction.chunksSucceeded,
+        },
+        'Policy structured-data extraction complete'
+      );
+
+      // Use the LLM-extracted structuredData when available; otherwise this
+      // is already the deterministic result (no-op).
+      policyResult.structuredData = extraction.structuredData;
 
       // Phase 5: Algorithmic risk scoring
       await this.updateProgress(scanId, ScanStatus.GENERATING_REPORT, 88, 'Computing risk scores...');
@@ -256,6 +294,8 @@ export class ScanService {
           sslInfo: securityAnalysisResult.ssl as object,
           llmAnalysis: {
             structuredData: policyResult.structuredData as unknown as object,
+            structuredDataSource: extraction.source,
+            structuredDataChunks: { total: extraction.chunksTotal, succeeded: extraction.chunksSucceeded },
             evidenceBasis: report.evidenceBasis as unknown as object,
             pdfSubScores: report.scores as unknown as object,
             cookieExplanations: geminiCookieExplanations as unknown as object,
