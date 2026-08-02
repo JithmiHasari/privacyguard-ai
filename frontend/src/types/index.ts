@@ -117,9 +117,12 @@ export interface ReportResponse {
     recommendations: Array<{ severity: string; title: string; recommendation?: string; category: string }>;
     aiAssessment?: {
       cookieExplanations?: Record<string, { description: string; confidence: number }>;
+      trackerExplanations?: Record<string, { description: string; confidence: number }>;
+      findingExplanations?: Record<string, string>;
+      consistencyExplanations?: Record<string, string>;
     };
     consistency?: {
-      score?: number;
+      score?: number | null;
       inconsistencies?: Array<{
         type: string;
         severity: 'HIGH' | 'MEDIUM' | 'LOW';

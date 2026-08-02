@@ -560,6 +560,158 @@ export class LLMAnalyzer {
     }
   }
 
+  async explainObservedArtifacts(input: {
+    domain: string;
+    cookies: CookieData[];
+    trackers: Array<{ name: string; domain: string; type: string; risk?: string; evidence?: string }>;
+    findings: Array<{ category: string; severity: string; title: string; evidence?: string; recommendation?: string }>;
+    inconsistencies: Array<{ type: string; severity: string; description: string }>;
+  }): Promise<{
+    cookies: Record<string, { description: string; confidence: number }>;
+    trackers: Record<string, { description: string; confidence: number }>;
+    findings: Record<string, string>;
+    consistency: Record<string, string>;
+  }> {
+    const empty = { cookies: {}, trackers: {}, findings: {}, consistency: {} };
+    const hasArtifacts = input.cookies.length || input.trackers.length || input.findings.length || input.inconsistencies.length;
+    if (!hasArtifacts) return empty;
+
+    const artifactInput = {
+      domain: input.domain,
+      cookies: input.cookies.slice(0, 50).map((c) => ({
+        key: c.name,
+        name: c.name,
+        category: c.category,
+        provider: c.provider || null,
+        domain: c.domain,
+        firstParty: !c.isThirdParty,
+        secure: c.secure,
+      })),
+      trackers: input.trackers.slice(0, 50).map((t) => ({
+        key: `${t.name}|${t.domain}`,
+        name: t.name,
+        domain: t.domain,
+        type: t.type,
+        observedRisk: t.risk || null,
+        evidence: t.evidence || null,
+      })),
+      findings: input.findings.slice(0, 50).map((f, index) => ({
+        key: String(index),
+        category: f.category,
+        severity: f.severity,
+        title: f.title,
+        evidence: f.evidence || null,
+        recommendation: f.recommendation || null,
+      })),
+      consistency: input.inconsistencies.slice(0, 50).map((issue, index) => ({
+        key: String(index),
+        type: issue.type,
+        severity: issue.severity,
+        existingDescription: issue.description,
+      })),
+    };
+
+    const prompt = `You are writing evidence-based explanations for a privacy scan of ${input.domain}.
+Return ONLY valid JSON with exactly these objects: cookies, trackers, findings, consistency.
+For cookies and trackers return {"key":{"description":"...","confidence":1-10}}.
+For findings and consistency return {"key":"..."}.
+Use the supplied observed evidence. Explain what was observed and its privacy relevance.
+Do not invent vendor behavior, legal conclusions, data collection, or certainty that is not supported.
+For a cookie such as _ga, explain its known Google Analytics measurement purpose while making clear that the scan observed the cookie, not its complete server-side behavior.
+Keep each explanation concise (one or two sentences).
+
+Observed artifacts:
+${JSON.stringify(artifactInput, null, 2)}`;
+
+    const buildFallback = () => {
+      const cookieFallback: Record<string, { description: string; confidence: number }> = {};
+      for (const cookie of input.cookies) {
+        const name = cookie.name.toLowerCase();
+        let description = `${cookie.name} was observed as a ${cookie.category.toLowerCase()} cookie${cookie.provider ? ` associated with ${cookie.provider}` : ''}. Its exact behavior should be confirmed from the site's vendor documentation.`;
+        let confidence = 3;
+        if (name === '_ga' || name.startsWith('_ga_') || cookie.provider === 'Google Analytics') {
+          description = `${cookie.name} is a Google Analytics measurement cookie used to distinguish visitors and maintain analytics session information. The scan observed the cookie; it cannot confirm every server-side use.`;
+          confidence = 8;
+        }
+        cookieFallback[cookie.name] = { description, confidence };
+      }
+      return {
+        cookies: cookieFallback,
+        trackers: Object.fromEntries(input.trackers.map((tracker) => [
+          `${tracker.name}|${tracker.domain}`,
+          { description: `${tracker.name} was observed contacting ${tracker.domain} as a ${tracker.type} tracker. ${tracker.risk || "Review the site's disclosure and consent controls for this service."}`, confidence: 4 },
+        ])),
+        findings: Object.fromEntries(input.findings.map((finding, index) => [
+          String(index), `${finding.title}. Observed evidence: ${finding.evidence || 'No additional evidence was recorded.'} Recommended action: ${finding.recommendation || "Review this finding against the site's documented practices."}`,
+        ])),
+        consistency: Object.fromEntries(input.inconsistencies.map((issue, index) => [
+          String(index), `${issue.type.replace(/_/g, ' ')} (${issue.severity}): ${issue.description}`,
+        ])),
+      };
+    };
+
+    let raw: string | null = null;
+    const client = getClient();
+    if (client) {
+      try {
+        const completion = await client.chat.completions.create({
+          model: config.GROQ_ANALYSIS_MODEL,
+          messages: [{ role: 'system', content: 'Return only the requested JSON.' }, { role: 'user', content: prompt }],
+          temperature: 0,
+          max_tokens: 1400,
+          response_format: { type: 'json_object' },
+        });
+        raw = completion.choices[0]?.message?.content || null;
+      } catch (error) {
+        logger.warn({ err: error, domain: input.domain }, 'Observed artifact LLM enrichment failed');
+      }
+    }
+
+    if (!raw && config.GEMINI_API_KEY) {
+      raw = await this.callGeminiWithHistory([{ role: 'user', parts: [{ text: prompt }] }]);
+    }
+    if (!raw) return buildFallback();
+
+    try {
+      const parsed = parseJsonResponse(raw) as any;
+      const cleanText = (value: unknown, fallback = '') => typeof value === 'string' ? value.trim().slice(0, 1200) : fallback;
+      const cleanConfidence = (value: unknown) => {
+        const number = typeof value === 'number' ? value : Number(value);
+        return Number.isFinite(number) ? Math.max(1, Math.min(10, Math.round(number))) : 1;
+      };
+      const cookieMap: Record<string, { description: string; confidence: number }> = {};
+      for (const [key, value] of Object.entries(parsed?.cookies || {})) {
+        const item = value as any;
+        const description = cleanText(typeof item === 'string' ? item : item?.description);
+        if (description) cookieMap[key] = { description, confidence: cleanConfidence(item?.confidence) };
+      }
+      const trackerMap: Record<string, { description: string; confidence: number }> = {};
+      for (const [key, value] of Object.entries(parsed?.trackers || {})) {
+        const item = value as any;
+        const description = cleanText(typeof item === 'string' ? item : item?.description);
+        if (description) trackerMap[key] = { description, confidence: cleanConfidence(item?.confidence) };
+      }
+      const textMap = (value: unknown) => Object.fromEntries(
+        Object.entries((value || {}) as Record<string, unknown>)
+          .map(([key, text]) => [key, cleanText(text)])
+          .filter(([, text]) => text)
+      );
+      // Keep evidence-based descriptions for artifacts the model omitted. This
+      // prevents a valid-but-incomplete provider response from producing blank
+      // cells in the report.
+      const fallback = buildFallback();
+      return {
+        cookies: { ...fallback.cookies, ...cookieMap },
+        trackers: { ...fallback.trackers, ...trackerMap },
+        findings: { ...fallback.findings, ...textMap(parsed?.findings) },
+        consistency: { ...fallback.consistency, ...textMap(parsed?.consistency) },
+      };
+    } catch (error) {
+      logger.warn({ err: error, domain: input.domain }, 'Observed artifact LLM response was invalid');
+      return buildFallback();
+    }
+  }
+
   async analyze(input: AnalysisInput): Promise<LLMAnalysisResult> {
     const prompt = buildAnalysisPrompt(input);
     const client = getClient();

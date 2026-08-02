@@ -22,6 +22,43 @@ const contactInquirySchema = z.object({
   gdprConsent: z.literal(true),
 });
 
+async function enrichReportArtifacts(scan: any, report: any): Promise<any> {
+  const existing = (report.llmAnalysis || {}) as any;
+  const hasCookieDescriptions = existing.cookieExplanations && Object.keys(existing.cookieExplanations).length > 0;
+  const hasTrackerDescriptions = existing.trackerExplanations && Object.keys(existing.trackerExplanations).length > 0;
+  const hasFindingDescriptions = existing.findingExplanations && Object.keys(existing.findingExplanations).length > 0;
+  const hasConsistencyDescriptions = existing.consistencyExplanations && Object.keys(existing.consistencyExplanations).length > 0;
+
+  if (hasCookieDescriptions && hasTrackerDescriptions && hasFindingDescriptions && hasConsistencyDescriptions) {
+    return existing;
+  }
+
+  const artifactExplanations = await llmAnalyzer.explainObservedArtifacts({
+    domain: scan.website.domain,
+    cookies: scan.cookies,
+    trackers: scan.trackers,
+    findings: report.findings,
+    inconsistencies: Array.isArray(report.inconsistencies) ? report.inconsistencies : [],
+  }).catch(() => ({ cookies: {}, trackers: {}, findings: {}, consistency: {} }));
+
+  const enriched = {
+    ...existing,
+    cookieExplanations: { ...(existing.cookieExplanations || {}), ...artifactExplanations.cookies },
+    trackerExplanations: { ...(existing.trackerExplanations || {}), ...artifactExplanations.trackers },
+    findingExplanations: { ...(existing.findingExplanations || {}), ...artifactExplanations.findings },
+    consistencyExplanations: { ...(existing.consistencyExplanations || {}), ...artifactExplanations.consistency },
+  };
+
+  const hasNewDescriptions = Object.keys(enriched.cookieExplanations).length > 0
+    || Object.keys(enriched.trackerExplanations).length > 0
+    || Object.keys(enriched.findingExplanations).length > 0
+    || Object.keys(enriched.consistencyExplanations).length > 0;
+  if (hasNewDescriptions) {
+    await prisma.riskReport.update({ where: { id: report.id }, data: { llmAnalysis: enriched } });
+  }
+  return enriched;
+}
+
 export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
 
   fastify.post('/api/contact', async (request, reply) => {
@@ -263,6 +300,7 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
       }
 
       const report = scan.riskReport;
+      const aiAssessment = await enrichReportArtifacts(scan, report);
       const ragAnalysis = (report.llmAnalysis as {
         ragAnalysis?: {
           overall_risk_score?: number | null;
@@ -322,7 +360,7 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
               ['Privacy Policy', 'Cookies', 'GDPR', 'CCPA'].some((c) => f.category.includes(c))
             ),
           },
-          aiAssessment: report.llmAnalysis,
+          aiAssessment,
             recommendations: report.findings
             .filter((f) => f.recommendation)
             .map((f) => ({

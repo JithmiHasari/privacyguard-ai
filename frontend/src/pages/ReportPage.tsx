@@ -110,6 +110,7 @@ export default function ReportPage() {
           {activeSection === 'consistency' && <ConsistencySection report={report} />}
           {activeSection === 'findings' && (
             <FindingsSection
+              report={report}
               findings={report.findings}
               expanded={expandedFinding}
               onToggle={setExpandedFinding}
@@ -134,9 +135,10 @@ export default function ReportPage() {
 
 function ConsistencySection({ report }: { report: ReportResponse }) {
   const consistency = report.sections.consistency;
-  const score = consistency?.score ?? 0;
+  const score = consistency?.score ?? null;
   const issues = consistency?.inconsistencies ?? [];
-  const scoreColor = score >= 80 ? '#10b981' : score >= 50 ? '#f59e0b' : '#ef4444';
+  const explanations = report.sections.aiAssessment?.consistencyExplanations || {};
+  const scoreColor = score === null ? '#64748b' : score >= 80 ? '#10b981' : score >= 50 ? '#f59e0b' : '#ef4444';
 
   return (
     <div className="space-y-6">
@@ -147,14 +149,13 @@ function ConsistencySection({ report }: { report: ReportResponse }) {
             <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>Compares stated website policies against observed runtime network signals.</p>
           </div>
           <div className="consistency-score" style={{ borderColor: `${scoreColor}88` }}>
-            <span style={{ color: scoreColor }}>{score}</span>
+            <span style={{ color: scoreColor }}>{score === null ? 'N/A' : score}</span>
             <small style={{ color: 'var(--text-muted)' }}>/100</small>
           </div>
         </div>
-        <div className="consistency-meter"><span style={{ width: `${Math.max(0, Math.min(100, score))}%`, background: scoreColor }} /></div>
+        <div className="consistency-meter"><span style={{ width: `${score === null ? 0 : Math.max(0, Math.min(100, score))}%`, background: scoreColor }} /></div>
         <div className="flex items-center gap-2 mt-4 text-sm font-semibold" style={{ color: scoreColor }}>
-          {issues.length === 0 ? <CheckCircle2 size={18} /> : <GitCompareArrows size={18} />}
-          {issues.length === 0 ? 'Observed runtime behavior matches all available policy signals.' : `${issues.length} consistency issue${issues.length === 1 ? '' : 's'} detected`}
+          {score === null ? 'Consistency analysis unavailable.' : issues.length === 0 ? 'Observed runtime behavior matches all available policy signals.' : `${issues.length} consistency issue${issues.length === 1 ? '' : 's'} detected`}
         </div>
       </div>
 
@@ -169,7 +170,7 @@ function ConsistencySection({ report }: { report: ReportResponse }) {
                 <div className={`consistency-severity severity-${issue.severity.toLowerCase()}`}>{issue.severity}</div>
                 <div>
                   <p className="font-bold text-base capitalize" style={{ color: 'var(--text-main)' }}>{issue.type.replace(/_/g, ' ')}</p>
-                  <p className="text-sm mt-1 leading-relaxed" style={{ color: 'var(--text-muted)' }}>{issue.description}</p>
+                  <p className="text-sm mt-1 leading-relaxed" style={{ color: 'var(--text-muted)' }}>{explanations[String(index)] || issue.description}</p>
                 </div>
               </div>
             ))}
@@ -402,6 +403,7 @@ function CookiesSection({ report }: { report: ReportResponse }) {
 
 function TrackersSection({ report }: { report: ReportResponse }) {
   const trackers = report.sections.trackers?.items || [];
+  const explanations = report.sections.aiAssessment?.trackerExplanations || {};
 
   return (
     <div className="space-y-6">
@@ -419,6 +421,9 @@ function TrackersSection({ report }: { report: ReportResponse }) {
                   <p className="font-bold text-sm" style={{ color: 'var(--text-main)' }}>{tracker.name}</p>
                   <p className="text-xs font-mono mt-0.5" style={{ color: 'var(--text-muted)' }}>{tracker.domain}</p>
                   {tracker.risk && <p className="text-xs font-semibold mt-1" style={{ color: '#f97316' }}>{tracker.risk}</p>}
+                  {explanations[`${tracker.name}|${tracker.domain}`] && (
+                    <p className="text-xs mt-2 leading-relaxed" style={{ color: 'var(--text-muted)' }}>{explanations[`${tracker.name}|${tracker.domain}`].description}</p>
+                  )}
                 </div>
                 <span className="px-3 py-1 rounded-full text-xs font-bold badge-info capitalize">
                   {tracker.type}
@@ -487,14 +492,17 @@ function SecuritySection({ report }: { report: ReportResponse }) {
 }
 
 function FindingsSection({
+  report,
   findings,
   expanded,
   onToggle,
 }: {
+  report: ReportResponse;
   findings: Finding[];
   expanded: string | null;
   onToggle: (id: string | null) => void;
 }) {
+  const explanations = report.sections.aiAssessment?.findingExplanations || {};
   const grouped = findings.reduce(
     (acc, f) => {
       (acc[f.category] ||= []).push(f);
@@ -530,6 +538,12 @@ function FindingsSection({
                   </button>
                   {expanded === finding.id && (
                     <div className="px-4 pb-4 pt-2 space-y-3 border-t" style={{ borderColor: 'var(--glass-border)' }}>
+                      {explanations[String(report.findings.indexOf(finding))] && (
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>AI Explanation</p>
+                          <p className="text-sm mt-1 leading-relaxed" style={{ color: 'var(--text-main)' }}>{explanations[String(report.findings.indexOf(finding))]}</p>
+                        </div>
+                      )}
                       {finding.evidence && (
                         <div>
                           <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>Evidence</p>

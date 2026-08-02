@@ -199,10 +199,6 @@ export class ScanService {
         llmSummary ?? undefined
       );
 
-      // Optional LLM cookie explanations (cosmetic, not scored)
-      const geminiCookieExplanations = await llmAnalyzer.explainCookies(cookieAnalysis.cookies, domain)
-        .catch(() => ({}));
-
       // RAG-based narrative (also cosmetic)
       const { generateRiskScore } = await import('./rag/riskScorer.js');
       const { analyzeConsistency } = await import('./consistency/consistencyAnalyzer.js');
@@ -230,6 +226,13 @@ export class ScanService {
       }));
       const consistencyReport = await analyzeConsistency(policyResult.structuredData, behaviorData)
         .catch(() => ({ consistency_score: null, inconsistencies: [], summary: 'Consistency analysis unavailable.' }));
+      const artifactExplanations = await llmAnalyzer.explainObservedArtifacts({
+        domain,
+        cookies: cookieAnalysis.cookies,
+        trackers: trackerAnalysis.trackers,
+        findings: report.findings,
+        inconsistencies: consistencyReport.inconsistencies,
+      }).catch(() => ({ cookies: {}, trackers: {}, findings: {}, consistency: {} }));
 
       // Save risk report
       const severityMap: Record<string, FindingSeverity> = {
@@ -264,7 +267,10 @@ export class ScanService {
             structuredData: policyResult.structuredData as unknown as object,
             evidenceBasis: report.evidenceBasis as unknown as object,
             pdfSubScores: report.scores as unknown as object,
-            cookieExplanations: geminiCookieExplanations as unknown as object,
+            cookieExplanations: artifactExplanations.cookies as unknown as object,
+            trackerExplanations: artifactExplanations.trackers as unknown as object,
+            findingExplanations: artifactExplanations.findings as unknown as object,
+            consistencyExplanations: artifactExplanations.consistency as unknown as object,
             interactionMultiplierApplied: report.interactionMultiplierApplied,
             analysisMode: llmSummary ? 'llm_summary' : 'rule_based_summary',
             ragAnalysis: {
