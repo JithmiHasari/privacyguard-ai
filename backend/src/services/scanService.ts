@@ -221,9 +221,15 @@ export class ScanService {
         storage_keys: allStorageKeys
       };
 
-      const ragReport = await generateRiskScore(policyResult.structuredData).catch(() => ({ narrative: null }));
+      const ragReport = await generateRiskScore(policyResult.structuredData).catch(() => ({
+        overall_risk_score: null,
+        risk_label: null,
+        category_breakdown: [],
+        top_evidence: [],
+        narrative: null,
+      }));
       const consistencyReport = await analyzeConsistency(policyResult.structuredData, behaviorData)
-        .catch(() => ({ consistency_score: 100, inconsistencies: [] }));
+        .catch(() => ({ consistency_score: null, inconsistencies: [], summary: 'Consistency analysis unavailable.' }));
 
       // Save risk report
       const severityMap: Record<string, FindingSeverity> = {
@@ -260,9 +266,16 @@ export class ScanService {
             pdfSubScores: report.scores as unknown as object,
             cookieExplanations: geminiCookieExplanations as unknown as object,
             interactionMultiplierApplied: report.interactionMultiplierApplied,
+            analysisMode: llmSummary ? 'llm_summary' : 'rule_based_summary',
+            ragAnalysis: {
+              overall_risk_score: ragReport.overall_risk_score,
+              risk_label: ragReport.risk_label,
+              category_breakdown: ragReport.category_breakdown,
+              top_evidence: ragReport.top_evidence,
+            },
           },
           summary: report.summary,
-          ragNarrative: ragReport.narrative ?? report.summary,
+          ragNarrative: ragReport.narrative,
           consistencyScore: consistencyReport.consistency_score,
           inconsistencies: consistencyReport.inconsistencies as object[],
           findings: {

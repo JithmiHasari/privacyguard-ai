@@ -13,7 +13,35 @@ const createScanSchema = z.object({
   url: z.string().min(1, 'URL is required'),
 });
 
+const contactInquirySchema = z.object({
+  name: z.string().trim().min(1).max(120),
+  email: z.string().trim().email().max(320),
+  category: z.string().trim().min(1).max(120),
+  subject: z.string().trim().max(200).optional().default(''),
+  message: z.string().trim().min(1).max(10000),
+  gdprConsent: z.literal(true),
+});
+
 export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
+
+  fastify.post('/api/contact', async (request, reply) => {
+    const parsed = contactInquirySchema.safeParse(request.body);
+    if (!parsed.success) {
+      return reply.status(400).send({ error: 'Invalid contact inquiry', details: parsed.error.flatten() });
+    }
+
+    try {
+      const inquiry = await prisma.contactInquiry.create({ data: parsed.data });
+      return reply.status(201).send({
+        ticketId: inquiry.id,
+        status: inquiry.status,
+        message: 'Inquiry stored successfully. Our team will review it.',
+      });
+    } catch (error) {
+      fastify.log.error(error);
+      return reply.status(503).send({ error: 'Unable to store contact inquiry right now.' });
+    }
+  });
 
   fastify.post(
     '/api/scan',
@@ -140,6 +168,15 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
         return reply.status(404).send({ error: 'Scan not found' });
       }
 
+      const ragAnalysis = (scan.riskReport?.llmAnalysis as {
+        ragAnalysis?: {
+          overall_risk_score?: number | null;
+          risk_label?: string | null;
+          category_breakdown?: unknown[];
+          top_evidence?: unknown[];
+        };
+      } | null)?.ragAnalysis || null;
+
       return reply.send({
         id: scan.id,
         status: scan.status,
@@ -173,6 +210,7 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
               scores: scan.riskReport.scores,
               summary: scan.riskReport.summary,
               ragNarrative: scan.riskReport.ragNarrative,
+              ragAnalysis,
               consistencyScore: scan.riskReport.consistencyScore,
               inconsistencies: scan.riskReport.inconsistencies,
               securityHeaders: scan.riskReport.securityHeaders,
@@ -225,6 +263,14 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
       }
 
       const report = scan.riskReport;
+      const ragAnalysis = (report.llmAnalysis as {
+        ragAnalysis?: {
+          overall_risk_score?: number | null;
+          risk_label?: string | null;
+          category_breakdown?: unknown[];
+          top_evidence?: unknown[];
+        };
+      } | null)?.ragAnalysis || null;
 
       return reply.send({
         scanId: scan.id,
@@ -241,6 +287,7 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
           scanDate: scan.completedAt,
         },
         scores: report.scores,
+        ragAnalysis,
         sections: {
           privacyPolicy: {
             pages: scan.pages.filter((p) => p.pageType?.includes('privacy')),

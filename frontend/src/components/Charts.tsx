@@ -10,7 +10,7 @@ interface ScoreChartProps {
 }
 
 export function ScoreRadarChart({ scores }: ScoreChartProps) {
-  const data = Object.entries(scores).map(([key, value]) => ({
+  const data = Object.entries(scores).filter(([, value]) => value !== null).map(([key, value]) => ({
     category: SCORE_LABELS[key] || key,
     score: value,
     fullMark: 100,
@@ -37,6 +37,7 @@ export function ScoreRadarChart({ scores }: ScoreChartProps) {
 
 export function ScoreBarChart({ scores }: ScoreChartProps) {
   const data = Object.entries(scores)
+    .filter(([, value]) => value !== null)
     .map(([key, value]) => ({
       name: (SCORE_LABELS[key] || key).replace(' ', '\n'),
       score: value,

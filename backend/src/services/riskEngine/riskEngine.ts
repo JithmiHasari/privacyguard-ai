@@ -23,7 +23,7 @@ export interface RiskReportResult {
   overallRisk: RiskLevel;
   overallScore: number;
   scores: PolicySubScores;
-  legacyScores: Record<string, number>;
+  legacyScores: Record<string, number | null>;
   evidenceBasis: EvidenceBasis;
   findings: Array<{
     category: string;
@@ -510,7 +510,7 @@ export class RiskEngine {
       buildAlgorithmicSummary(domain, overallScore, overallRisk, evidenceBasis, findings.length);
 
     // ── Legacy score map for DB/UI compatibility (inverted: risk→quality) ─────
-    const legacyScores: Record<string, number> = {
+    const legacyScores: Record<string, number | null> = {
       privacyTransparency: Math.round((1 - scores.TR / 10) * 100),
       cookieCompliance:    Math.round((1 - scores.RP / 10) * 100),
       security:            Math.round((1 - scores.SM / 10) * 100),
@@ -519,8 +519,10 @@ export class RiskEngine {
       dataCollection:      Math.round((1 - scores.CS / 10) * 100),
       internationalTransfer: Math.round((1 - scores.RC / 10) * 100),
       userRights:          Math.round((1 - scores.UR / 10) * 100),
-      childrenPrivacy:     80,
-      aiDataUsage:         80,
+      // These dimensions are not currently supported by the evidence engine.
+      // Null prevents an unassessed category from looking like a measured score.
+      childrenPrivacy:     null,
+      aiDataUsage:         null,
     };
 
     return {

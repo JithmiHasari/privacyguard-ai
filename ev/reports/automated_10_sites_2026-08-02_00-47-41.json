@@ -1,0 +1,160 @@
+{
+  "timestamp": "2026-08-02_00-47-41",
+  "diagnostics": {
+    "status": "success",
+    "download_mbps": 24.54,
+    "upload_mbps": 4.86,
+    "ping_ms": 219.12,
+    "server": "Transworld Enterprise Services"
+  },
+  "opp115_metrics": {
+    "precision": 78.57,
+    "recall": 100.0,
+    "f1_score": 88.0
+  },
+  "statistics": {
+    "mean": 47.6,
+    "variance": 190.44,
+    "std_dev": 13.8,
+    "min": 32.0,
+    "max": 84.0
+  },
+  "risk_breakdown": {
+    "LOW": 0,
+    "MEDIUM": 7,
+    "HIGH": 2,
+    "CRITICAL": 1
+  },
+  "sites": [
+    {
+      "status": "COMPLETED",
+      "scan_id": "34273364",
+      "overall_score": 47.0,
+      "overall_risk": "MEDIUM",
+      "findings_count": 7,
+      "summary": "DuckDuckGo.com has demonstrated a strong commitment to user privacy, with no advertising or analytics trackers detected and no third-party cookies found. The website also lacks a privacy policy, which is a notable omission. Overall, the risk assessment indicates a very low risk to user privacy.",
+      "rag_narrative": "**Overall Verdict**\n\nOur analysis indicates that your organization has a very low risk of privacy breaches, with a score of 0 out of 100. This is a positive outcome, suggesting that your policies and practices are well-aligned with privacy regulations.\n\n**Key Risk Drivers**\n\n* **No sensitive data collected**: We found no evidence of sensitive data being collected, which reduces the risk of unauthorized access or misuse.\n* **No third-party sharing**: Our analysis revealed no instances of sharing data with third-party organizations, minimizing the risk of data breaches or unauthorized use.\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary, which reduces the risk of data breaches or unauthorized access.\n* **Clear user rights**: Our analysis found that user rights are silent, suggesting that users have clear understanding of their rights and how their data is being used.\n* **Strong security measures**: We found no evidence of security vulnerabilities or weaknesses, indicating that your organization has robust security measures in place to protect user data.\n\n**What This Means For You**\n\nThis low risk score means that your organization is well-positioned to protect user data and maintain trust with your customers. You can continue to focus on delivering high-quality services without worrying about significant privacy risks.\n\n**Positive Signals**\n\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary.\n* **Clear user rights**: Our analysis found that user rights are silent, suggesting that users have clear understanding of their rights and how their data is being used.\n* **Strong security measures**: We found no evidence of security vulnerabilities or weaknesses, indicating that your organization has robust security measures in place to protect user data.",
+      "wait_time": 27.26,
+      "ping_ms": 153.65,
+      "domain": "duckduckgo.com",
+      "category": "Search Engine"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "c6e08299",
+      "overall_score": 34.0,
+      "overall_risk": "MEDIUM",
+      "findings_count": 5,
+      "summary": "Signal.org has a strong foundation for protecting user privacy, with a clear and accessible privacy policy in place. The website does not collect or track user data through advertising, analytics, or cookies, which minimizes potential risks to user confidentiality. Overall, the assessment indicates a low risk profile for Signal.org's handling of user data.",
+      "rag_narrative": "**Overall Verdict**\n\nYour organization's privacy practices carry a moderate risk level, with a score of 39.4 out of 100. While there are some areas of concern, there are also some positive signals that suggest a commitment to protecting user data.\n\n**Key Risk Drivers**\n\n* **Collection of sensitive data**: Your organization collects financial data, including bank account details and credit scores, which carries a high risk. This data requires PCI-DSS compliance, and there is a risk of unauthorized access or data breaches.\n* **Third-party sharing**: Your organization shares data with law enforcement or government agencies on request, which creates surveillance risks. Additionally, policies that allow broad discretionary disclosure to affiliates or partners without listing specific recipients or restricting downstream use create unlimited data flow risk.\n* **Data retention**: Your organization retains data indefinitely, which violates GDPR Article 5(1)(e) storage limitation principle. This also undermines GDPR Article 17 right to erasure, also known as the \"right to be forgotten.\"\n* **Security**: Policies that do not mention encryption of personal data at rest or in transit indicate a potential security gap. Additionally, broad internal access to personal data without mentioning role-based access control or employee training presents insider threat and data leakage risks.\n\n**What This Means For You**\n\nThese risks can have real-world consequences, such as data breaches, unauthorized access, or surveillance. Users may lose trust in your organization, and regulatory fines may be imposed. It is essential to address these risks to protect user data and maintain a positive reputation.\n\n**Positive Signals**\n\n* **User rights**: Your organization has disclosed user rights, which is a positive signal.\n* **Security**: Your organization has disclosed security measures, including encryption, which is a positive signal.\n* **Data collection**: Your organization has disclosed data collection practices, which is a positive signal.",
+      "wait_time": 18.94,
+      "ping_ms": 89.56,
+      "domain": "signal.org",
+      "category": "Privacy Messaging"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "2fc4fbe2",
+      "overall_score": 51.0,
+      "overall_risk": "HIGH",
+      "findings_count": 14,
+      "summary": "Wikipedia.org has a low risk profile, with no detected advertising or analytics trackers, no third-party cookies, and a comprehensive privacy policy in place. The website's transparent approach to user data handling contributes to its strong privacy posture. Overall, our assessment indicates a high level of user data protection.",
+      "rag_narrative": "**Overall Verdict**\n\nOur analysis indicates that your organization has a very low risk of privacy breaches, with a score of 0 out of 100. This is a positive outcome, suggesting that your policies and practices are well-aligned with privacy regulations.\n\n**Key Risk Drivers**\n\n* **No sensitive data collected**: We found no evidence of sensitive data being collected, which reduces the risk of unauthorized access or misuse.\n* **No third-party sharing**: Our analysis revealed no instances of sharing data with third-party organizations, minimizing the risk of data breaches or unauthorized use.\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary, which reduces the risk of data breaches or unauthorized access.\n* **Clear user rights**: Our analysis found that user rights are silent, suggesting that users have clear understanding of their rights and how their data is being used.\n* **Strong security measures**: We found no evidence of security vulnerabilities or weaknesses, indicating that your organization has robust security measures in place to protect user data.\n\n**What This Means For You**\n\nThis low risk score means that your organization is well-positioned to protect user data and maintain trust with your customers. You can continue to focus on delivering high-quality services without worrying about significant privacy risks.\n\n**Positive Signals**\n\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary.\n* **Clear user rights**: Our analysis found that user rights are silent, suggesting that users have clear understanding of their rights and how their data is being used.\n* **Strong security measures**: We found no evidence of security vulnerabilities or weaknesses, indicating that your organization has robust security measures in place to protect user data.",
+      "wait_time": 18.78,
+      "ping_ms": 187.71,
+      "domain": "wikipedia.org",
+      "category": "Non-Profit Encyclopedia"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "2152d29e",
+      "overall_score": 44.0,
+      "overall_risk": "MEDIUM",
+      "findings_count": 3,
+      "summary": "Our website privacy risk assessment of github.com found that the site has a comprehensive privacy policy in place, but it is missing several key policy sections, including information on candidate privacy and data processing agreements. Despite this, the site does not use advertising or third-party cookies, and only uses one analytics tracker.",
+      "rag_narrative": "**Overall Verdict**\n\nYour organization's data handling practices pose a moderate risk to user privacy, with a score of 43.4 out of 100. While there are some areas of concern, there are also some positive signals that suggest a commitment to protecting user data.\n\n**Key Risk Drivers**\n\n* **Data Collection**: The collection of sensitive data such as health and financial information without explicit consent or a specific legal basis is a significant risk. This is particularly concerning given the high sensitivity of this data.\n* **Third-Party Sharing**: The policy of sharing data with law enforcement or government agencies on request without notifying users creates surveillance risks. Additionally, the lack of specificity in listing recipients and restricting downstream use creates unlimited data flow risk.\n* **Retention**: The indefinite retention of data violates the GDPR's storage limitation principle, which requires data to be kept no longer than necessary. This also undermines the right to erasure, or the \"right to be forgotten.\"\n* **User Rights**: The absence of opt-out mechanisms for behavioral advertising violates GDPR and CCPA requirements for opt-in consent for non-essential tracking.\n\n**What This Means For You**\n\nThese risks can have real-world consequences for your users, including increased surveillance, unauthorized data sharing, and indefinite retention of sensitive information. This can erode trust in your organization and potentially lead to reputational damage.\n\n**Positive Signals**\n\n* **User Rights**: Your organization has disclosed the right to access, object, and withdraw consent, which is a positive step towards protecting user rights.\n* **Security**: Your organization has disclosed encryption, SSL, and audit measures, which suggests a commitment to protecting user data.\n* **Risks**: Your organization has disclosed potential risks and limitations, which is a positive step towards transparency and accountability.",
+      "wait_time": 73.11,
+      "ping_ms": 152.26,
+      "domain": "github.com",
+      "category": "Developer Platform"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "d4014b06",
+      "overall_score": 84.0,
+      "overall_risk": "CRITICAL",
+      "findings_count": 11,
+      "summary": "Stripe.com has a comprehensive privacy policy in place, but it lacks several key policy sections, including specific notices for EU consultants, sessions, and data processing agreements. The site also tracks user behavior with multiple advertising and analytics tools, and uses a significant number of third-party cookies.",
+      "rag_narrative": "**Overall Verdict**\n\nOur risk assessment indicates a moderate level of risk to user privacy, with a score of 33.8 out of 100. While there are some areas of concern, the overall risk is not extremely high.\n\n**Key Risk Drivers**\n\n* **Sensitive Data Collection**: The company collects a wide range of sensitive data, including health, biometric, and financial information, without explicit consent or a specific legal basis. This is a high-risk area, as it may violate GDPR Article 9 and HIPAA regulations.\n* **Indefinite Data Retention**: The company retains data indefinitely, which violates the GDPR's storage limitation principle and the right to erasure. This is a moderate-risk area, as it may lead to data breaches and non-compliance with regulations.\n* **Lack of User Rights**: The company does not provide clear opt-out mechanisms for behavioral advertising, which violates GDPR and CCPA regulations. This is a moderate-risk area, as it may lead to user dissatisfaction and regulatory non-compliance.\n* **Security Gaps**: The company's policies do not mention encryption of personal data at rest or in transit, which is a potential security gap. This is a moderate-risk area, as it may lead to data breaches and non-compliance with regulations.\n\n**What This Means For You**\n\nThis risk assessment indicates that the company may not be fully compliant with regulations and may be collecting and retaining sensitive data without proper consent. This may lead to data breaches, regulatory fines, and user dissatisfaction. However, the company has disclosed some information about data collection and retention, which is a positive step towards transparency.\n\n**Positive Signals**\n\n* **No Third-Party Sharing**: The company explicitly denies sharing personal data with third parties, which is a positive signal towards data protection.\n* **Disclosure of User Rights**: The company discloses some information about user rights, including the right to object and the right to withdraw consent, which is a positive signal towards transparency.\n* **Disclosure of Security Measures**: The company discloses some information about security measures, including encryption and access control, which is a positive signal towards data protection.",
+      "wait_time": 67.17,
+      "ping_ms": 159.67,
+      "domain": "stripe.com",
+      "category": "Fintech & Payments"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "d486223f",
+      "overall_score": 32.0,
+      "overall_risk": "MEDIUM",
+      "findings_count": 9,
+      "summary": "Mozilla.org has a strong foundation for website privacy, with a clear privacy policy in place and no advertising or third-party cookies detected. However, the site is missing key policy sections, including information on website tracking and cookie settings, which may leave users uncertain about their data handling. Overall, the site's low risk score suggests a commitment to user privacy.",
+      "rag_narrative": "**Overall Verdict**\n\nOur risk assessment indicates a moderate level of risk to user privacy, with a score of 39.4 out of 100. While there are some areas of concern, we have also identified some positive signals that suggest a commitment to protecting user data.\n\n**Key Risk Drivers**\n\n* **High-risk data collection**: We found that your organization collects sensitive financial data, including bank account details and credit scores, which carries a high risk of data breaches and unauthorized access.\n* **Unclear third-party sharing**: Your policies do not clearly outline the types of data shared with third parties, which creates uncertainty and potential risks for users.\n* **Inadequate data retention**: Your organization retains data for an indefinite period, which may violate GDPR and CCPA regulations.\n* **Limited user rights**: Your policies do not provide clear opt-out mechanisms for behavioral advertising, which may violate GDPR and CCPA requirements.\n\n**What This Means For You**\n\nThese risks may impact your users' trust and confidence in your organization. Inadequate data protection and unclear policies may lead to data breaches, unauthorized access, and reputational damage. It is essential to address these risks and implement measures to protect user data and ensure compliance with relevant regulations.\n\n**Positive Signals**\n\n* **Clear user rights**: Your organization provides a clear opt-out mechanism for behavioral advertising, which demonstrates a commitment to user rights and data protection.\n* **Secure data transmission**: Your policies mention the use of HTTPS and secure data transmission, which suggests a focus on protecting user data.\n* **Data subject access requests**: Your organization has a process in place for handling data subject access requests, which demonstrates a commitment to transparency and user rights.",
+      "wait_time": 35.0,
+      "ping_ms": 130.04,
+      "domain": "mozilla.org",
+      "category": "Browser & Non-Profit"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "37827f26",
+      "overall_score": 39.0,
+      "overall_risk": "MEDIUM",
+      "findings_count": 5,
+      "summary": "Our website privacy risk assessment of proton.me found that the site has a perfect score with no identified risks, and it has a comprehensive privacy policy in place. However, we noticed that multiple sections of the site are missing their respective privacy policies, which could be a concern for users seeking transparency. Overall, the site's current setup suggests a strong commitment to user privacy.",
+      "rag_narrative": "**Overall Verdict**\n\nYour organization's data handling practices pose a moderate risk to user privacy, with a score of 39.7 out of 100. While there are some areas of concern, there are also some positive signals that suggest a commitment to protecting user data.\n\n**Key Risk Drivers**\n\n* **High-risk data collection**: Your organization collects sensitive financial data, including bank account details, credit card numbers, and credit scores, which carries a high risk of unauthorized access or misuse.\n* **Unclear third-party sharing**: Your policies permit sharing data with affiliates, partners, or third parties without listing specific recipients or restricting downstream use, creating an unlimited data flow risk.\n* **Inadequate data retention**: Your organization retains data indefinitely, violating the GDPR's storage limitation principle and undermining the right to erasure.\n* **Limited user rights**: Your policies do not provide clear opt-out mechanisms for behavioral advertising, violating GDPR and CCPA requirements.\n* **Potential security gaps**: Your policies do not mention encryption of personal data at rest or in transit, indicating a potential security gap.\n\n**What This Means For You**\n\nThese risks can lead to unauthorized access to sensitive data, surveillance, and reputational damage. Users may lose trust in your organization, and regulatory fines may be imposed for non-compliance with data protection laws.\n\n**Positive Signals**\n\n* **Encryption of personal data**: Your organization encrypts personal data at rest and in transit, which is a positive signal for data security.\n* **Clear purpose statements**: Your policies disclose the purposes for which data is collected, which is a positive signal for transparency.\n* **User rights acknowledged**: Your policies acknowledge user rights, including the right to access and delete personal data, which is a positive signal for user empowerment.",
+      "wait_time": 51.05,
+      "ping_ms": 282.42,
+      "domain": "proton.me",
+      "category": "Privacy Suite"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "ebaea4d8",
+      "overall_score": 49.0,
+      "overall_risk": "MEDIUM",
+      "findings_count": 12,
+      "summary": "Our website privacy risk assessment of archive.org found no significant risks, with no advertising or analytics trackers detected and no third-party cookies present. The site does not have a publicly available privacy policy, but this does not appear to be a major concern given the low overall risk score. Overall, the assessment suggests that archive.org has a strong focus on user privacy.",
+      "rag_narrative": "**Overall Verdict**\n\nOur analysis indicates that your organization has a very low risk of privacy breaches, with a score of 0 out of 100. This is a positive outcome, suggesting that your policies and practices are well-aligned with privacy regulations.\n\n**Key Risk Drivers**\n\n* **No sensitive data collected**: We found no evidence of sensitive data being collected, which reduces the risk of unauthorized access or misuse.\n* **No third-party sharing**: Our analysis revealed no instances of sharing data with third-party organizations, minimizing the risk of data breaches or unauthorized use.\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary, which reduces the risk of data breaches or unauthorized access.\n* **Clear user rights**: Our analysis found that user rights are silent, suggesting that users have clear understanding of their rights and how their data is being used.\n* **Strong security measures**: We found no evidence of security vulnerabilities or weaknesses, indicating that your organization has robust security measures in place to protect user data.\n\n**What This Means For You**\n\nThis low risk score means that your organization is well-positioned to protect user data and maintain trust with your customers. You can continue to focus on delivering high-quality services without worrying about significant privacy risks.\n\n**Positive Signals**\n\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary.\n* **Clear user rights**: Our analysis found that user rights are silent, suggesting that users have clear understanding of their rights and how their data is being used.\n* **Strong security measures**: We found no evidence of security vulnerabilities or weaknesses, indicating that your organization has robust security measures in place to protect user data.",
+      "wait_time": 38.32,
+      "ping_ms": 402.75,
+      "domain": "archive.org",
+      "category": "Digital Library"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "7bdfdc05",
+      "overall_score": 43.0,
+      "overall_risk": "MEDIUM",
+      "findings_count": 11,
+      "summary": "Our website privacy risk assessment found that wordpress.org has a low risk score, indicating a strong focus on user privacy. However, the site lacks a comprehensive privacy policy, and certain policy sections are missing, including information on cookies and image usage. Additionally, the site uses one advertising and one analytics tracker, but does not store any third-party cookies.",
+      "rag_narrative": "**Overall Verdict**\n\nOur risk assessment indicates a moderate level of risk to user privacy, with a score of 37.5 out of 100. While there are some areas of concern, the overall risk is not extremely high.\n\n**Key Risk Drivers**\n\n* **Device fingerprinting and precise geolocation data collection**: The company collects device fingerprinting data and precise geolocation information, which can be used to track users' online activities and physical movements.\n* **Sharing data with third parties**: The company shares data with third parties, including affiliates, partners, and law enforcement agencies, without providing clear information about the recipients or the purposes of the sharing.\n* **Indefinite data retention**: The company retains data indefinitely, which may violate GDPR and CCPA regulations that require data to be stored for no longer than necessary.\n* **Lack of opt-out mechanisms**: The company does not provide clear opt-out mechanisms for behavioural advertising, which may violate GDPR and CCPA regulations that require opt-in consent for non-essential tracking.\n\n**What This Means For You**\n\nThese risks may impact your online experience and data protection. For example, you may be tracked online without your consent, and your personal data may be shared with third parties without your knowledge. Additionally, you may not have control over how your data is used or retained.\n\n**Positive Signals**\n\n* **Clear disclosure of data collection**: The company provides clear information about the data it collects, including the types of data and the purposes of collection.\n* **Opt-out mechanisms available**: The company provides opt-out mechanisms for behavioural advertising, which allows users to control their data.\n* **HTTPS encryption**: The company uses HTTPS encryption to protect user data in transit.",
+      "wait_time": 30.26,
+      "ping_ms": 286.34,
+      "domain": "wordpress.org",
+      "category": "Open Source CMS"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "407135e2",
+      "overall_score": 53.0,
+      "overall_risk": "HIGH",
+      "findings_count": 11,
+      "summary": "Our website privacy risk assessment of about.google found no significant risks, with no advertising or third-party cookies detected and a comprehensive privacy policy in place. The site's use of a single analytics tracker does not pose a substantial risk to user data. Overall, the assessment indicates a strong commitment to user privacy.",
+      "rag_narrative": "**Overall Verdict**\n\nOur analysis indicates that your organization has a very low risk of privacy breaches, with a score of 0 out of 100. This is a positive outcome, suggesting that your policies and practices are well-aligned with privacy regulations.\n\n**Key Risk Drivers**\n\n* **No sensitive data collected**: We found no evidence of sensitive data being collected, which reduces the risk of unauthorized access or misuse.\n* **No third-party sharing**: Our analysis revealed no instances of sharing data with third-party organizations, minimizing the risk of data breaches or unauthorized use.\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary, which reduces the risk of data breaches or unauthorized access.\n* **Clear user rights**: Our analysis found that user rights are silent, suggesting that users have clear understanding of their rights and how their data is being used.\n* **Strong security measures**: We found no evidence of security vulnerabilities or weaknesses, indicating that your organization has robust security measures in place to protect user data.\n\n**What This Means For You**\n\nThis low risk score means that your organization is well-positioned to protect user data and maintain trust with your customers. You can continue to focus on delivering high-quality services without worrying about significant privacy risks.\n\n**Positive Signals**\n\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary.\n* **Clear user rights**: Our analysis found that user rights are silent, suggesting that users have clear understanding of their rights and how their data is being used.\n* **Strong security measures**: We found no evidence of security vulnerabilities or weaknesses, indicating that your organization has robust security measures in place to protect user data.",
+      "wait_time": 13.47,
+      "ping_ms": 170.9,
+      "domain": "about.google",
+      "category": "Tech Portal"
+    }
+  ]
+}

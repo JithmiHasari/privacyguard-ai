@@ -17,6 +17,17 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  submitContact: (payload: {
+    name: string;
+    email: string;
+    category: string;
+    subject: string;
+    message: string;
+    gdprConsent: boolean;
+  }) => request<{ ticketId: string; status: string; message: string }>('/api/contact', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  }),
   createScan: (url: string) =>
     request<CreateScanResponse>('/api/scan', {
       method: 'POST',

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Mail, Shield, CheckCircle2, Send, Clock, Lock, MessageSquare, AlertCircle, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { api } from '../api/client';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -15,20 +16,25 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [ticketId, setTicketId] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message || !formData.gdprConsent) {
       return;
     }
 
     setLoading(true);
-    setTimeout(() => {
-      const generatedId = `PG-${Math.floor(100000 + Math.random() * 900000)}`;
-      setTicketId(generatedId);
+    setError('');
+    try {
+      const result = await api.submitContact(formData);
+      setTicketId(result.ticketId);
       setLoading(false);
       setSubmitted(true);
-    }, 800);
+    } catch (err) {
+      setLoading(false);
+      setError(err instanceof Error ? err.message : 'Unable to submit inquiry.');
+    }
   };
 
   return (
@@ -126,9 +132,8 @@ export default function ContactPage() {
                   Thank you, <strong>{formData.name}</strong>. Your inquiry has been logged under ticket reference number <code style={{ color: 'var(--accent-primary)', fontWeight: 'bold' }}>{ticketId}</code>.
                 </p>
                 <div className="glass-panel p-4 my-2 text-left w-full" style={{ background: 'rgba(30, 41, 59, 0.5)', borderRadius: '14px', fontSize: '0.88rem' }}>
-                  <div><strong>Submitted To:</strong> contact@privacyguard.com</div>
+                  <div><strong>Status:</strong> Stored for support review</div>
                   <div><strong>Category:</strong> {formData.category}</div>
-                  <div><strong>Estimated SLA:</strong> Under 24 hours</div>
                 </div>
                 <button
                   onClick={() => {
@@ -142,6 +147,7 @@ export default function ContactPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                {error && <div className="p-3 rounded-lg" style={{ color: 'var(--accent-danger)', background: 'rgba(239, 68, 68, 0.1)' }}>{error}</div>}
                 <div className="flex items-center justify-between border-b border-gray-700/50 pb-3">
                   <h2 style={{ fontSize: '1.5rem', fontWeight: 700 }}>Submit an Inquiry</h2>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>* Required fields</span>

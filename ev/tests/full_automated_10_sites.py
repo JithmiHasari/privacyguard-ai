@@ -62,6 +62,7 @@ def trigger_and_poll_scan(url: str, max_wait_sec: int = 240) -> dict:
         
         status = "PENDING"
         report = None
+        last_scan_payload = {}
         poll_start = time.perf_counter()
         
         while status not in ("COMPLETED", "FAILED") and (time.perf_counter() - poll_start) < max_wait_sec:
@@ -69,29 +70,45 @@ def trigger_and_poll_scan(url: str, max_wait_sec: int = 240) -> dict:
             st_res = requests.get(f"{API_BASE}/scan/{scan_id}", timeout=5)
             if st_res.status_code == 200:
                 sjson = st_res.json()
+                last_scan_payload = sjson
                 status = sjson.get("status", status)
                 if status == "COMPLETED":
-                    report = sjson.get("riskReport") or {}
+                    # The API exposes the completed risk report as `report`.
+                    # Keep `riskReport` as a backwards-compatible fallback for
+                    # older backend builds.
+                    report = sjson.get("report") or sjson.get("riskReport") or {}
                     break
                         
         wait_time = round(time.perf_counter() - start_time, 2)
         
-        if report:
+        if status == "COMPLETED" and report:
             return {
                 "status": "COMPLETED",
                 "scan_id": scan_id[:8] if scan_id else "N/A",
                 "overall_score": float(report.get("overallScore", 0.0)),
                 "overall_risk": report.get("overallRisk", "UNKNOWN"),
+                "rag_score": (report.get("ragAnalysis") or {}).get("overall_risk_score"),
+                "rag_label": (report.get("ragAnalysis") or {}).get("risk_label"),
+                "rag_category_breakdown": (report.get("ragAnalysis") or {}).get("category_breakdown", []),
                 "findings_count": len(report.get("findings", [])),
                 "summary": report.get("summary", ""),
                 "rag_narrative": report.get("ragNarrative", ""),
                 "wait_time": wait_time,
                 "ping_ms": ping_ms
             }
+        elif status == "COMPLETED":
+            return {
+                "status": "ERROR",
+                "scan_id": scan_id[:8] if scan_id else "N/A",
+                "error": "Backend reported COMPLETED but returned no report payload",
+                "wait_time": wait_time,
+                "ping_ms": ping_ms
+            }
         else:
             return {
-                "status": "TIMED_OUT" if status != "FAILED" else "FAILED",
+                "status": "TIMED_OUT" if status not in ("FAILED", "COMPLETED") else status,
                 "scan_id": scan_id[:8] if scan_id else "N/A",
+                "error": last_scan_payload.get("error") if last_scan_payload else None,
                 "wait_time": wait_time,
                 "ping_ms": ping_ms
             }
@@ -143,6 +160,7 @@ def run_automated_10_sites_evaluation(console: Console) -> dict:
     table.add_column("Ping (ms)", justify="right")
     table.add_column("Wait Time (s)", justify="right")
     table.add_column("Risk Score", justify="right")
+    table.add_column("RAG Score", justify="right")
     table.add_column("Risk Level", justify="center")
     table.add_column("Findings", justify="right")
     table.add_column("Status", justify="center")
@@ -174,6 +192,7 @@ def run_automated_10_sites_evaluation(console: Console) -> dict:
                     f"{res['ping_ms']} ms",
                     f"{res['wait_time']} s",
                     f"[bold green]{res['overall_score']}[/bold green]",
+                    str(res.get("rag_score", "N/A")),
                     f"[bold yellow]{res['overall_risk']}[/bold yellow]",
                     str(res['findings_count']),
                     "[bold green]COMPLETED[/bold green]"
@@ -185,6 +204,7 @@ def run_automated_10_sites_evaluation(console: Console) -> dict:
                     item["category"],
                     f"{res['ping_ms']} ms",
                     f"{res['wait_time']} s",
+                    "N/A",
                     "N/A",
                     "N/A",
                     "0",
@@ -255,11 +275,11 @@ def run_automated_10_sites_evaluation(console: Console) -> dict:
 - **OPP-115 Precision / Recall / F1:** {opp_res['metrics']['precision']}% / {opp_res['metrics']['recall']}% / {opp_res['metrics']['f1_score']}%
 
 ## 2. Tested Websites & Scores
-| # | Domain | Category | Ping (ms) | Wait Time (s) | Risk Level | Risk Score (0-100) | Findings |
-|---|---|---|---|---|---|---|---|
+| # | Domain | Category | Ping (ms) | Wait Time (s) | Risk Level | Risk Score (0-100) | RAG Score (0-100) | Findings |
+|---|---|---|---|---|---|---|---|---|
 """
     for idx, r in enumerate(site_results, 1):
-        md_report += f"| {idx} | `{r['domain']}` | {r['category']} | {r['ping_ms']} ms | {r['wait_time']} s | **{r.get('overall_risk', 'N/A')}** | {r.get('overall_score', 'N/A')} | {r.get('findings_count', 0)} |\n"
+        md_report += f"| {idx} | `{r['domain']}` | {r['category']} | {r['ping_ms']} ms | {r['wait_time']} s | **{r.get('overall_risk', 'N/A')}** | {r.get('overall_score', 'N/A')} | {r.get('rag_score', 'N/A')} | {r.get('findings_count', 0)} |\n"
 
     md_report += f"""
 ## 3. Network & Infrastructure Performance

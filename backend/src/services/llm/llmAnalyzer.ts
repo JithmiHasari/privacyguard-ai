@@ -343,8 +343,8 @@ function ruleBasedAnalysis(input: AnalysisInput): LLMAnalysisResult {
     dataCollection: input.trackers.length === 0 ? 100 : 70,
     internationalTransfer: 70,
     userRights: 70,
-    childrenPrivacy: 80,
-    aiDataUsage: 80,
+    childrenPrivacy: null,
+    aiDataUsage: null,
   };
 
   const hasPrivacyPolicy = input.policyContents.some((p) => p.type.includes('privacy'));
@@ -420,7 +420,8 @@ function ruleBasedAnalysis(input: AnalysisInput): LLMAnalysisResult {
     scores.userRights = 50;
   }
 
-  const avgScore = Object.values(scores).reduce((a, b) => a + b, 0) / Object.values(scores).length;
+  const measuredScores = Object.values(scores).filter((score): score is number => score !== null);
+  const avgScore = measuredScores.reduce((a, b) => a + b, 0) / measuredScores.length;
   let overallRisk: 'Critical' | 'High' | 'Medium' | 'Low' = 'Medium';
   if (avgScore <= 30) overallRisk = 'Critical';
   else if (avgScore <= 60) overallRisk = 'High';
@@ -429,7 +430,7 @@ function ruleBasedAnalysis(input: AnalysisInput): LLMAnalysisResult {
   const categoryApplicability = (Object.keys(scores) as Array<keyof RiskScores>)
     .reduce((acc, key) => {
       acc[key] = {
-        applicable: true,
+        applicable: scores[key] !== null,
         reason: 'Deterministic fallback — applicability not assessed, defaulting to applicable',
       };
       return acc;
@@ -481,6 +482,7 @@ function ruleBasedAnalysis(input: AnalysisInput): LLMAnalysisResult {
       },
     },
     cookieExplanations: {},
+    analysisMode: 'rule_based',
   };
 }
 
@@ -700,7 +702,7 @@ export class LLMAnalyzer {
 
   async checkPromptSafety(content: string): Promise<boolean> {
     const client = getClient();
-    if (!client) return true;
+    if (!client) return false;
 
     try {
       const completion = await client.chat.completions.create({
@@ -713,7 +715,7 @@ export class LLMAnalyzer {
       const score = parseFloat(completion.choices[0]?.message?.content || '0');
       return score < 0.5;
     } catch {
-      return true;
+      return false;
     }
   }
 

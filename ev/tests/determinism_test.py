@@ -51,7 +51,7 @@ def run_determinism_test(console: Console, target_url: str = "https://duckduckgo
                         sjson = status_res.json()
                         status = sjson.get("status", status)
                         if status == "COMPLETED":
-                            report_data = sjson.get("riskReport")
+                            report_data = sjson.get("report") or sjson.get("riskReport")
 
                 
                 wait_time = round(time.perf_counter() - start_time, 2)

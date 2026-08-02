@@ -24,7 +24,8 @@ export function getRiskBgClass(level: string): string {
   }
 }
 
-export function getScoreColor(score: number): string {
+export function getScoreColor(score: number | null): string {
+  if (score === null) return '#64748b';
   if (score <= 30) return '#ef4444';
   if (score <= 60) return '#f97316';
   if (score <= 80) return '#eab308';

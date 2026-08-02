@@ -81,8 +81,8 @@ export interface RiskScores {
   dataCollection: number;
   internationalTransfer: number;
   userRights: number;
-  childrenPrivacy: number;
-  aiDataUsage: number;
+  childrenPrivacy: number | null;
+  aiDataUsage: number | null;
 }
 
 export interface LLMFinding {
@@ -124,6 +124,7 @@ export interface LLMAnalysisResult {
   structuredData?: StructuredData;
   categoryApplicability?: RiskCategoryApplicability;
   cookieExplanations?: Record<string, { description: string; confidence: number }>;
+  analysisMode?: 'llm' | 'rule_based';
 }
 
 export interface EvidenceBasis {

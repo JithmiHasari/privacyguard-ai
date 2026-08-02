@@ -9,7 +9,7 @@ export interface Inconsistency {
 }
 
 export interface ConsistencyResult {
-  consistency_score: number;
+  consistency_score: number | null;
   inconsistencies: Inconsistency[];
   inconsistency_count: number;
   summary: string;

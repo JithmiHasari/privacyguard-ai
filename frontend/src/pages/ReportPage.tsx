@@ -184,6 +184,7 @@ function OverviewSection({ report }: { report: ReportResponse }) {
   const structuredData = (report.sections.aiAssessment as any)?.structuredData;
   const ragNarrative = (report.sections as any)?.ragNarrative;
   const policyAnalysis = (report.sections as any)?.privacyPolicy?.analysis;
+  const ragAnalysis = report.ragAnalysis;
 
   const categoryTitles: Record<string, string> = {
     data_collected: 'Data Collected & Types',
@@ -225,6 +226,20 @@ function OverviewSection({ report }: { report: ReportResponse }) {
             </div>
           ))}
         </div>
+
+        {ragAnalysis && (
+          <div className="mt-5 p-4 rounded-xl card-sub-panel">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-sm font-semibold" style={{ color: 'var(--text-muted)' }}>RAG semantic assessment</span>
+              <span className="text-lg font-extrabold" style={{ color: 'var(--text-main)' }}>
+                {ragAnalysis.overall_risk_score ?? 'N/A'} / 100 ({ragAnalysis.risk_label ?? 'Unavailable'})
+              </span>
+            </div>
+            <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
+              Based on retrieved policy-risk evidence across {ragAnalysis.category_breakdown.length} categories.
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Privacy Policy Summary Section */}
@@ -294,23 +309,7 @@ function OverviewSection({ report }: { report: ReportResponse }) {
   );
 }
 
-const COMMON_COOKIE_EXPLANATIONS: Record<string, { description: string; confidence: number }> = {
-  client_type: { description: 'Stores user client or device type for responsive layout optimization.', confidence: 8 },
-  t_fv: { description: 'First visit timestamp, used to distinguish new vs returning visitors.', confidence: 7 },
-  t_uid: { description: 'Unique user identifier tracking the user across sessions.', confidence: 8 },
-  t_sid: { description: 'Unique session identifier maintaining active user state.', confidence: 8 },
-  utm_channel: { description: 'Records the marketing channel or campaign that referred the visitor.', confidence: 9 },
-  hng: { description: 'Typically stores geographical routing or language preference.', confidence: 7 },
-  userLanguageML: { description: 'Saves the user\'s language preference for multilingual rendering.', confidence: 9 },
-  lzd_sid: { description: 'Lazada session identifier managing active user session.', confidence: 8 },
-  lzw_sid: { description: 'Lazada web session identifier managing active user session.', confidence: 8 },
-  cna: { description: 'Alibaba Cloud network analytics identifier for user behavior tracking.', confidence: 8 },
-  sca: { description: 'Typically used for shopping cart analytics or session tracking.', confidence: 7 },
-  atpsida: { description: 'Alibaba / Taobao tracking cookie for user personalization.', confidence: 8 },
-  cbc: { description: 'Typically used for cross-site behavioral tracking or analytics.', confidence: 6 },
-};
-
-function getCookieExplanation(cookieName: string, category: string, apiExplanations: Record<string, any>) {
+function getCookieExplanation(cookieName: string, apiExplanations: Record<string, any>) {
   const apiExp = apiExplanations[cookieName];
   if (apiExp) {
     if (typeof apiExp === 'string') {
@@ -321,30 +320,7 @@ function getCookieExplanation(cookieName: string, category: string, apiExplanati
     }
   }
 
-  const nameLower = cookieName.toLowerCase();
-  const common = COMMON_COOKIE_EXPLANATIONS[cookieName] || COMMON_COOKIE_EXPLANATIONS[nameLower];
-  if (common) {
-    return common;
-  }
-
-  if (nameLower.includes('session') || nameLower.includes('sid')) {
-    return { description: 'Session identifier maintaining active user state.', confidence: 8 };
-  }
-  if (nameLower.includes('auth') || nameLower.includes('token') || nameLower.includes('jwt')) {
-    return { description: 'Authentication token used to secure and verify user sessions.', confidence: 9 };
-  }
-  if (nameLower.startsWith('_utm')) {
-    return { description: 'Google Analytics campaign tracking cookie.', confidence: 9 };
-  }
-  if (nameLower.includes('consent') || nameLower.includes('gdpr') || nameLower.includes('cookie_pref')) {
-    return { description: 'Stores user cookie consent settings and preferences.', confidence: 9 };
-  }
-
-  if (category.toLowerCase() === 'unknown') {
-    return { description: 'Unknown application identifier', confidence: 3 };
-  }
-
-  return null;
+  return { description: `No verified explanation is available for “${cookieName}”. The category was inferred from observed behavior or known name patterns.`, confidence: 0 };
 }
 
 function CookiesSection({ report }: { report: ReportResponse }) {
@@ -373,7 +349,7 @@ function CookiesSection({ report }: { report: ReportResponse }) {
             </thead>
             <tbody className="divide-y" style={{ borderColor: 'var(--glass-border)' }}>
               {section.items.map((cookie) => {
-                const exp = getCookieExplanation(cookie.name, cookie.category, cookieExplanations);
+                const exp = getCookieExplanation(cookie.name, cookieExplanations);
                 const desc = exp?.description || '';
                 const confidence = exp?.confidence || 0;
 
