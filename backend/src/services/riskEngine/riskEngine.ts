@@ -466,7 +466,8 @@ export class RiskEngine {
     trackerAnalysis: TrackerAnalysisResult,
     securityAnalysis: SecurityAnalysisResult,
     domain: string,
-    llmSummary?: string
+    llmSummary?: string,
+    customDomainContext?: DomainContext
   ): RiskReportResult {
 
     // ── Build EvidenceBasis from all crawl + policy data ──────────────────────
@@ -507,7 +508,7 @@ export class RiskEngine {
     };
 
     const sd = policyResult.structuredData;
-    const domainContext = detectDomainContext(domain, evidenceBasis.sensitiveDataTermsFound);
+    const domainContext = customDomainContext || detectDomainContext(domain, evidenceBasis.sensitiveDataTermsFound);
 
     // ── Derive all 10 sub-scores (smooth linear formulas) ─────────────────────
     const scores: PolicySubScores = {

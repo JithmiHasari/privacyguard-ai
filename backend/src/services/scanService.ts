@@ -190,13 +190,28 @@ export class ScanService {
         0
       ).catch(() => null);
 
+      // Phase 5: Zero-shot dynamic context evaluation & risk scoring
+      const { evaluateDomainContextZeroShot } = await import('./llm/contextEvaluator.js');
+      const dynamicContext = await evaluateDomainContextZeroShot(
+        domain,
+        policyContents,
+        policyResult.evidenceCounts.sensitiveTermCount
+      ).catch(() => null);
+
+      const domainContext = dynamicContext ? {
+        category: 'GENERAL_ECOMMERCE' as const,
+        sensitivityMultiplier: dynamicContext.sensitivityMultiplier,
+        reason: dynamicContext.harmReason
+      } : undefined;
+
       const report = riskEngine.computeReport(
         policyResult,
         cookieAnalysis,
         trackerAnalysis,
         securityAnalysisResult,
         domain,
-        llmSummary ?? undefined
+        llmSummary ?? undefined,
+        domainContext
       );
 
       // RAG-based narrative (also cosmetic)
