@@ -11,6 +11,7 @@ const envSchema = z.object({
   REDIS_URL: z.string().default('redis://localhost:6379'),
   GROQ_API_KEY: z.string().optional(),
   GEMINI_API_KEY: z.string().optional(),
+  GEMINI_MODEL: z.string().default('gemini-flash-latest'),
   GROQ_MODEL: z.string().default('llama-3.1-8b-instant'),
   GROQ_GUARD_MODEL: z.string().default('meta-llama/llama-prompt-guard-2-22m'),
   GROQ_ANALYSIS_MODEL: z.string().default('qwen/qwen3-6-27b'),
