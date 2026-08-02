@@ -224,8 +224,19 @@ export class ScanService {
         top_evidence: [],
         narrative: null,
       }));
+
+      // Combine Algorithmic Risk (50%) + RAG Semantic Assessment (50%) into final Summary Risk Score
+      const algorithmicScore = report.overallScore;
+      const ragScore = ragReport.overall_risk_score;
+      if (ragScore !== null && ragScore !== undefined) {
+        const combinedScore = Math.round(0.50 * algorithmicScore + 0.50 * ragScore);
+        report.overallScore = combinedScore;
+      }
+      (report as any).algorithmicScore = algorithmicScore;
+
       const consistencyReport = await analyzeConsistency(policyResult.structuredData, behaviorData)
         .catch(() => ({ consistency_score: null, inconsistencies: [], summary: 'Consistency analysis unavailable.' }));
+
       const artifactExplanations = await llmAnalyzer.explainObservedArtifacts({
         domain,
         cookies: cookieAnalysis.cookies,

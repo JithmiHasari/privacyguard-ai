@@ -187,6 +187,12 @@ function OverviewSection({ report }: { report: ReportResponse }) {
   const policyAnalysis = (report.sections as any)?.privacyPolicy?.analysis;
   const ragAnalysis = report.ragAnalysis;
 
+  const algorithmicScore = report.overview.algorithmicScore ?? report.overview.overallScore;
+  const ragScore = ragAnalysis?.overall_risk_score != null ? Math.round(ragAnalysis.overall_risk_score) : null;
+  const summaryRiskScore = ragScore != null
+    ? Math.round((algorithmicScore + ragScore) / 2)
+    : report.overview.overallScore;
+
   const categoryTitles: Record<string, string> = {
     data_collected: 'Data Collected & Types',
     purpose: 'Processing Purpose & Usage',
@@ -200,11 +206,39 @@ function OverviewSection({ report }: { report: ReportResponse }) {
   return (
     <div className="space-y-6">
       <div className="glass-panel p-8 rounded-2xl">
-        <div className="flex flex-col sm:flex-row items-center gap-8 mb-8">
-          <div className="relative flex-shrink-0">
-            <ScoreRing score={report.overview.overallScore} label="Risk Score" isRiskScore={true} />
+        <div className="flex flex-col xl:flex-row items-center gap-8 mb-8">
+          <div className="flex items-center gap-5 flex-shrink-0 flex-wrap justify-center">
+            {/* Big Summary Score Circle */}
+            <div className="flex flex-col items-center">
+              <ScoreRing
+                score={summaryRiskScore}
+                size={165}
+                label="Summary Risk"
+                isRiskScore={true}
+              />
+            </div>
+
+            {/* Small Sub-Scores: Algorithmic & RAG */}
+            <div className="flex flex-row xl:flex-col sm:flex-row gap-3 items-center justify-center">
+              <ScoreRing
+                score={report.overview.algorithmicScore ?? report.overview.overallScore}
+                size={105}
+                label="Algorithmic"
+                isRiskScore={true}
+              />
+              {ragAnalysis && ragAnalysis.overall_risk_score != null && (
+                <ScoreRing
+                  score={Math.round(ragAnalysis.overall_risk_score ?? 0)}
+                  size={105}
+                  label="RAG Semantic"
+                  isRiskScore={true}
+                />
+              )}
+            </div>
           </div>
-          <div className="flex-1">
+
+          <div className="flex-1 min-w-0">
+
             <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
               <h2 className="text-xl font-extrabold" style={{ color: 'var(--text-main)' }}>Executive Summary</h2>
               <Link to="/methodology" className="inline-flex items-center gap-1 text-xs font-semibold text-gradient hover:underline">
@@ -216,6 +250,7 @@ function OverviewSection({ report }: { report: ReportResponse }) {
             </div>
           </div>
         </div>
+
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {Object.entries(report.scores).map(([key, value]) => (

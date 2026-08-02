@@ -321,6 +321,7 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
         overview: {
           overallRisk: report.overallRisk,
           overallScore: report.overallScore,
+          algorithmicScore: (report as any).algorithmicScore ?? report.overallScore,
           summary: report.summary,
           scanDate: scan.completedAt,
         },

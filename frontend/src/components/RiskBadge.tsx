@@ -27,11 +27,14 @@ interface ScoreRingProps {
 }
 
 export function ScoreRing({ score, size = 160, label, isRiskScore = true }: ScoreRingProps) {
-  const strokeWidth = 10;
+  const strokeWidth = size >= 150 ? 10 : 7;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (score / 100) * circumference;
   const color = isRiskScore ? getRiskScoreColor(score) : getScoreColor(score);
+
+  const scoreTextSize = size >= 150 ? 'text-4xl' : size >= 120 ? 'text-2xl' : 'text-xl';
+  const labelTextSize = size >= 150 ? 'text-[10px]' : 'text-[9px]';
 
   return (
     <div className="flex flex-col items-center relative">
@@ -57,9 +60,13 @@ export function ScoreRing({ score, size = 160, label, isRiskScore = true }: Scor
           className="score-ring transition-all duration-1000"
         />
       </svg>
-      <div className="absolute flex flex-col items-center justify-center inset-0" style={{ width: size, height: size }}>
-        <span className="text-4xl font-extrabold" style={{ color }}>{score}</span>
-        {label && <span className="text-xs font-semibold uppercase tracking-wider mt-1" style={{ color: 'var(--text-muted)' }}>{label}</span>}
+      <div className="absolute flex flex-col items-center justify-center inset-0 px-1 text-center" style={{ width: size, height: size }}>
+        <span className={`${scoreTextSize} font-extrabold leading-none`} style={{ color }}>{score}</span>
+        {label && (
+          <span className={`${labelTextSize} font-bold uppercase tracking-tight mt-1 leading-none max-w-[90%] text-center`} style={{ color: 'var(--text-muted)' }}>
+            {label}
+          </span>
+        )}
       </div>
     </div>
   );

@@ -104,6 +104,7 @@ export interface ReportResponse {
   overview: {
     overallRisk: RiskLevel;
     overallScore: number;
+    algorithmicScore?: number;
     summary?: string;
     scanDate?: string;
   };
