@@ -169,7 +169,9 @@ export interface ScanJobData {
 
 export const PRIORITY_PAGE_PATTERNS: Array<{ pattern: RegExp; type: string; priority: number }> = [
   { pattern: /privacy[- ]?policy|privacy[- ]?notice|datenschutz/i, type: 'privacy_policy', priority: 100 },
-  { pattern: /cookie[- ]?policy|cookie[- ]?notice|cookies/i, type: 'cookie_policy', priority: 95 },
+  // Do not match a bare "cookies" token: product URLs (for example, a page
+  // selling cookies) are otherwise incorrectly treated as cookie policies.
+  { pattern: /cookies?[-_ ]?(policy|notice)/i, type: 'cookie_policy', priority: 95 },
   { pattern: /terms[- ]?(of[- ]?(service|use|conditions)|and[- ]?conditions)|tos|nutzungsbedingungen/i, type: 'terms_of_service', priority: 90 },
   { pattern: /data[- ]?processing|dpa|gdpr/i, type: 'data_processing', priority: 85 },
   { pattern: /ccpa|california[- ]?privacy/i, type: 'ccpa_policy', priority: 85 },

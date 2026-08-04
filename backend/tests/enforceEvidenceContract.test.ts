@@ -1,6 +1,6 @@
 import { enforceEvidenceContract } from '../src/services/llm/llmAnalyzer';
 
-test('enforceEvidenceContract converts disclosed with no quotes to silent', () => {
+test('enforceEvidenceContract converts disclosed with no quotes to silent', async () => {
   const mockResult: any = {
     structuredData: {
       risks: {
@@ -10,6 +10,6 @@ test('enforceEvidenceContract converts disclosed with no quotes to silent', () =
       }
     }
   };
-  const fixed = enforceEvidenceContract(mockResult, []);
+  const fixed = await enforceEvidenceContract(mockResult, []);
   expect(fixed.structuredData.risks.status).toBe('silent');
 });

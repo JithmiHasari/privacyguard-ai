@@ -32,11 +32,24 @@ async function fetchText(url: string): Promise<string | null> {
   }
 }
 
-function classifyPage(url: string, linkText?: string): { pageType: string; priority: number } | null {
+export function classifyPage(url: string, linkText?: string): { pageType: string; priority: number } | null {
   const combined = `${url} ${linkText || ''}`;
 
   for (const ignore of IGNORE_PAGE_PATTERNS) {
     if (ignore.test(url)) return null;
+  }
+
+  // `/cookies` and `/legal/cookies` are common cookie-policy endpoints, but
+  // matching "cookies" anywhere also catches product URLs such as
+  // `/products/chocolate-cookies`.
+  try {
+    const pathname = new URL(url).pathname;
+    if (/(?:^|\/)cookies?\/?$/i.test(pathname)) {
+      return { pageType: 'cookie_policy', priority: 95 };
+    }
+  } catch {
+    // URL validation happens before discovery; leave malformed values to the
+    // normal pattern matching path.
   }
 
   for (const { pattern, type, priority } of PRIORITY_PAGE_PATTERNS) {

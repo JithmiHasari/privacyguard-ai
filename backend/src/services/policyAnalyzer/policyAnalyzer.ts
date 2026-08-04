@@ -190,6 +190,22 @@ const VAGUE_PURPOSE_TERMS = [
   'improve our services', 'from time to time',
 ];
 
+// A sensitive term is evidence of collection only when it appears in a
+// collection statement. A policy can mention health, children, or financial
+// data in many other contexts (examples, legal obligations, or safeguards).
+const COLLECTION_CONTEXT_PATTERN = /\b(?:collect(?:ed|ing)?|gather(?:ed|ing)?|receiv(?:e|ed|ing)|obtain(?:ed|ing)?|provid(?:e|ed|ing)\s+(?:to|by)\s+us)\b/i;
+const NEGATED_COLLECTION_PATTERN = /\b(?:do\s+not|don't|never|not)\s+(?:collect(?:ed|ing)?|gather(?:ed|ing)?|receiv(?:e|ed|ing)|obtain(?:ed|ing)?|provid(?:e|ed|ing)\s+(?:to|by)\s+us)\b/i;
+
+function countTermsInCollectionContext(text: string, terms: string[]): number {
+  const collectionSentences = splitSentences(text).filter((sentence) =>
+    COLLECTION_CONTEXT_PATTERN.test(sentence) && !NEGATED_COLLECTION_PATTERN.test(sentence)
+  );
+
+  return terms.filter((term) =>
+    collectionSentences.some((sentence) => norm(sentence).includes(term))
+  ).length;
+}
+
 // ─── Core extractor ──────────────────────────────────────────────────────────
 
 function findSentencesNear(
@@ -432,15 +448,17 @@ export class PolicyAnalyzer {
     // ── Evidence counts for smooth scoring ────────────────────────────────────
     const normalizedFull = norm(fullText);
 
-    const sensitiveTermCount = SENSITIVE_TERMS.filter((t) =>
-      normalizedFull.includes(t)
-    ).length;
+    const sensitiveTermCount = countTermsInCollectionContext(fullText, SENSITIVE_TERMS);
 
     const piiTermCount = PII_TERMS.filter((t) => normalizedFull.includes(t)).length;
 
-    const userRightsCount = USER_RIGHTS_TERMS.filter((t) =>
-      normalizedFull.includes(t)
-    ).length;
+    // Keep the quantitative score aligned with the same structured extraction
+    // presented as evidence. A disclosed rights section gets credit even when
+    // it expresses a right using wording outside the fixed phrase list.
+    const extractedUserRights = opp115StructuredData.user_access_edit_deletion;
+    const userRightsCount = extractedUserRights.status === 'disclosed'
+      ? Math.max(1, extractedUserRights.details.length)
+      : 0;
 
     const securityStrongTermCount = SECURITY_STRONG_TERMS.filter((t) =>
       normalizedFull.includes(t)
