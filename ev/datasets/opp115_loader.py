@@ -19,12 +19,16 @@ POLICIES_DIR = DATASET_ROOT / "original_policies"
 
 # OPP-115 does not have a label equivalent to PrivacyGuard's ``risks`` field.
 OPP115_CATEGORY_MAP = {
-    "data_collected": {"First Party Collection/Use"},
-    "purpose": {"First Party Collection/Use"},
-    "third_party_sharing": {"Third Party Sharing/Collection"},
-    "retention": {"Data Retention"},
-    "user_rights": {"User Access, Edit and Deletion", "User Choice/Control"},
-    "security": {"Data Security"},
+    "first_party_collection_use": {"First Party Collection/Use"},
+    "third_party_sharing_collection": {"Third Party Sharing/Collection"},
+    "user_choice_control": {"User Choice/Control"},
+    "user_access_edit_deletion": {"User Access, Edit and Deletion"},
+    "data_retention": {"Data Retention"},
+    "data_security": {"Data Security"},
+    "international_specific_audiences": {"International and Specific Audiences"},
+    "other": {"Other"},
+    "policy_change": {"Policy Change"},
+    "do_not_track": {"Do Not Track"},
 }
 
 
@@ -32,9 +36,19 @@ class _TextExtractor(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.parts: List[str] = []
+        self._ignored_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: List[tuple[str, str | None]]) -> None:
+        if tag.lower() in {"script", "style", "noscript", "template", "svg"}:
+            self._ignored_depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() in {"script", "style", "noscript", "template", "svg"} and self._ignored_depth:
+            self._ignored_depth -= 1
 
     def handle_data(self, data: str) -> None:
-        self.parts.append(data)
+        if not self._ignored_depth:
+            self.parts.append(data)
 
 
 def _html_to_text(path: Path) -> str:

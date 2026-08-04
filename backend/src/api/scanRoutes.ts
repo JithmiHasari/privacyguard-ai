@@ -529,14 +529,26 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
     }
 
     const testUrl = url || 'https://policy-benchmark.local';
-    const htmlText = text.includes('<') ? text : text.split('\n\n').map(p => `<p>${p.trim()}</p>`).filter(Boolean).join('\n');
-    const content = extractContent(htmlText, testUrl);
+    // This endpoint accepts already-extracted text. Do not send it through the
+    // HTML extractor: policy text can contain '<' from copied scripts, styles,
+    // or legal examples, which would make JSDOM treat plain text as malformed
+    // HTML and occasionally return an empty document.
+    const content = {
+      title: '',
+      headings: [],
+      paragraphs: [text],
+      lists: [],
+      tables: [],
+      textContent: text,
+      wordCount: text.split(/\s+/).filter(Boolean).length,
+    };
     const policyResult = policyAnalyzer.analyze([
       { type: 'privacy_policy', url: testUrl, content }
     ]);
 
     return reply.send({
       structuredData: policyResult.structuredData,
+      opp115StructuredData: policyResult.opp115StructuredData,
       evidenceCounts: policyResult.evidenceCounts,
       wordCount: policyResult.policyWordCount
     });

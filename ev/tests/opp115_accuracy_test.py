@@ -23,7 +23,7 @@ def classify_via_backend_api(text: str) -> dict:
     try:
         res = requests.post(f"{API_BASE}/analyze-policy-text", json={"text": text}, timeout=10)
         if res.status_code == 200:
-            return res.json().get("structuredData", {})
+            return res.json().get("opp115StructuredData", {})
     except Exception:
         pass
     return {}
@@ -39,8 +39,7 @@ def run_opp115_accuracy_test(console: Console):
     fp = 0
     fn = 0
     
-    # OPP-115 has no annotation category equivalent to PrivacyGuard's ``risks``.
-    categories = ["data_collected", "purpose", "third_party_sharing", "retention", "user_rights", "security"]
+    categories = ["first_party_collection_use", "third_party_sharing_collection", "user_choice_control", "user_access_edit_deletion", "data_retention", "data_security", "international_specific_audiences", "other", "policy_change", "do_not_track"]
     category_stats = {c: {"tp": 0, "fp": 0, "fn": 0} for c in categories}
     
     table = Table(title="Backend PolicyAnalyzer Extractions vs OPP-115 Ground Truth", header_style="bold magenta")
@@ -64,18 +63,17 @@ def run_opp115_accuracy_test(console: Console):
             is_match = expected == predicted
             match_badge = "[bold green]MATCH[/bold green]" if is_match else "[bold red]MISMATCH[/bold red]"
             
-            if predicted != "silent" and is_match:
+            # Presence-detection metrics: true negatives are deliberately not
+            # counted as true positives, otherwise sparse categories inflate F1.
+            if expected != "silent" and predicted != "silent":
                 tp += 1
                 category_stats[cat]["tp"] += 1
-            elif predicted != "silent" and not is_match:
+            elif expected == "silent" and predicted != "silent":
                 fp += 1
                 category_stats[cat]["fp"] += 1
-            elif predicted == "silent" and expected != "silent":
+            elif expected != "silent" and predicted == "silent":
                 fn += 1
                 category_stats[cat]["fn"] += 1
-            elif predicted == "silent" and expected == "silent":
-                tp += 1
-                category_stats[cat]["tp"] += 1
             
             table.add_row(
                 sample["id"],
@@ -88,6 +86,10 @@ def run_opp115_accuracy_test(console: Console):
     console.print(table)
     
     overall_metrics = compute_classification_metrics(tp, fp, fn)
+    category_metrics = {
+        category: compute_classification_metrics(values["tp"], values["fp"], values["fn"])
+        for category, values in category_stats.items()
+    }
     
     console.print("\n[bold white]=== REAL BACKEND POLICYANALYZER ACCURACY METRICS ===[/bold white]")
     console.print(f"  • True Positives (TP):  [cyan]{tp}[/cyan]")
@@ -100,5 +102,6 @@ def run_opp115_accuracy_test(console: Console):
     return {
         "total_samples": len(samples),
         "metrics": overall_metrics,
-        "category_stats": category_stats
+        "category_stats": category_stats,
+        "category_metrics": category_metrics,
     }

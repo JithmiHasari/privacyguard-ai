@@ -9,7 +9,7 @@
  * Same input → identical output on every run.
  */
 
-import type { StructuredData, PolicySection } from '../../types/index.js';
+import type { StructuredData, PolicySection, Opp115StructuredData } from '../../types/index.js';
 import type { ExtractedContent } from '../../types/index.js';
 
 // ─── Sentence Splitter ────────────────────────────────────────────────────────
@@ -81,6 +81,11 @@ const SECTION_HEADINGS: Record<string, RegExp[]> = {
     /important\s+(notice|information|disclosures?)/i,
     /broad\s+(consent|authorization)/i,
   ],
+  user_choice_control: [/your\s+(privacy\s+)?choices?/i, /consent\s+(to|and|preferences?)/i, /opt[\s-]?(in|out)/i, /cookie\s+(preferences?|consent)/i],
+  international_specific_audiences: [/international\s+(transfer|data)/i, /data\s+transfer/i, /gdpr|eea|european\s+(economic\s+area|residents?)/i, /california\s+(privacy|residents?)/i],
+  other: [/contact\s+us/i, /privacy\s+(notice|policy)/i],
+  policy_change: [/changes?\s+to\s+(this\s+)?(privacy\s+)?policy/i, /policy\s+changes?/i, /update[ds]?\s+(this\s+)?(privacy\s+)?policy/i],
+  do_not_track: [/do\s+not\s+track/i, /dnt\s+(signal|header|preference)/i],
 };
 
 // ─── Keywords per section (at least one must appear for "disclosed") ───────────
@@ -120,6 +125,11 @@ const SECTION_KEYWORDS: Record<string, string[]> = {
     'risk', 'limitation', 'not responsible', 'cannot guarantee',
     'at your own risk', 'third parties', 'breach notification',
   ],
+  user_choice_control: ['consent', 'opt-in', 'opt out', 'opt-out', 'choice', 'preferences', 'withdraw consent'],
+  international_specific_audiences: ['gdpr', 'eea', 'european', 'international transfer', 'cross-border', 'california', 'ccpa'],
+  other: ['contact', 'privacy policy', 'privacy notice'],
+  policy_change: ['change', 'update', 'modify', 'notice'],
+  do_not_track: ['do not track', 'dnt'],
 };
 
 // ─── Explicit denial patterns ──────────────────────────────────────────────────
@@ -354,6 +364,7 @@ function extractDetails(key: string, text: string, matchedKeywords: string[]): s
 
 export interface PolicyAnalysisResult {
   structuredData: StructuredData;
+  opp115StructuredData: Opp115StructuredData;
   hasPrivacyPolicy: boolean;
   hasCookiePolicy: boolean;
   hasTermsOfService: boolean;
@@ -405,6 +416,18 @@ export class PolicyAnalyzer {
       security: classifySection('security', fullText),
       risks: classifySection('risks', fullText),
     };
+    const opp115StructuredData: Opp115StructuredData = {
+      first_party_collection_use: classifySection('data_collected', fullText),
+      third_party_sharing_collection: classifySection('third_party_sharing', fullText),
+      user_choice_control: classifySection('user_choice_control', fullText),
+      user_access_edit_deletion: classifySection('user_rights', fullText),
+      data_retention: classifySection('retention', fullText),
+      data_security: classifySection('security', fullText),
+      international_specific_audiences: classifySection('international_specific_audiences', fullText),
+      other: classifySection('other', fullText),
+      policy_change: classifySection('policy_change', fullText),
+      do_not_track: classifySection('do_not_track', fullText),
+    };
 
     // ── Evidence counts for smooth scoring ────────────────────────────────────
     const normalizedFull = norm(fullText);
@@ -436,6 +459,7 @@ export class PolicyAnalyzer {
 
     return {
       structuredData,
+      opp115StructuredData,
       hasPrivacyPolicy,
       hasCookiePolicy,
       hasTermsOfService,

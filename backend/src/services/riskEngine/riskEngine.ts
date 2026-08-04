@@ -483,7 +483,7 @@ export class RiskEngine {
       .filter((f) => f.title.startsWith('Missing'))
       .map((f) => f.title.replace('Missing ', '').replace(' header', ''));
 
-    const silentSections = Object.entries(policyResult.structuredData)
+    const silentSections = Object.entries(policyResult.opp115StructuredData)
       .filter(([, v]) => v.status === 'silent')
       .map(([k]) => k);
 
@@ -508,18 +508,19 @@ export class RiskEngine {
     };
 
     const sd = policyResult.structuredData;
+    const opp = policyResult.opp115StructuredData;
     const domainContext = customDomainContext || detectDomainContext(domain, evidenceBasis.sensitiveDataTermsFound);
 
     // ── Derive all 10 sub-scores (smooth linear formulas) ─────────────────────
     const scores: PolicySubScores = {
       DS: deriveDSScore(evidenceBasis, trackerAnalysis, domainContext),
-      TS: deriveTSScore(evidenceBasis, trackerAnalysis, sd.third_party_sharing.status === 'silent', domainContext),
+      TS: deriveTSScore(evidenceBasis, trackerAnalysis, opp.third_party_sharing_collection.status === 'silent', domainContext),
       CS: deriveCSScore(evidenceBasis),
       RP: deriveRPScore(evidenceBasis, cookieAnalysis),
       PL: derivePLScore(evidenceBasis, sd.purpose.status === 'silent'),
-      CM: deriveCMScore(evidenceBasis, sd.user_rights.status === 'silent'),
-      UR: deriveURScore(evidenceBasis, sd.user_rights.status === 'silent'),
-      SM: deriveSMScore(evidenceBasis, sd.security.status === 'silent'),
+      CM: deriveCMScore(evidenceBasis, opp.user_choice_control.status === 'silent'),
+      UR: deriveURScore(evidenceBasis, opp.user_access_edit_deletion.status === 'silent'),
+      SM: deriveSMScore(evidenceBasis, opp.data_security.status === 'silent'),
       RC: deriveRCScore(evidenceBasis, silentSections),
       TR: deriveTRScore(evidenceBasis, silentSections),
     };

@@ -109,6 +109,21 @@ export interface StructuredData {
   risks: PolicySection;
 }
 
+/** Wilson et al. (2016) OPP-115 data-practice taxonomy. */
+export type Opp115Category =
+  | 'first_party_collection_use'
+  | 'third_party_sharing_collection'
+  | 'user_choice_control'
+  | 'user_access_edit_deletion'
+  | 'data_retention'
+  | 'data_security'
+  | 'international_specific_audiences'
+  | 'other'
+  | 'policy_change'
+  | 'do_not_track';
+
+export type Opp115StructuredData = Record<Opp115Category, PolicySection>;
+
 export interface CategoryApplicability {
   applicable: boolean;
   reason: string;
