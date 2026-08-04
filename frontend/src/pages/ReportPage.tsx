@@ -218,7 +218,6 @@ function OverviewSection({ report }: { report: ReportResponse }) {
               />
             </div>
 
-            {/* Small Sub-Scores: Algorithmic & RAG */}
             <div className="flex flex-row xl:flex-col sm:flex-row gap-3 items-center justify-center">
               <ScoreRing
                 score={report.overview.algorithmicScore ?? report.overview.overallScore}
@@ -226,14 +225,6 @@ function OverviewSection({ report }: { report: ReportResponse }) {
                 label="Algorithmic"
                 isRiskScore={true}
               />
-              {ragAnalysis && ragAnalysis.overall_risk_score != null && (
-                <ScoreRing
-                  score={Math.round(ragAnalysis.overall_risk_score ?? 0)}
-                  size={105}
-                  label="RAG Semantic"
-                  isRiskScore={true}
-                />
-              )}
             </div>
           </div>
 

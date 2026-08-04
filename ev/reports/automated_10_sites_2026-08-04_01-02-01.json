@@ -1,0 +1,1421 @@
+{
+  "timestamp": "2026-08-04_01-02-01",
+  "diagnostics": {
+    "status": "success",
+    "download_mbps": 37.99,
+    "upload_mbps": 10.99,
+    "ping_ms": 190.28,
+    "server": "SIGARAM NETWORKS PVT LTD"
+  },
+  "opp115_metrics": {
+    "precision": 78.57,
+    "recall": 100.0,
+    "f1_score": 88.0
+  },
+  "statistics": {
+    "mean": 36.9,
+    "variance": 110.89,
+    "std_dev": 10.5304,
+    "min": 24.0,
+    "max": 59.0
+  },
+  "risk_breakdown": {
+    "LOW": 0,
+    "MEDIUM": 7,
+    "HIGH": 2,
+    "CRITICAL": 1
+  },
+  "sites": [
+    {
+      "status": "COMPLETED",
+      "scan_id": "5eea15af",
+      "overall_score": 24.0,
+      "overall_risk": "MEDIUM",
+      "rag_score": 0,
+      "rag_label": "Very Low",
+      "rag_category_breakdown": [
+        {
+          "weight": 0.25,
+          "category": "data_collected",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.25,
+          "category": "third_party_sharing",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.15,
+          "category": "retention",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.15,
+          "category": "user_rights",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.1,
+          "category": "security",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.1,
+          "category": "risks",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        }
+      ],
+      "findings_count": 7,
+      "summary": "DuckDuckGo.com has demonstrated a strong commitment to user privacy, with no advertising or analytics trackers detected and no third-party cookies found. The website also lacks a privacy policy, which is a notable omission. Overall, the risk assessment indicates a very low risk to user privacy.",
+      "rag_narrative": "**Overall Verdict**\n\nOur analysis indicates that your organization has a very low risk of privacy breaches, with a score of 0 out of 100. This is a positive outcome, suggesting that your policies and practices are well-aligned with privacy regulations.\n\n**Key Risk Drivers**\n\n* **No sensitive data collected**: We found no evidence of sensitive data being collected, which reduces the risk of unauthorized access or misuse.\n* **No third-party sharing**: Our analysis revealed no instances of sharing data with third-party organizations, minimizing the risk of data breaches or unauthorized use.\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary, which reduces the risk of data breaches or unauthorized access.\n* **No user rights concerns**: We found no evidence of concerns related to user rights, such as lack of transparency or inadequate access controls.\n* **No security risks identified**: Our analysis did not identify any security risks that could compromise the confidentiality, integrity, or availability of your organization's data.\n\n**What This Means For You**\n\nThis low risk score means that your organization is well-positioned to protect sensitive data and maintain the trust of your users. You can continue to focus on maintaining your current policies and practices, which are aligned with privacy regulations.\n\n**Positive Signals**\n\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary.\n* **No sensitive data collected**: We found no evidence of sensitive data being collected, which reduces the risk of unauthorized access or misuse.\n* **No third-party sharing**: Our analysis revealed no instances of sharing data with third-party organizations, minimizing the risk of data breaches or unauthorized use.",
+      "wait_time": 35.06,
+      "ping_ms": 342.32,
+      "domain": "duckduckgo.com",
+      "category": "Search Engine"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "f67ea119",
+      "overall_score": 41.0,
+      "overall_risk": "MEDIUM",
+      "rag_score": 39.4,
+      "rag_label": "Low",
+      "rag_category_breakdown": [
+        {
+          "weight": 0.25,
+          "category": "data_collected",
+          "item_count": 7,
+          "top_issues": [
+            {
+              "tags": [
+                "financial",
+                "payment",
+                "PCI-DSS",
+                "sensitive"
+              ],
+              "snippet": "Collection of financial data including bank account details, credit card numbers, transaction history, and credit scores carries high risk. PCI-DSS compliance is required for payme...",
+              "severity": "HIGH",
+              "risk_score": 85
+            },
+            {
+              "tags": [
+                "biometric",
+                "sensitive",
+                "GDPR-Art9",
+                "CCPA"
+              ],
+              "snippet": "Collection of biometric data (fingerprints, facial recognition, voiceprints, retina scans) is classified as sensitive personal data under GDPR Article 9 and requires explicit conse...",
+              "severity": "HIGH",
+              "risk_score": 90
+            }
+          ],
+          "category_score": 59
+        },
+        {
+          "weight": 0.25,
+          "category": "third_party_sharing",
+          "item_count": 5,
+          "top_issues": [
+            {
+              "tags": [
+                "law-enforcement",
+                "government",
+                "legal-process",
+                "surveillance"
+              ],
+              "snippet": "Sharing data with law enforcement or government agencies on request without notifying users creates surveillance risks. Policies that allow broad discretionary disclosure \u2014 beyond ...",
+              "severity": "MEDIUM",
+              "risk_score": 55
+            },
+            {
+              "tags": [
+                "unrestricted",
+                "sharing",
+                "transfer",
+                "downstream"
+              ],
+              "snippet": "Privacy policies that permit sharing data with 'affiliates', 'partners', or 'third parties' without listing specific recipients or restricting downstream use create unlimited data ...",
+              "severity": "HIGH",
+              "risk_score": 80
+            }
+          ],
+          "category_score": 48.3
+        },
+        {
+          "weight": 0.15,
+          "category": "retention",
+          "item_count": 3,
+          "top_issues": [
+            {
+              "tags": [
+                "indefinite",
+                "retention",
+                "storage",
+                "GDPR-Art5"
+              ],
+              "snippet": "Indefinite data retention violates GDPR Article 5(1)(e) storage limitation principle, which requires data be kept 'no longer than necessary'. Policies that retain data 'as long as ...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "deletion",
+                "backup",
+                "retention",
+                "right-to-erasure"
+              ],
+              "snippet": "Retaining data in backups, logs, or derived datasets after user deletion requests undermines GDPR Article 17 right to erasure ('right to be forgotten'). Policies that exclude backu...",
+              "severity": "HIGH",
+              "risk_score": 75
+            }
+          ],
+          "category_score": 44.2
+        },
+        {
+          "weight": 0.15,
+          "category": "user_rights",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.1,
+          "category": "security",
+          "item_count": 1,
+          "top_issues": [
+            {
+              "tags": [
+                "encryption",
+                "security",
+                "breach",
+                "data-at-rest"
+              ],
+              "snippet": "Policies that do not mention encryption of personal data at rest or in transit indicate a potential security gap. GDPR Article 32 requires 'appropriate technical measures' includin...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "access-control",
+                "employees",
+                "need-to-know",
+                "security"
+              ],
+              "snippet": "Policies that grant broad internal access to personal data \u2014 without mentioning role-based access control, need-to-know principles, or employee training \u2014 present insider threat an...",
+              "severity": "MEDIUM",
+              "risk_score": 60
+            }
+          ],
+          "category_score": 23.9
+        },
+        {
+          "weight": 0.1,
+          "category": "risks",
+          "item_count": 5,
+          "top_issues": [
+            {
+              "tags": [
+                "AI",
+                "inference",
+                "profiling",
+                "GDPR-Art22",
+                "sensitive"
+              ],
+              "snippet": "AI and machine learning models trained on personal data can infer sensitive attributes not explicitly provided \u2014 political views, sexual orientation, mental health status, pregnanc...",
+              "severity": "HIGH",
+              "risk_score": 75
+            },
+            {
+              "tags": [
+                "policy-change",
+                "unilateral",
+                "notice",
+                "consent"
+              ],
+              "snippet": "Policies that reserve the right to change privacy terms unilaterally \u2014 with only a notice posted on the website or via email \u2014 without requiring renewed consent for material change...",
+              "severity": "MEDIUM",
+              "risk_score": 60
+            }
+          ],
+          "category_score": 35.4
+        }
+      ],
+      "findings_count": 5,
+      "summary": "Signal.org has a strong foundation for protecting user privacy, with a clear and accessible privacy policy in place. The website does not collect or track user data through advertising, analytics, or cookies, which minimizes potential risks to user confidentiality. Overall, the assessment indicates a low risk profile for Signal.org's handling of user data.",
+      "rag_narrative": "**Overall Verdict**\n\nYour organization's privacy practices carry a moderate risk level, with a score of 39.4 out of 100. While there are some areas of concern, there are also some positive signals that suggest a commitment to protecting user data.\n\n**Key Risk Drivers**\n\n* **Collection of sensitive data**: Your organization collects financial data, including bank account details and credit scores, which carries a high risk. This data requires PCI-DSS compliance, and there is a risk of unauthorized access or data breaches.\n* **Third-party sharing**: Your organization shares data with law enforcement or government agencies on request, which creates surveillance risks. Additionally, policies that allow broad discretionary disclosure to affiliates or partners without listing specific recipients or restricting downstream use create unlimited data flow risk.\n* **Data retention**: Your organization retains data indefinitely, which violates GDPR Article 5(1)(e) storage limitation principle. This also undermines GDPR Article 17 right to erasure, also known as the \"right to be forgotten.\"\n* **Security**: Policies that do not mention encryption of personal data at rest or in transit indicate a potential security gap. Additionally, broad internal access to personal data without mentioning role-based access control or employee training presents insider threat and data leakage risks.\n\n**What This Means For You**\n\nThese risks can have real-world consequences, such as data breaches, unauthorized access, or surveillance. Users may lose trust in your organization, and regulatory fines may be imposed. It is essential to address these risks to protect user data and maintain a positive reputation.\n\n**Positive Signals**\n\n* **User rights**: Your organization has disclosed user rights, which is a positive signal.\n* **Security**: Your organization has disclosed security measures, including encryption, which is a positive signal.\n* **Data collection**: Your organization has disclosed data collection practices, which is a positive signal.",
+      "wait_time": 40.96,
+      "ping_ms": 85.6,
+      "domain": "signal.org",
+      "category": "Privacy Messaging"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "d22465a5",
+      "overall_score": 26.0,
+      "overall_risk": "HIGH",
+      "rag_score": 0,
+      "rag_label": "Very Low",
+      "rag_category_breakdown": [
+        {
+          "weight": 0.25,
+          "category": "data_collected",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.25,
+          "category": "third_party_sharing",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.15,
+          "category": "retention",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.15,
+          "category": "user_rights",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.1,
+          "category": "security",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.1,
+          "category": "risks",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        }
+      ],
+      "findings_count": 14,
+      "summary": "Wikipedia.org has a low risk profile, with no detected advertising or analytics trackers, no third-party cookies, and a comprehensive privacy policy in place. The website's transparent approach to user data handling contributes to its strong privacy posture. Overall, our assessment indicates a high level of user data protection.",
+      "rag_narrative": "**Overall Verdict**\n\nOur analysis indicates that your organization has a very low risk of privacy breaches, with a score of 0 out of 100. This is a positive outcome, suggesting that your policies and practices are well-aligned with privacy regulations.\n\n**Key Risk Drivers**\n\n* **No sensitive data collected**: We found no evidence of sensitive data being collected, which reduces the risk of unauthorized access or misuse.\n* **No third-party sharing**: Our analysis revealed no instances of sharing data with third-party organizations, minimizing the risk of data breaches or unauthorized use.\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary, which reduces the risk of data breaches or unauthorized access.\n* **Clear user rights**: Our analysis found that user rights are silent, suggesting that users have clear understanding of their rights and how their data is being used.\n* **Strong security measures**: We found no evidence of security vulnerabilities or weaknesses, indicating that your organization has robust security measures in place to protect user data.\n\n**What This Means For You**\n\nThis low risk score means that your organization is well-positioned to protect user data and maintain trust with your customers. You can continue to focus on providing excellent services while ensuring that your data practices are secure and compliant with regulations.\n\n**Positive Signals**\n\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary.\n* **Clear user rights**: Our analysis found that user rights are silent, suggesting that users have clear understanding of their rights and how their data is being used.\n* **Strong security measures**: We found no evidence of security vulnerabilities or weaknesses, indicating that your organization has robust security measures in place to protect user data.",
+      "wait_time": 34.61,
+      "ping_ms": 83.74,
+      "domain": "wikipedia.org",
+      "category": "Non-Profit Encyclopedia"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "7da857dc",
+      "overall_score": 44.0,
+      "overall_risk": "MEDIUM",
+      "rag_score": 43.4,
+      "rag_label": "Moderate",
+      "rag_category_breakdown": [
+        {
+          "weight": 0.25,
+          "category": "data_collected",
+          "item_count": 10,
+          "top_issues": [
+            {
+              "tags": [
+                "health",
+                "medical",
+                "GDPR-Art9",
+                "HIPAA",
+                "sensitive"
+              ],
+              "snippet": "Health and medical data is among the most sensitive categories under GDPR Article 9 and subject to HIPAA in healthcare contexts. Collection without explicit consent or a specific l...",
+              "severity": "HIGH",
+              "risk_score": 90
+            },
+            {
+              "tags": [
+                "financial",
+                "payment",
+                "PCI-DSS",
+                "sensitive"
+              ],
+              "snippet": "Collection of financial data including bank account details, credit card numbers, transaction history, and credit scores carries high risk. PCI-DSS compliance is required for payme...",
+              "severity": "HIGH",
+              "risk_score": 85
+            }
+          ],
+          "category_score": 60.7
+        },
+        {
+          "weight": 0.25,
+          "category": "third_party_sharing",
+          "item_count": 5,
+          "top_issues": [
+            {
+              "tags": [
+                "law-enforcement",
+                "government",
+                "legal-process",
+                "surveillance"
+              ],
+              "snippet": "Sharing data with law enforcement or government agencies on request without notifying users creates surveillance risks. Policies that allow broad discretionary disclosure \u2014 beyond ...",
+              "severity": "MEDIUM",
+              "risk_score": 55
+            },
+            {
+              "tags": [
+                "unrestricted",
+                "sharing",
+                "transfer",
+                "downstream"
+              ],
+              "snippet": "Privacy policies that permit sharing data with 'affiliates', 'partners', or 'third parties' without listing specific recipients or restricting downstream use create unlimited data ...",
+              "severity": "HIGH",
+              "risk_score": 80
+            }
+          ],
+          "category_score": 47.4
+        },
+        {
+          "weight": 0.15,
+          "category": "retention",
+          "item_count": 1,
+          "top_issues": [
+            {
+              "tags": [
+                "indefinite",
+                "retention",
+                "storage",
+                "GDPR-Art5"
+              ],
+              "snippet": "Indefinite data retention violates GDPR Article 5(1)(e) storage limitation principle, which requires data be kept 'no longer than necessary'. Policies that retain data 'as long as ...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "deletion",
+                "backup",
+                "retention",
+                "right-to-erasure"
+              ],
+              "snippet": "Retaining data in backups, logs, or derived datasets after user deletion requests undermines GDPR Article 17 right to erasure ('right to be forgotten'). Policies that exclude backu...",
+              "severity": "HIGH",
+              "risk_score": 75
+            }
+          ],
+          "category_score": 42.9
+        },
+        {
+          "weight": 0.15,
+          "category": "user_rights",
+          "item_count": 5,
+          "top_issues": [
+            {
+              "tags": [
+                "access",
+                "portability",
+                "GDPR-Art15",
+                "CCPA",
+                "rights"
+              ],
+              "snippet": "GDPR Article 15 grants individuals the right to access their personal data and understand how it is processed. CCPA Section 1798.100 grants the right to know what personal informat...",
+              "severity": "MEDIUM",
+              "risk_score": 55
+            },
+            {
+              "tags": [
+                "opt-out",
+                "advertising",
+                "consent",
+                "CCPA",
+                "GDPR"
+              ],
+              "snippet": "Absence of opt-out mechanisms for behavioural advertising violates GDPR (which requires opt-in consent for non-essential tracking) and CCPA (which requires a 'Do Not Sell or Share ...",
+              "severity": "HIGH",
+              "risk_score": 70
+            }
+          ],
+          "category_score": 26.7
+        },
+        {
+          "weight": 0.1,
+          "category": "security",
+          "item_count": 3,
+          "top_issues": [
+            {
+              "tags": [
+                "encryption",
+                "security",
+                "breach",
+                "data-at-rest"
+              ],
+              "snippet": "Policies that do not mention encryption of personal data at rest or in transit indicate a potential security gap. GDPR Article 32 requires 'appropriate technical measures' includin...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "access-control",
+                "employees",
+                "need-to-know",
+                "security"
+              ],
+              "snippet": "Policies that grant broad internal access to personal data \u2014 without mentioning role-based access control, need-to-know principles, or employee training \u2014 present insider threat an...",
+              "severity": "MEDIUM",
+              "risk_score": 60
+            }
+          ],
+          "category_score": 23.6
+        },
+        {
+          "weight": 0.1,
+          "category": "risks",
+          "item_count": 5,
+          "top_issues": [
+            {
+              "tags": [
+                "AI",
+                "inference",
+                "profiling",
+                "GDPR-Art22",
+                "sensitive"
+              ],
+              "snippet": "AI and machine learning models trained on personal data can infer sensitive attributes not explicitly provided \u2014 political views, sexual orientation, mental health status, pregnanc...",
+              "severity": "HIGH",
+              "risk_score": 75
+            },
+            {
+              "tags": [
+                "policy-change",
+                "unilateral",
+                "notice",
+                "consent"
+              ],
+              "snippet": "Policies that reserve the right to change privacy terms unilaterally \u2014 with only a notice posted on the website or via email \u2014 without requiring renewed consent for material change...",
+              "severity": "MEDIUM",
+              "risk_score": 60
+            }
+          ],
+          "category_score": 35.4
+        }
+      ],
+      "findings_count": 3,
+      "summary": "Our website privacy risk assessment of github.com found that the site has a comprehensive privacy policy in place, but it is missing several key policy sections, including information on candidate privacy and data processing agreements. Despite this, the site does not use advertising or third-party cookies, and only uses one analytics tracker.",
+      "rag_narrative": "**Overall Verdict**\n\nYour organization's data handling practices pose a moderate risk to user privacy, with a score of 43.4 out of 100. While there are some areas of concern, there are also some positive signals that suggest a commitment to protecting user data.\n\n**Key Risk Drivers**\n\n* **Data Collection**: The collection of sensitive data such as health and financial information without explicit consent or a specific legal basis is a significant risk. This is particularly concerning given the high sensitivity of this data.\n* **Third-Party Sharing**: The policy of sharing data with law enforcement or government agencies on request without notifying users creates surveillance risks. Additionally, the lack of specificity in listing recipients and restricting downstream use creates unlimited data flow risk.\n* **Retention**: The indefinite retention of data violates the GDPR's storage limitation principle, which requires data to be kept no longer than necessary. This also undermines the right to erasure, or the \"right to be forgotten.\"\n* **User Rights**: The absence of opt-out mechanisms for behavioral advertising violates GDPR and CCPA requirements for opt-in consent for non-essential tracking.\n\n**What This Means For You**\n\nThese risks can have real-world consequences for users, including increased surveillance, unauthorized data sharing, and indefinite retention of sensitive information. This can lead to a loss of trust in your organization and potentially even financial penalties.\n\n**Positive Signals**\n\n* **User Rights**: Your organization has disclosed the right to access, object, and withdraw consent, which is a positive step towards protecting user rights.\n* **Security**: Your organization has disclosed the use of encryption, SSL, and auditing measures, which suggests a commitment to protecting user data.\n* **Risks**: Your organization has disclosed potential risks associated with data processing, which is a positive step towards transparency and accountability.",
+      "wait_time": 89.66,
+      "ping_ms": 143.1,
+      "domain": "github.com",
+      "category": "Developer Platform"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "43f96920",
+      "overall_score": 59.0,
+      "overall_risk": "CRITICAL",
+      "rag_score": 33.8,
+      "rag_label": "Low",
+      "rag_category_breakdown": [
+        {
+          "weight": 0.25,
+          "category": "data_collected",
+          "item_count": 10,
+          "top_issues": [
+            {
+              "tags": [
+                "health",
+                "medical",
+                "GDPR-Art9",
+                "HIPAA",
+                "sensitive"
+              ],
+              "snippet": "Health and medical data is among the most sensitive categories under GDPR Article 9 and subject to HIPAA in healthcare contexts. Collection without explicit consent or a specific l...",
+              "severity": "HIGH",
+              "risk_score": 90
+            },
+            {
+              "tags": [
+                "biometric",
+                "sensitive",
+                "GDPR-Art9",
+                "CCPA"
+              ],
+              "snippet": "Collection of biometric data (fingerprints, facial recognition, voiceprints, retina scans) is classified as sensitive personal data under GDPR Article 9 and requires explicit conse...",
+              "severity": "HIGH",
+              "risk_score": 90
+            }
+          ],
+          "category_score": 64.4
+        },
+        {
+          "weight": 0.25,
+          "category": "third_party_sharing",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.15,
+          "category": "retention",
+          "item_count": 1,
+          "top_issues": [
+            {
+              "tags": [
+                "indefinite",
+                "retention",
+                "storage",
+                "GDPR-Art5"
+              ],
+              "snippet": "Indefinite data retention violates GDPR Article 5(1)(e) storage limitation principle, which requires data be kept 'no longer than necessary'. Policies that retain data 'as long as ...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "deletion",
+                "backup",
+                "retention",
+                "right-to-erasure"
+              ],
+              "snippet": "Retaining data in backups, logs, or derived datasets after user deletion requests undermines GDPR Article 17 right to erasure ('right to be forgotten'). Policies that exclude backu...",
+              "severity": "HIGH",
+              "risk_score": 75
+            }
+          ],
+          "category_score": 42.9
+        },
+        {
+          "weight": 0.15,
+          "category": "user_rights",
+          "item_count": 6,
+          "top_issues": [
+            {
+              "tags": [
+                "access",
+                "portability",
+                "GDPR-Art15",
+                "CCPA",
+                "rights"
+              ],
+              "snippet": "GDPR Article 15 grants individuals the right to access their personal data and understand how it is processed. CCPA Section 1798.100 grants the right to know what personal informat...",
+              "severity": "MEDIUM",
+              "risk_score": 55
+            },
+            {
+              "tags": [
+                "opt-out",
+                "advertising",
+                "consent",
+                "CCPA",
+                "GDPR"
+              ],
+              "snippet": "Absence of opt-out mechanisms for behavioural advertising violates GDPR (which requires opt-in consent for non-essential tracking) and CCPA (which requires a 'Do Not Sell or Share ...",
+              "severity": "HIGH",
+              "risk_score": 70
+            }
+          ],
+          "category_score": 34.6
+        },
+        {
+          "weight": 0.1,
+          "category": "security",
+          "item_count": 9,
+          "top_issues": [
+            {
+              "tags": [
+                "encryption",
+                "security",
+                "breach",
+                "data-at-rest"
+              ],
+              "snippet": "Policies that do not mention encryption of personal data at rest or in transit indicate a potential security gap. GDPR Article 32 requires 'appropriate technical measures' includin...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "access-control",
+                "employees",
+                "need-to-know",
+                "security"
+              ],
+              "snippet": "Policies that grant broad internal access to personal data \u2014 without mentioning role-based access control, need-to-know principles, or employee training \u2014 present insider threat an...",
+              "severity": "MEDIUM",
+              "risk_score": 60
+            }
+          ],
+          "category_score": 25.8
+        },
+        {
+          "weight": 0.1,
+          "category": "risks",
+          "item_count": 4,
+          "top_issues": [
+            {
+              "tags": [
+                "AI",
+                "inference",
+                "profiling",
+                "GDPR-Art22",
+                "sensitive"
+              ],
+              "snippet": "AI and machine learning models trained on personal data can infer sensitive attributes not explicitly provided \u2014 political views, sexual orientation, mental health status, pregnanc...",
+              "severity": "HIGH",
+              "risk_score": 75
+            },
+            {
+              "tags": [
+                "policy-change",
+                "unilateral",
+                "notice",
+                "consent"
+              ],
+              "snippet": "Policies that reserve the right to change privacy terms unilaterally \u2014 with only a notice posted on the website or via email \u2014 without requiring renewed consent for material change...",
+              "severity": "MEDIUM",
+              "risk_score": 60
+            }
+          ],
+          "category_score": 34.9
+        }
+      ],
+      "findings_count": 11,
+      "summary": "Stripe.com has a comprehensive privacy policy in place, but it lacks several key policy sections, including specific notices for EU consultants, sessions, and data processing agreements. The site also tracks user behavior with multiple advertising and analytics tools, and uses a significant number of third-party cookies.",
+      "rag_narrative": "**Overall Verdict**\n\nOur risk assessment indicates a moderate level of risk to user privacy, with a score of 33.8 out of 100. While there are some areas of concern, the overall risk is not extremely high.\n\n**Key Risk Drivers**\n\n* **Sensitive Data Collection**: The company collects a wide range of sensitive data, including health, biometric, and financial information, without explicit consent or a specific legal basis. This is a high-risk area, as it may violate GDPR Article 9 and HIPAA regulations.\n* **Indefinite Data Retention**: The company retains data indefinitely, which violates the GDPR's storage limitation principle and the right to erasure. This is a moderate-risk area, as it may lead to data breaches and non-compliance with regulations.\n* **Lack of User Rights**: The company does not provide clear opt-out mechanisms for behavioral advertising, which violates GDPR and CCPA regulations. This is a moderate-risk area, as it may lead to user dissatisfaction and regulatory non-compliance.\n* **Security Gaps**: The company's policies do not mention encryption of personal data at rest or in transit, which is a potential security gap. This is a moderate-risk area, as it may lead to data breaches and non-compliance with regulations.\n\n**What This Means For You**\n\nThis risk assessment indicates that the company may not be fully compliant with regulations and may be collecting and retaining sensitive data without proper consent. This may lead to data breaches, regulatory fines, and user dissatisfaction. However, the company has disclosed some information about data collection and retention, which is a positive step towards transparency.\n\n**Positive Signals**\n\n* **No Third-Party Sharing**: The company explicitly denies sharing personal data with third parties, which is a positive signal towards data protection.\n* **Disclosure of User Rights**: The company discloses some information about user rights, including the right to object and the right to withdraw consent, which is a positive signal towards transparency.\n* **Disclosure of Security Measures**: The company discloses some information about security measures, including encryption and access control, which is a positive signal towards data protection.",
+      "wait_time": 110.82,
+      "ping_ms": 128.88,
+      "domain": "stripe.com",
+      "category": "Fintech & Payments"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "16b52591",
+      "overall_score": 39.0,
+      "overall_risk": "MEDIUM",
+      "rag_score": 39.4,
+      "rag_label": "Low",
+      "rag_category_breakdown": [
+        {
+          "weight": 0.25,
+          "category": "data_collected",
+          "item_count": 10,
+          "top_issues": [
+            {
+              "tags": [
+                "financial",
+                "payment",
+                "PCI-DSS",
+                "sensitive"
+              ],
+              "snippet": "Collection of financial data including bank account details, credit card numbers, transaction history, and credit scores carries high risk. PCI-DSS compliance is required for payme...",
+              "severity": "HIGH",
+              "risk_score": 85
+            },
+            {
+              "tags": [
+                "biometric",
+                "sensitive",
+                "GDPR-Art9",
+                "CCPA"
+              ],
+              "snippet": "Collection of biometric data (fingerprints, facial recognition, voiceprints, retina scans) is classified as sensitive personal data under GDPR Article 9 and requires explicit conse...",
+              "severity": "HIGH",
+              "risk_score": 90
+            }
+          ],
+          "category_score": 61.3
+        },
+        {
+          "weight": 0.25,
+          "category": "third_party_sharing",
+          "item_count": 4,
+          "top_issues": [
+            {
+              "tags": [
+                "law-enforcement",
+                "government",
+                "legal-process",
+                "surveillance"
+              ],
+              "snippet": "Sharing data with law enforcement or government agencies on request without notifying users creates surveillance risks. Policies that allow broad discretionary disclosure \u2014 beyond ...",
+              "severity": "MEDIUM",
+              "risk_score": 55
+            },
+            {
+              "tags": [
+                "unrestricted",
+                "sharing",
+                "transfer",
+                "downstream"
+              ],
+              "snippet": "Privacy policies that permit sharing data with 'affiliates', 'partners', or 'third parties' without listing specific recipients or restricting downstream use create unlimited data ...",
+              "severity": "HIGH",
+              "risk_score": 80
+            }
+          ],
+          "category_score": 35.6
+        },
+        {
+          "weight": 0.15,
+          "category": "retention",
+          "item_count": 5,
+          "top_issues": [
+            {
+              "tags": [
+                "indefinite",
+                "retention",
+                "storage",
+                "GDPR-Art5"
+              ],
+              "snippet": "Indefinite data retention violates GDPR Article 5(1)(e) storage limitation principle, which requires data be kept 'no longer than necessary'. Policies that retain data 'as long as ...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "deletion",
+                "backup",
+                "retention",
+                "right-to-erasure"
+              ],
+              "snippet": "Retaining data in backups, logs, or derived datasets after user deletion requests undermines GDPR Article 17 right to erasure ('right to be forgotten'). Policies that exclude backu...",
+              "severity": "HIGH",
+              "risk_score": 75
+            }
+          ],
+          "category_score": 49.2
+        },
+        {
+          "weight": 0.15,
+          "category": "user_rights",
+          "item_count": 1,
+          "top_issues": [
+            {
+              "tags": [
+                "opt-out",
+                "advertising",
+                "consent",
+                "CCPA",
+                "GDPR"
+              ],
+              "snippet": "Absence of opt-out mechanisms for behavioural advertising violates GDPR (which requires opt-in consent for non-essential tracking) and CCPA (which requires a 'Do Not Sell or Share ...",
+              "severity": "HIGH",
+              "risk_score": 70
+            },
+            {
+              "tags": [
+                "access",
+                "portability",
+                "GDPR-Art15",
+                "CCPA",
+                "rights"
+              ],
+              "snippet": "GDPR Article 15 grants individuals the right to access their personal data and understand how it is processed. CCPA Section 1798.100 grants the right to know what personal informat...",
+              "severity": "MEDIUM",
+              "risk_score": 55
+            }
+          ],
+          "category_score": 18.9
+        },
+        {
+          "weight": 0.1,
+          "category": "security",
+          "item_count": 3,
+          "top_issues": [
+            {
+              "tags": [
+                "encryption",
+                "security",
+                "breach",
+                "data-at-rest"
+              ],
+              "snippet": "Policies that do not mention encryption of personal data at rest or in transit indicate a potential security gap. GDPR Article 32 requires 'appropriate technical measures' includin...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "access-control",
+                "employees",
+                "need-to-know",
+                "security"
+              ],
+              "snippet": "Policies that grant broad internal access to personal data \u2014 without mentioning role-based access control, need-to-know principles, or employee training \u2014 present insider threat an...",
+              "severity": "MEDIUM",
+              "risk_score": 60
+            }
+          ],
+          "category_score": 21.1
+        },
+        {
+          "weight": 0.1,
+          "category": "risks",
+          "item_count": 1,
+          "top_issues": [
+            {
+              "tags": [
+                "AI",
+                "inference",
+                "profiling",
+                "GDPR-Art22",
+                "sensitive"
+              ],
+              "snippet": "AI and machine learning models trained on personal data can infer sensitive attributes not explicitly provided \u2014 political views, sexual orientation, mental health status, pregnanc...",
+              "severity": "HIGH",
+              "risk_score": 75
+            },
+            {
+              "tags": [
+                "policy-change",
+                "unilateral",
+                "notice",
+                "consent"
+              ],
+              "snippet": "Policies that reserve the right to change privacy terms unilaterally \u2014 with only a notice posted on the website or via email \u2014 without requiring renewed consent for material change...",
+              "severity": "MEDIUM",
+              "risk_score": 60
+            }
+          ],
+          "category_score": 28.8
+        }
+      ],
+      "findings_count": 10,
+      "summary": "Mozilla.org has a strong foundation for website privacy, with a clear privacy policy in place and no advertising or third-party cookies detected. However, the site is missing key policy sections, including information on website tracking and cookie settings, which may leave users uncertain about their data handling. Overall, the site's low risk score suggests a commitment to user privacy.",
+      "rag_narrative": "**Overall Verdict**\n\nOur risk assessment indicates a moderate level of risk to user privacy, with a score of 39.4 out of 100. While there are some areas of concern, we have also identified some positive signals that suggest a commitment to protecting user data.\n\n**Key Risk Drivers**\n\n* **High-risk data collection**: We found that your organization collects sensitive financial data, including bank account details and credit scores, which carries a high risk of data breaches and unauthorized access.\n* **Unclear third-party sharing**: Your policies do not clearly outline the types of data shared with third parties, which creates uncertainty and potential risks for users.\n* **Inadequate data retention**: Your organization retains data for an indefinite period, which may violate GDPR and CCPA regulations.\n* **Limited user rights**: Your policies do not provide clear opt-out mechanisms for behavioral advertising, which may violate GDPR and CCPA requirements.\n\n**What This Means For You**\n\nThese risks may impact your users' trust and confidence in your organization. Inadequate data protection and unclear policies may lead to data breaches, unauthorized access, and reputational damage. It is essential to address these risks and implement measures to protect user data and ensure compliance with relevant regulations.\n\n**Positive Signals**\n\n* **Clear user rights**: Your organization provides a clear opt-out mechanism for behavioral advertising, which demonstrates a commitment to user rights and data protection.\n* **Secure data transmission**: Your policies mention the use of HTTPS and secure data transmission, which suggests a focus on protecting user data.\n* **Data subject access requests**: Your organization has a process in place for handling data subject access requests, which demonstrates a commitment to transparency and user rights.",
+      "wait_time": 77.6,
+      "ping_ms": 116.01,
+      "domain": "mozilla.org",
+      "category": "Browser & Non-Profit"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "21019624",
+      "overall_score": 42.0,
+      "overall_risk": "MEDIUM",
+      "rag_score": 39.7,
+      "rag_label": "Low",
+      "rag_category_breakdown": [
+        {
+          "weight": 0.25,
+          "category": "data_collected",
+          "item_count": 10,
+          "top_issues": [
+            {
+              "tags": [
+                "financial",
+                "payment",
+                "PCI-DSS",
+                "sensitive"
+              ],
+              "snippet": "Collection of financial data including bank account details, credit card numbers, transaction history, and credit scores carries high risk. PCI-DSS compliance is required for payme...",
+              "severity": "HIGH",
+              "risk_score": 85
+            },
+            {
+              "tags": [
+                "health",
+                "medical",
+                "GDPR-Art9",
+                "HIPAA",
+                "sensitive"
+              ],
+              "snippet": "Health and medical data is among the most sensitive categories under GDPR Article 9 and subject to HIPAA in healthcare contexts. Collection without explicit consent or a specific l...",
+              "severity": "HIGH",
+              "risk_score": 90
+            }
+          ],
+          "category_score": 58.8
+        },
+        {
+          "weight": 0.25,
+          "category": "third_party_sharing",
+          "item_count": 5,
+          "top_issues": [
+            {
+              "tags": [
+                "unrestricted",
+                "sharing",
+                "transfer",
+                "downstream"
+              ],
+              "snippet": "Privacy policies that permit sharing data with 'affiliates', 'partners', or 'third parties' without listing specific recipients or restricting downstream use create unlimited data ...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "law-enforcement",
+                "government",
+                "legal-process",
+                "surveillance"
+              ],
+              "snippet": "Sharing data with law enforcement or government agencies on request without notifying users creates surveillance risks. Policies that allow broad discretionary disclosure \u2014 beyond ...",
+              "severity": "MEDIUM",
+              "risk_score": 55
+            }
+          ],
+          "category_score": 39.2
+        },
+        {
+          "weight": 0.15,
+          "category": "retention",
+          "item_count": 1,
+          "top_issues": [
+            {
+              "tags": [
+                "indefinite",
+                "retention",
+                "storage",
+                "GDPR-Art5"
+              ],
+              "snippet": "Indefinite data retention violates GDPR Article 5(1)(e) storage limitation principle, which requires data be kept 'no longer than necessary'. Policies that retain data 'as long as ...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "deletion",
+                "backup",
+                "retention",
+                "right-to-erasure"
+              ],
+              "snippet": "Retaining data in backups, logs, or derived datasets after user deletion requests undermines GDPR Article 17 right to erasure ('right to be forgotten'). Policies that exclude backu...",
+              "severity": "HIGH",
+              "risk_score": 75
+            }
+          ],
+          "category_score": 42.9
+        },
+        {
+          "weight": 0.15,
+          "category": "user_rights",
+          "item_count": 1,
+          "top_issues": [
+            {
+              "tags": [
+                "opt-out",
+                "advertising",
+                "consent",
+                "CCPA",
+                "GDPR"
+              ],
+              "snippet": "Absence of opt-out mechanisms for behavioural advertising violates GDPR (which requires opt-in consent for non-essential tracking) and CCPA (which requires a 'Do Not Sell or Share ...",
+              "severity": "HIGH",
+              "risk_score": 70
+            },
+            {
+              "tags": [
+                "access",
+                "portability",
+                "GDPR-Art15",
+                "CCPA",
+                "rights"
+              ],
+              "snippet": "GDPR Article 15 grants individuals the right to access their personal data and understand how it is processed. CCPA Section 1798.100 grants the right to know what personal informat...",
+              "severity": "MEDIUM",
+              "risk_score": 55
+            }
+          ],
+          "category_score": 18.9
+        },
+        {
+          "weight": 0.1,
+          "category": "security",
+          "item_count": 1,
+          "top_issues": [
+            {
+              "tags": [
+                "encryption",
+                "security",
+                "breach",
+                "data-at-rest"
+              ],
+              "snippet": "Policies that do not mention encryption of personal data at rest or in transit indicate a potential security gap. GDPR Article 32 requires 'appropriate technical measures' includin...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "access-control",
+                "employees",
+                "need-to-know",
+                "security"
+              ],
+              "snippet": "Policies that grant broad internal access to personal data \u2014 without mentioning role-based access control, need-to-know principles, or employee training \u2014 present insider threat an...",
+              "severity": "MEDIUM",
+              "risk_score": 60
+            }
+          ],
+          "category_score": 23.9
+        },
+        {
+          "weight": 0.1,
+          "category": "risks",
+          "item_count": 5,
+          "top_issues": [
+            {
+              "tags": [
+                "AI",
+                "inference",
+                "profiling",
+                "GDPR-Art22",
+                "sensitive"
+              ],
+              "snippet": "AI and machine learning models trained on personal data can infer sensitive attributes not explicitly provided \u2014 political views, sexual orientation, mental health status, pregnanc...",
+              "severity": "HIGH",
+              "risk_score": 75
+            },
+            {
+              "tags": [
+                "policy-change",
+                "unilateral",
+                "notice",
+                "consent"
+              ],
+              "snippet": "Policies that reserve the right to change privacy terms unilaterally \u2014 with only a notice posted on the website or via email \u2014 without requiring renewed consent for material change...",
+              "severity": "MEDIUM",
+              "risk_score": 60
+            }
+          ],
+          "category_score": 35.4
+        }
+      ],
+      "findings_count": 4,
+      "summary": "Our website privacy risk assessment of proton.me found that the site has a perfect score with no identified risks, and it has a comprehensive privacy policy in place. However, we noticed that multiple sections of the site are missing their respective privacy policies, which could be a concern for users seeking transparency. Overall, the site's current setup suggests a strong commitment to user privacy.",
+      "rag_narrative": "**Overall Verdict**\n\nYour organization's data handling practices pose a moderate risk to user privacy, with a score of 39.7 out of 100. While there are some areas of concern, there are also some positive signals that suggest a commitment to protecting user data.\n\n**Key Risk Drivers**\n\n* **High-risk data collection**: Your organization collects sensitive financial data, including bank account details, credit card numbers, and credit scores, which carries a high risk of unauthorized access or misuse.\n* **Unclear third-party sharing**: Your policies permit sharing data with affiliates, partners, or third parties without listing specific recipients or restricting downstream use, creating an unlimited data flow risk.\n* **Inadequate data retention**: Your organization retains data indefinitely, violating the GDPR's storage limitation principle and undermining the right to erasure.\n* **Limited user rights**: Your policies do not provide clear opt-out mechanisms for behavioral advertising, violating GDPR and CCPA requirements.\n* **Potential security gaps**: Your policies do not mention encryption of personal data at rest or in transit, indicating a potential security gap.\n\n**What This Means For You**\n\nThese risks can lead to unauthorized access to sensitive data, surveillance, and reputational damage. Users may lose trust in your organization, and regulatory fines may be imposed for non-compliance with data protection laws.\n\n**Positive Signals**\n\n* **Encryption of personal data**: Your organization encrypts personal data at rest and in transit, which is a positive signal for data security.\n* **Clear purpose statements**: Your policies disclose the purposes for which data is collected, which is a positive signal for transparency.\n* **User rights acknowledged**: Your policies acknowledge user rights, including the right to access and delete personal data, which is a positive signal for user empowerment.",
+      "wait_time": 62.47,
+      "ping_ms": 244.54,
+      "domain": "proton.me",
+      "category": "Privacy Suite"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "ce26bd36",
+      "overall_score": 25.0,
+      "overall_risk": "MEDIUM",
+      "rag_score": 0,
+      "rag_label": "Very Low",
+      "rag_category_breakdown": [
+        {
+          "weight": 0.25,
+          "category": "data_collected",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.25,
+          "category": "third_party_sharing",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.15,
+          "category": "retention",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.15,
+          "category": "user_rights",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.1,
+          "category": "security",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.1,
+          "category": "risks",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        }
+      ],
+      "findings_count": 12,
+      "summary": "Our website privacy risk assessment of archive.org found no significant risks, with no advertising or analytics trackers detected and no third-party cookies present. The site does not have a publicly available privacy policy, but this does not appear to be a major concern given the low overall risk score. Overall, the assessment suggests that archive.org has a strong focus on user privacy.",
+      "rag_narrative": "**Overall Verdict**\n\nOur analysis indicates that your organization has a very low risk of privacy breaches, with a score of 0 out of 100. This is a positive outcome, suggesting that your policies and practices are well-aligned with privacy regulations.\n\n**Key Risk Drivers**\n\n* **No sensitive data collected**: We found no evidence of sensitive data being collected, which reduces the risk of unauthorized access or misuse.\n* **No third-party sharing**: Our analysis revealed no instances of sharing data with third-party organizations, minimizing the risk of data breaches or unauthorized use.\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary, which reduces the risk of data breaches or unauthorized access.\n* **No user rights concerns**: We found no evidence of concerns related to user rights, such as lack of transparency or inadequate access controls.\n* **No security risks identified**: Our analysis did not identify any security risks that could compromise the confidentiality, integrity, or availability of your organization's data.\n\n**What This Means For You**\n\nThis low risk score means that your organization is well-positioned to protect sensitive data and maintain the trust of your users. You can continue to focus on maintaining your current policies and practices, which are aligned with privacy regulations.\n\n**Positive Signals**\n\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary.\n* **No sensitive data collected**: We found no evidence of sensitive data being collected, which reduces the risk of unauthorized access or misuse.\n* **No third-party sharing**: Our analysis revealed no instances of sharing data with third-party organizations, minimizing the risk of data breaches or unauthorized use.",
+      "wait_time": 37.5,
+      "ping_ms": 249.93,
+      "domain": "archive.org",
+      "category": "Digital Library"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "a84cedb8",
+      "overall_score": 41.0,
+      "overall_risk": "MEDIUM",
+      "rag_score": 37.5,
+      "rag_label": "Low",
+      "rag_category_breakdown": [
+        {
+          "weight": 0.25,
+          "category": "data_collected",
+          "item_count": 5,
+          "top_issues": [
+            {
+              "tags": [
+                "fingerprinting",
+                "tracking",
+                "device",
+                "cookies"
+              ],
+              "snippet": "Device fingerprinting (collecting device ID, browser type, screen resolution, installed fonts, canvas fingerprint) creates a persistent tracking identifier that survives cookie del...",
+              "severity": "MEDIUM",
+              "risk_score": 65
+            },
+            {
+              "tags": [
+                "location",
+                "precise",
+                "tracking",
+                "CCPA"
+              ],
+              "snippet": "Collection of precise geolocation data (GPS coordinates, real-time location) enables tracking of physical movements and daily routines. CCPA treats precise geolocation as sensitive...",
+              "severity": "HIGH",
+              "risk_score": 80
+            }
+          ],
+          "category_score": 49.3
+        },
+        {
+          "weight": 0.25,
+          "category": "third_party_sharing",
+          "item_count": 3,
+          "top_issues": [
+            {
+              "tags": [
+                "unrestricted",
+                "sharing",
+                "transfer",
+                "downstream"
+              ],
+              "snippet": "Privacy policies that permit sharing data with 'affiliates', 'partners', or 'third parties' without listing specific recipients or restricting downstream use create unlimited data ...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "law-enforcement",
+                "government",
+                "legal-process",
+                "surveillance"
+              ],
+              "snippet": "Sharing data with law enforcement or government agencies on request without notifying users creates surveillance risks. Policies that allow broad discretionary disclosure \u2014 beyond ...",
+              "severity": "MEDIUM",
+              "risk_score": 55
+            }
+          ],
+          "category_score": 44.6
+        },
+        {
+          "weight": 0.15,
+          "category": "retention",
+          "item_count": 2,
+          "top_issues": [
+            {
+              "tags": [
+                "indefinite",
+                "retention",
+                "storage",
+                "GDPR-Art5"
+              ],
+              "snippet": "Indefinite data retention violates GDPR Article 5(1)(e) storage limitation principle, which requires data be kept 'no longer than necessary'. Policies that retain data 'as long as ...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "deletion",
+                "backup",
+                "retention",
+                "right-to-erasure"
+              ],
+              "snippet": "Retaining data in backups, logs, or derived datasets after user deletion requests undermines GDPR Article 17 right to erasure ('right to be forgotten'). Policies that exclude backu...",
+              "severity": "HIGH",
+              "risk_score": 75
+            }
+          ],
+          "category_score": 42.5
+        },
+        {
+          "weight": 0.15,
+          "category": "user_rights",
+          "item_count": 1,
+          "top_issues": [
+            {
+              "tags": [
+                "opt-out",
+                "advertising",
+                "consent",
+                "CCPA",
+                "GDPR"
+              ],
+              "snippet": "Absence of opt-out mechanisms for behavioural advertising violates GDPR (which requires opt-in consent for non-essential tracking) and CCPA (which requires a 'Do Not Sell or Share ...",
+              "severity": "HIGH",
+              "risk_score": 70
+            },
+            {
+              "tags": [
+                "access",
+                "portability",
+                "GDPR-Art15",
+                "CCPA",
+                "rights"
+              ],
+              "snippet": "GDPR Article 15 grants individuals the right to access their personal data and understand how it is processed. CCPA Section 1798.100 grants the right to know what personal informat...",
+              "severity": "MEDIUM",
+              "risk_score": 55
+            }
+          ],
+          "category_score": 18.7
+        },
+        {
+          "weight": 0.1,
+          "category": "security",
+          "item_count": 1,
+          "top_issues": [
+            {
+              "tags": [
+                "encryption",
+                "security",
+                "breach",
+                "data-at-rest"
+              ],
+              "snippet": "Policies that do not mention encryption of personal data at rest or in transit indicate a potential security gap. GDPR Article 32 requires 'appropriate technical measures' includin...",
+              "severity": "HIGH",
+              "risk_score": 80
+            },
+            {
+              "tags": [
+                "access-control",
+                "employees",
+                "need-to-know",
+                "security"
+              ],
+              "snippet": "Policies that grant broad internal access to personal data \u2014 without mentioning role-based access control, need-to-know principles, or employee training \u2014 present insider threat an...",
+              "severity": "MEDIUM",
+              "risk_score": 60
+            }
+          ],
+          "category_score": 19.5
+        },
+        {
+          "weight": 0.1,
+          "category": "risks",
+          "item_count": 1,
+          "top_issues": [
+            {
+              "tags": [
+                "AI",
+                "inference",
+                "profiling",
+                "GDPR-Art22",
+                "sensitive"
+              ],
+              "snippet": "AI and machine learning models trained on personal data can infer sensitive attributes not explicitly provided \u2014 political views, sexual orientation, mental health status, pregnanc...",
+              "severity": "HIGH",
+              "risk_score": 75
+            },
+            {
+              "tags": [
+                "policy-change",
+                "unilateral",
+                "notice",
+                "consent"
+              ],
+              "snippet": "Policies that reserve the right to change privacy terms unilaterally \u2014 with only a notice posted on the website or via email \u2014 without requiring renewed consent for material change...",
+              "severity": "MEDIUM",
+              "risk_score": 60
+            }
+          ],
+          "category_score": 28.8
+        }
+      ],
+      "findings_count": 11,
+      "summary": "Our website privacy risk assessment found that wordpress.org has a low risk score, indicating a strong focus on user privacy. However, the site lacks a comprehensive privacy policy, and certain policy sections are missing, including information on cookies and image usage. Additionally, the site uses one advertising and one analytics tracker, but does not store any third-party cookies.",
+      "rag_narrative": "**Overall Verdict**\n\nYour organization's data handling practices pose a moderate risk to user privacy, with a score of 37.5 out of 100. While there are some areas of concern, there are also some positive signals that suggest a commitment to protecting user data.\n\n**Key Risk Drivers**\n\n* **Device fingerprinting and precise geolocation data collection**: Your organization collects device fingerprinting data and precise geolocation data, which can be used to track users' online activities and physical movements. This creates a risk of persistent tracking and surveillance.\n* **Third-party data sharing**: Your organization shares data with third parties, including affiliates, partners, and law enforcement agencies, without providing clear information about the recipients or the purposes of the sharing. This creates a risk of unlimited data flow and surveillance.\n* **Indefinite data retention**: Your organization retains data indefinitely, which violates the GDPR's storage limitation principle and undermines the right to erasure.\n* **Lack of opt-out mechanisms**: Your organization does not provide opt-out mechanisms for behavioral advertising, which violates the GDPR and CCPA requirements for consent.\n\n**What This Means For You**\n\nThese risks can have real-world consequences for your users, including persistent tracking, surveillance, and unauthorized data sharing. This can erode trust in your organization and compromise users' personal data.\n\n**Positive Signals**\n\n* **Disclosure of data collection**: Your organization discloses the types of data collected, including location, name, device, cookies, and age.\n* **Disclosure of purpose**: Your organization discloses the purposes for which data is collected, including improvement, analytics, personalization, advertising, and service.\n* **Disclosure of third-party sharing**: Your organization discloses the types of third parties with whom data is shared, including affiliates, partners, and law enforcement agencies.",
+      "wait_time": 62.74,
+      "ping_ms": 328.78,
+      "domain": "wordpress.org",
+      "category": "Open Source CMS"
+    },
+    {
+      "status": "COMPLETED",
+      "scan_id": "3a34f383",
+      "overall_score": 28.0,
+      "overall_risk": "HIGH",
+      "rag_score": 0,
+      "rag_label": "Very Low",
+      "rag_category_breakdown": [
+        {
+          "weight": 0.25,
+          "category": "data_collected",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.25,
+          "category": "third_party_sharing",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.15,
+          "category": "retention",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.15,
+          "category": "user_rights",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.1,
+          "category": "security",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        },
+        {
+          "weight": 0.1,
+          "category": "risks",
+          "item_count": 0,
+          "top_issues": [],
+          "category_score": 0
+        }
+      ],
+      "findings_count": 12,
+      "summary": "Our website privacy risk assessment of about.google found no significant risks, with no advertising or analytics trackers detected and no third-party cookies present. The site does not have a visible privacy policy, but this is not considered a risk as there are no findings to address. Overall, the assessment indicates a low risk to user privacy.",
+      "rag_narrative": "**Overall Verdict**\n\nOur analysis indicates that your organization has a very low risk of privacy breaches, with a score of 0 out of 100. This is a positive outcome, suggesting that your policies and practices are well-aligned with privacy regulations.\n\n**Key Risk Drivers**\n\n* **No sensitive data collected**: We found no evidence of sensitive data being collected, which reduces the risk of unauthorized access or misuse.\n* **No third-party sharing**: Our analysis revealed no instances of sharing data with third-party organizations, minimizing the risk of data breaches or unauthorized use.\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary, which reduces the risk of data breaches or unauthorized access.\n* **No user rights concerns**: We found no evidence of concerns related to user rights, such as lack of transparency or inadequate access controls.\n* **No security risks identified**: Our analysis did not identify any security risks that could compromise the confidentiality, integrity, or availability of your organization's data.\n\n**What This Means For You**\n\nThis low risk score means that your organization is well-positioned to protect sensitive data and maintain the trust of your users. You can continue to focus on maintaining your current policies and practices, which are aligned with privacy regulations.\n\n**Positive Signals**\n\n* **Compliant retention policies**: Your organization's data retention policies are silent, indicating that data is not being retained for longer than necessary.\n* **No sensitive data collected**: We found no evidence of sensitive data being collected, which reduces the risk of unauthorized access or misuse.\n* **No third-party sharing**: Our analysis revealed no instances of sharing data with third-party organizations, minimizing the risk of data breaches or unauthorized use.",
+      "wait_time": 42.37,
+      "ping_ms": 129.5,
+      "domain": "about.google",
+      "category": "Tech Portal"
+    }
+  ]
+}

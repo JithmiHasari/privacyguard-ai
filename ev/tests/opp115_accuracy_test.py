@@ -15,7 +15,7 @@ from metrics.accuracy_metrics import compute_classification_metrics
 
 API_BASE = "http://localhost:3001/api"
 
-def classify_via_backend_api(text: str, category: str) -> str:
+def classify_via_backend_api(text: str) -> dict:
     """
     Calls the REAL Node.js Backend API (POST /api/analyze-policy-text)
     to test the actual TypeScript PolicyAnalyzer service, NOT a Python helper.
@@ -23,12 +23,10 @@ def classify_via_backend_api(text: str, category: str) -> str:
     try:
         res = requests.post(f"{API_BASE}/analyze-policy-text", json={"text": text}, timeout=10)
         if res.status_code == 200:
-            sd = res.json().get("structuredData", {})
-            cat_data = sd.get(category, {})
-            return cat_data.get("status", "silent")
+            return res.json().get("structuredData", {})
     except Exception:
         pass
-    return "silent"
+    return {}
 
 def run_opp115_accuracy_test(console: Console):
     console.rule("[bold cyan]OPP-115 Benchmark Evaluation (Real Backend PolicyAnalyzer API)[/bold cyan]")
@@ -41,7 +39,8 @@ def run_opp115_accuracy_test(console: Console):
     fp = 0
     fn = 0
     
-    categories = ["data_collected", "purpose", "third_party_sharing", "retention", "user_rights", "security", "risks"]
+    # OPP-115 has no annotation category equivalent to PrivacyGuard's ``risks``.
+    categories = ["data_collected", "purpose", "third_party_sharing", "retention", "user_rights", "security"]
     category_stats = {c: {"tp": 0, "fp": 0, "fn": 0} for c in categories}
     
     table = Table(title="Backend PolicyAnalyzer Extractions vs OPP-115 Ground Truth", header_style="bold magenta")
@@ -54,10 +53,13 @@ def run_opp115_accuracy_test(console: Console):
     for sample in samples:
         text = sample["text"]
         gt = sample["ground_truth"]
+        structured_data = classify_via_backend_api(text)
         
         for cat in categories:
             expected = gt.get(cat, "silent")
-            predicted = classify_via_backend_api(text, cat)
+            # OPP-115 tests practice presence. Preserve the backend's richer
+            # explicitly_denied status as a positive prediction for this metric.
+            predicted = "disclosed" if structured_data.get(cat, {}).get("status", "silent") != "silent" else "silent"
             
             is_match = expected == predicted
             match_badge = "[bold green]MATCH[/bold green]" if is_match else "[bold red]MISMATCH[/bold red]"

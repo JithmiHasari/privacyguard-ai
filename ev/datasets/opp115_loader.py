@@ -1,91 +1,86 @@
-import os
-import json
-import requests
-from typing import List, Dict, Any
+"""Loader for the locally installed OPP-115 privacy-policy corpus.
 
-OPP115_BENCHMARK_SAMPLES: List[Dict[str, Any]] = [
-    {
-        "id": "real_policy_amazon",
-        "domain": "amazon.com",
-        "text": """
-        Amazon Privacy Notice
-        Personal Information We Collect: We collect your name, address, payment details, location data, IP address, device identifier, and browsing activity.
-        For What Purposes Does Amazon Use Your Personal Information? We use personal information to process orders, improve services, recommend features, display interest-based ads, communicate with you, and prevent fraud.
-        Does Amazon Share Your Personal Information? We share customer information only as described below with Amazon.com, Inc. subsidiaries, third-party service providers, and business partners. We do not sell customer personal information.
-        How Long We Keep Your Personal Information: We keep your personal information to enable your continued use of Amazon Services, for as long as it is required in order to fulfill the relevant purposes described in this Privacy Notice, as may be required by law such as for tax and accounting purposes.
-        Your Rights: You can access, correct, delete your data, object to processing, or opt-out of interest-based ads by visiting Account Settings.
-        Security: We design our systems with your security and privacy in mind. We work to protect the security of your personal information during transmission by using encryption protocols (TLS) and software.
-        """,
-        "ground_truth": {
-            "data_collected": "disclosed",
-            "purpose": "disclosed",
-            "third_party_sharing": "disclosed",
-            "retention": "disclosed",
-            "user_rights": "disclosed",
-            "security": "disclosed",
-            "risks": "silent"
-        }
-    },
-    {
-        "id": "real_policy_signal",
-        "domain": "signal.org",
-        "text": """
-        Signal Privacy Policy
-        Information Signal Stores: Signal is designed to never collect or store any sensitive information. Signal messages and calls cannot be accessed by us or other third parties because they are end-to-end encrypted.
-        Information We Do Not Share: We do not sell, rent, share, or monetize your personal data or contacts under any circumstances.
-        Data Retention: Account creation metadata (phone number) is kept only while your account is active. Message contents are not stored on our servers once delivered.
-        Security: All communications on Signal are secured using open-source end-to-end encryption protocols (Signal Protocol).
-        """,
-        "ground_truth": {
-            "data_collected": "explicitly_denied",
-            "purpose": "silent",
-            "third_party_sharing": "explicitly_denied",
-            "retention": "disclosed",
-            "user_rights": "silent",
-            "security": "disclosed",
-            "risks": "silent"
-        }
-    },
-    {
-        "id": "real_policy_vague_adtech",
-        "domain": "adnetwork-example.net",
-        "text": """
-        Privacy Terms
-        Data We Collect: We collect information from your device as needed for business purposes and advertising customization.
-        Third Party Transfers: Data may be shared with partners, affiliates, and data brokers at our sole discretion from time to time.
-        Data Storage: Data is retained indefinitely or as long as necessary for business purposes.
-        You use this site at your own risk.
-        """,
-        "ground_truth": {
-            "data_collected": "disclosed",
-            "purpose": "disclosed",
-            "third_party_sharing": "disclosed",
-            "retention": "disclosed",
-            "user_rights": "silent",
-            "security": "silent",
-            "risks": "disclosed"
-        }
-    },
-    {
-        "id": "real_policy_minimal_landing",
-        "domain": "barebones-site.io",
-        "text": """
-        About Us
-        Welcome to our website. Read our terms below.
-        Contact us at info@example.com for questions.
-        """,
-        "ground_truth": {
-            "data_collected": "silent",
-            "purpose": "silent",
-            "third_party_sharing": "silent",
-            "retention": "silent",
-            "user_rights": "silent",
-            "security": "silent",
-            "risks": "silent"
-        }
-    }
-]
+Ground truth is derived from the corpus' consolidated (threshold-0.5) human
+annotations.  OPP-115 labels the presence of data practices, not the exact
+disclosed/explicitly_denied/silent status used by PrivacyGuard; this loader
+therefore uses ``disclosed`` for an annotated practice and ``silent`` otherwise.
+"""
 
-def load_opp115_samples() -> List[Dict[str, Any]]:
-    """Returns real policy text samples with expert ground truth annotations."""
-    return OPP115_BENCHMARK_SAMPLES
+import csv
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any, Dict, List
+
+
+DATASET_ROOT = Path(__file__).parent / "opp115_real" / "OPP-115"
+ANNOTATIONS_DIR = DATASET_ROOT / "consolidation" / "threshold-0.5-overlap-similarity"
+POLICIES_DIR = DATASET_ROOT / "original_policies"
+
+# OPP-115 does not have a label equivalent to PrivacyGuard's ``risks`` field.
+OPP115_CATEGORY_MAP = {
+    "data_collected": {"First Party Collection/Use"},
+    "purpose": {"First Party Collection/Use"},
+    "third_party_sharing": {"Third Party Sharing/Collection"},
+    "retention": {"Data Retention"},
+    "user_rights": {"User Access, Edit and Deletion", "User Choice/Control"},
+    "security": {"Data Security"},
+}
+
+
+class _TextExtractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.parts: List[str] = []
+
+    def handle_data(self, data: str) -> None:
+        self.parts.append(data)
+
+
+def _html_to_text(path: Path) -> str:
+    parser = _TextExtractor()
+    parser.feed(path.read_text(encoding="utf-8", errors="ignore"))
+    return re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
+
+
+def _policy_id(path: Path) -> str:
+    return path.name.split("_", 1)[0]
+
+
+def load_opp115_samples(limit: int | None = None) -> List[Dict[str, Any]]:
+    """Load real OPP-115 policies with consolidated human-label ground truth."""
+    if not ANNOTATIONS_DIR.is_dir() or not POLICIES_DIR.is_dir():
+        raise FileNotFoundError(
+            "OPP-115 is not installed. Expected corpus at "
+            f"{DATASET_ROOT}. Download/extract the official corpus before running this test."
+        )
+
+    policies_by_id = {_policy_id(path): path for path in POLICIES_DIR.glob("*.html")}
+    samples: List[Dict[str, Any]] = []
+
+    for annotation_path in sorted(ANNOTATIONS_DIR.glob("*.csv")):
+        policy_path = policies_by_id.get(_policy_id(annotation_path))
+        if policy_path is None:
+            continue
+
+        labels = set()
+        with annotation_path.open(encoding="utf-8", newline="") as handle:
+            for row in csv.reader(handle):
+                if len(row) > 5:
+                    labels.add(row[5])
+
+        ground_truth = {
+            category: "disclosed" if labels.intersection(opp115_labels) else "silent"
+            for category, opp115_labels in OPP115_CATEGORY_MAP.items()
+        }
+        samples.append({
+            "id": annotation_path.stem,
+            "domain": policy_path.stem.split("_", 1)[-1],
+            "text": _html_to_text(policy_path),
+            "ground_truth": ground_truth,
+        })
+
+        if limit is not None and len(samples) >= limit:
+            break
+
+    return samples
