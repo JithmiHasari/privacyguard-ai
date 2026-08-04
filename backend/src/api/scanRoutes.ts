@@ -205,15 +205,6 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
         return reply.status(404).send({ error: 'Scan not found' });
       }
 
-      const ragAnalysis = (scan.riskReport?.llmAnalysis as {
-        ragAnalysis?: {
-          overall_risk_score?: number | null;
-          risk_label?: string | null;
-          category_breakdown?: unknown[];
-          top_evidence?: unknown[];
-        };
-      } | null)?.ragAnalysis || null;
-
       return reply.send({
         id: scan.id,
         status: scan.status,
@@ -246,8 +237,6 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
               overallScore: scan.riskReport.overallScore,
               scores: scan.riskReport.scores,
               summary: scan.riskReport.summary,
-              ragNarrative: scan.riskReport.ragNarrative,
-              ragAnalysis,
               consistencyScore: scan.riskReport.consistencyScore,
               inconsistencies: scan.riskReport.inconsistencies,
               securityHeaders: scan.riskReport.securityHeaders,
@@ -301,15 +290,6 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
 
       const report = scan.riskReport;
       const aiAssessment = await enrichReportArtifacts(scan, report);
-      const ragAnalysis = (report.llmAnalysis as {
-        ragAnalysis?: {
-          overall_risk_score?: number | null;
-          risk_label?: string | null;
-          category_breakdown?: unknown[];
-          top_evidence?: unknown[];
-        };
-      } | null)?.ragAnalysis || null;
-
       return reply.send({
         scanId: scan.id,
         generatedAt: report.createdAt,
@@ -321,12 +301,11 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
         overview: {
           overallRisk: report.overallRisk,
           overallScore: report.overallScore,
-          algorithmicScore: (report as any).algorithmicScore ?? report.overallScore,
+          algorithmicScore: report.overallScore,
           summary: report.summary,
           scanDate: scan.completedAt,
         },
         scores: report.scores,
-        ragAnalysis,
         sections: {
           privacyPolicy: {
             pages: scan.pages.filter((p) => p.pageType?.includes('privacy')),
@@ -370,7 +349,6 @@ export async function scanRoutes(fastify: FastifyInstance): Promise<void> {
               recommendation: f.recommendation,
               category: f.category,
             })),
-          ragNarrative: report.ragNarrative,
           consistency: {
             score: report.consistencyScore,
             inconsistencies: report.inconsistencies

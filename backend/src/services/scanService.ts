@@ -214,8 +214,6 @@ export class ScanService {
         domainContext
       );
 
-      // RAG-based narrative (also cosmetic)
-      const { generateRiskScore } = await import('./rag/riskScorer.js');
       const { analyzeConsistency } = await import('./consistency/consistencyAnalyzer.js');
 
       const allStorageKeys = [...new Set(pageResults.flatMap((r) => [
@@ -231,23 +229,6 @@ export class ScanService {
         third_party_domains: [...new Set(trackerAnalysis.trackers.map(t => t.domain))],
         storage_keys: allStorageKeys
       };
-
-      const ragReport = await generateRiskScore(policyResult.structuredData).catch(() => ({
-        overall_risk_score: null,
-        risk_label: null,
-        category_breakdown: [],
-        top_evidence: [],
-        narrative: null,
-      }));
-
-      // Combine Algorithmic Risk (50%) + RAG Semantic Assessment (50%) into final Summary Risk Score
-      const algorithmicScore = report.overallScore;
-      const ragScore = ragReport.overall_risk_score;
-      if (ragScore !== null && ragScore !== undefined) {
-        const combinedScore = Math.round(0.50 * algorithmicScore + 0.50 * ragScore);
-        report.overallScore = combinedScore;
-      }
-      (report as any).algorithmicScore = algorithmicScore;
 
       const consistencyReport = await analyzeConsistency(policyResult.structuredData, behaviorData)
         .catch(() => ({ consistency_score: null, inconsistencies: [], summary: 'Consistency analysis unavailable.' }));
@@ -299,15 +280,8 @@ export class ScanService {
             consistencyExplanations: artifactExplanations.consistency as unknown as object,
             interactionMultiplierApplied: report.interactionMultiplierApplied,
             analysisMode: llmSummary ? 'llm_summary' : 'rule_based_summary',
-            ragAnalysis: {
-              overall_risk_score: ragReport.overall_risk_score,
-              risk_label: ragReport.risk_label,
-              category_breakdown: ragReport.category_breakdown,
-              top_evidence: ragReport.top_evidence,
-            },
           },
           summary: report.summary,
-          ragNarrative: ragReport.narrative,
           consistencyScore: consistencyReport.consistency_score,
           inconsistencies: consistencyReport.inconsistencies as object[],
           findings: {

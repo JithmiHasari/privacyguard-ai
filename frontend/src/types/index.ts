@@ -79,22 +79,8 @@ export interface ScanResponse {
     overallScore: number;
     scores: RiskScores;
     summary?: string;
-    ragAnalysis?: RagAnalysis;
     findings: Finding[];
   };
-}
-
-export interface RagAnalysis {
-  overall_risk_score: number | null;
-  risk_label: string | null;
-  category_breakdown: Array<{
-    category: string;
-    category_score: number;
-    item_count: number;
-    weight: number;
-    top_issues: Array<{ severity?: string; risk_score?: number; tags?: string[]; snippet?: string }>;
-  }>;
-  top_evidence: unknown[];
 }
 
 export interface ReportResponse {
@@ -109,7 +95,6 @@ export interface ReportResponse {
     scanDate?: string;
   };
   scores: RiskScores;
-  ragAnalysis?: RagAnalysis | null;
   sections: {
     cookies: { total: number; items: Cookie[]; byCategory: Record<string, number> };
     trackers: { total: number; items: Tracker[] };
@@ -130,7 +115,6 @@ export interface ReportResponse {
         description: string;
       }>;
     };
-    ragAnalysis?: RagAnalysis | null;
   };
   findings: Finding[];
   pages: Array<{ url: string; title?: string; pageType?: string; priority: number }>;

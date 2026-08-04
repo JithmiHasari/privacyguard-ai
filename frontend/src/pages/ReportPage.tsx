@@ -183,15 +183,7 @@ function ConsistencySection({ report }: { report: ReportResponse }) {
 
 function OverviewSection({ report }: { report: ReportResponse }) {
   const structuredData = (report.sections.aiAssessment as any)?.structuredData;
-  const ragNarrative = (report.sections as any)?.ragNarrative;
   const policyAnalysis = (report.sections as any)?.privacyPolicy?.analysis;
-  const ragAnalysis = report.ragAnalysis;
-
-  const algorithmicScore = report.overview.algorithmicScore ?? report.overview.overallScore;
-  const ragScore = ragAnalysis?.overall_risk_score != null ? Math.round(ragAnalysis.overall_risk_score) : null;
-  const summaryRiskScore = ragScore != null
-    ? Math.round((algorithmicScore + ragScore) / 2)
-    : report.overview.overallScore;
 
   const categoryTitles: Record<string, string> = {
     data_collected: 'Data Collected & Types',
@@ -211,18 +203,9 @@ function OverviewSection({ report }: { report: ReportResponse }) {
             {/* Big Summary Score Circle */}
             <div className="flex flex-col items-center">
               <ScoreRing
-                score={summaryRiskScore}
+                score={report.overview.overallScore}
                 size={165}
-                label="Summary Risk"
-                isRiskScore={true}
-              />
-            </div>
-
-            <div className="flex flex-row xl:flex-col sm:flex-row gap-3 items-center justify-center">
-              <ScoreRing
-                score={report.overview.algorithmicScore ?? report.overview.overallScore}
-                size={105}
-                label="Algorithmic"
+                label="Privacy Risk"
                 isRiskScore={true}
               />
             </div>
@@ -254,19 +237,6 @@ function OverviewSection({ report }: { report: ReportResponse }) {
           ))}
         </div>
 
-        {ragAnalysis && (
-          <div className="mt-5 p-4 rounded-xl card-sub-panel">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-sm font-semibold" style={{ color: 'var(--text-muted)' }}>RAG semantic assessment</span>
-              <span className="text-lg font-extrabold" style={{ color: 'var(--text-main)' }}>
-                {ragAnalysis.overall_risk_score ?? 'N/A'} / 100 ({ragAnalysis.risk_label ?? 'Unavailable'})
-              </span>
-            </div>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
-              Based on retrieved policy-risk evidence across {ragAnalysis.category_breakdown.length} categories.
-            </p>
-          </div>
-        )}
       </div>
 
       {/* Privacy Policy Summary Section */}
@@ -278,13 +248,7 @@ function OverviewSection({ report }: { report: ReportResponse }) {
           </span>
         </div>
 
-        {ragNarrative && (
-          <div className="p-4 rounded-xl mb-6 card-sub-panel leading-relaxed text-sm" style={{ color: 'var(--text-main)' }}>
-            <FormattedMarkdownText content={ragNarrative} />
-          </div>
-        )}
-
-        {!ragNarrative && policyAnalysis && (
+        {policyAnalysis && (
           <div className="p-4 rounded-xl mb-6 card-sub-panel leading-relaxed text-sm" style={{ color: 'var(--text-main)' }}>
             <FormattedMarkdownText content={policyAnalysis} />
           </div>
