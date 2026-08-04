@@ -42,6 +42,23 @@ function cosineDistance(vecA: number[], vecB: number[]): number {
   return 1 - similarity; // distance
 }
 
+/**
+ * Returns the strongest cosine similarity between a query and candidate texts.
+ * Reuses the local embedding model already used by the RAG vector store.
+ */
+export async function maxEmbeddingSimilarity(query: string, candidates: string[]): Promise<number> {
+  if (!query.trim() || candidates.length === 0) return 0;
+
+  const embedFn = await getEmbedFunction();
+  const embeddings = await embedFn([query, ...candidates]);
+  const queryEmbedding = embeddings[0] as number[];
+
+  return embeddings.slice(1).reduce((max: number, candidateEmbedding: number[]) => {
+    const similarity = 1 - cosineDistance(queryEmbedding, candidateEmbedding);
+    return Math.max(max, similarity);
+  }, -1);
+}
+
 export async function getCollection(): Promise<Collection | null> {
   if (_collection) return _collection;
 
