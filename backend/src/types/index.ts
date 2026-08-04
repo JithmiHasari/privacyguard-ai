@@ -81,8 +81,6 @@ export interface RiskScores {
   dataCollection: number;
   internationalTransfer: number;
   userRights: number;
-  childrenPrivacy: number | null;
-  aiDataUsage: number | null;
 }
 
 export interface LLMFinding {

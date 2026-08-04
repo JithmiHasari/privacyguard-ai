@@ -58,6 +58,4 @@ export const SCORE_LABELS: Record<string, string> = {
   dataCollection: 'Data Collection',
   internationalTransfer: 'International Transfer',
   userRights: 'User Rights',
-  childrenPrivacy: 'Children Privacy',
-  aiDataUsage: 'AI Data Usage',
 };

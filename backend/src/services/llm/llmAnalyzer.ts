@@ -130,8 +130,6 @@ const RiskScoresSchema = z.object({
   dataCollection: z.number().min(0).max(100),
   internationalTransfer: z.number().min(0).max(100),
   userRights: z.number().min(0).max(100),
-  childrenPrivacy: z.number().min(0).max(100),
-  aiDataUsage: z.number().min(0).max(100),
 });
 
 const CategoryApplicabilitySchema = z.object({
@@ -148,8 +146,6 @@ const RiskCategoryApplicabilitySchema = z.object({
   dataCollection: CategoryApplicabilitySchema,
   internationalTransfer: CategoryApplicabilitySchema,
   userRights: CategoryApplicabilitySchema,
-  childrenPrivacy: CategoryApplicabilitySchema,
-  aiDataUsage: CategoryApplicabilitySchema,
 });
 
 const LLMAnalysisResultSchema = z.object({
@@ -194,9 +190,7 @@ Output Schema:
     "dataRetention": number (0-100),
     "dataCollection": number (0-100),
     "internationalTransfer": number (0-100),
-    "userRights": number (0-100),
-    "childrenPrivacy": number (0-100),
-    "aiDataUsage": number (0-100)
+    "userRights": number (0-100)
   },
   "categoryApplicability": {
     "privacyTransparency": { "applicable": boolean, "reason": "string" },
@@ -206,9 +200,7 @@ Output Schema:
     "dataRetention": { "applicable": boolean, "reason": "string" },
     "dataCollection": { "applicable": boolean, "reason": "string" },
     "internationalTransfer": { "applicable": boolean, "reason": "string" },
-    "userRights": { "applicable": boolean, "reason": "string" },
-    "childrenPrivacy": { "applicable": boolean, "reason": "string" },
-    "aiDataUsage": { "applicable": boolean, "reason": "string" }
+    "userRights": { "applicable": boolean, "reason": "string" }
   },
   "findings": [
     {
@@ -247,9 +239,7 @@ CRITICAL RULES FOR "structuredData":
 - DO NOT invent, paraphrase, or hallucinate quotes — if an exact quote does not appear in the provided text, mark that category as "silent".
 
 CRITICAL RULES FOR "categoryApplicability":
-- You MUST evaluate applicability for all 10 categories.
-- "childrenPrivacy": Set applicable:true ONLY if the policy text or website content explicitly mentions children, minors, COPPA, or age restrictions (e.g., "Under 13", "minors", "parental consent"). If the site makes no mention of children or age limits, set applicable:false with reason "No policy terms or content specifically addressing minors or children's privacy were found."
-- "aiDataUsage": Set applicable:true ONLY if the policy text or website content explicitly mentions AI, machine learning, model training, or automated decision-making. If there is no mention of AI/ML, set applicable:false with reason "No policy terms or technical signals regarding AI or machine learning data usage were detected."
+- You MUST evaluate applicability for all 8 categories.
 - For all other categories (privacyTransparency, cookieCompliance, security, thirdPartyRisk, dataRetention, dataCollection, internationalTransfer, userRights): Default applicable:true unless there is absolute proof of non-applicability.
 - "reason" is REQUIRED in both cases. For applicable:true, briefly state why it applies. For applicable:false, cite the specific absence of evidence. Do not mark a category inapplicable without a concrete justification — default to applicable:true when uncertain.
 
@@ -486,8 +476,6 @@ function ruleBasedAnalysis(input: AnalysisInput): LLMAnalysisResult {
     dataCollection: input.trackers.length === 0 ? 100 : 70,
     internationalTransfer: 70,
     userRights: 70,
-    childrenPrivacy: 80,
-    aiDataUsage: 80,
   };
 
   const hasPrivacyPolicy = input.policyContents.some((p) => p.type.includes('privacy'));

@@ -178,18 +178,6 @@ export class ScanService {
       await this.updateProgress(scanId, ScanStatus.GENERATING_REPORT, 88, 'Computing risk scores...');
 
       // Optional: LLM summary (cosmetic only — not used in scoring)
-      const llmSummary = await llmAnalyzer.generateSummary(
-        0, // placeholder, filled after scoring
-        'calculating',
-        domain,
-        trackerAnalysis.trackers.filter(t => t.type === 'advertising').length,
-        trackerAnalysis.trackers.filter(t => t.type === 'analytics').length,
-        cookieAnalysis.cookies.filter(c => c.isThirdParty).length,
-        policyResult.evidenceCounts.policyPagesAnalyzed,
-        policyResult.hasPrivacyPolicy,
-        0
-      ).catch(() => null);
-
       // Phase 5: Zero-shot dynamic context evaluation & risk scoring
       const { evaluateDomainContextZeroShot } = await import('./llm/contextEvaluator.js');
       const dynamicContext = await evaluateDomainContextZeroShot(
@@ -210,9 +198,22 @@ export class ScanService {
         trackerAnalysis,
         securityAnalysisResult,
         domain,
-        llmSummary ?? undefined,
+        undefined,
         domainContext
       );
+
+      const llmSummary = await llmAnalyzer.generateSummary(
+        report.overallScore,
+        report.overallRisk,
+        domain,
+        trackerAnalysis.trackers.filter(t => t.type === 'advertising').length,
+        trackerAnalysis.trackers.filter(t => t.type === 'analytics').length,
+        cookieAnalysis.cookies.filter(c => c.isThirdParty).length,
+        report.evidenceBasis.silentSections,
+        policyResult.hasPrivacyPolicy,
+        report.findings.length
+      ).catch(() => null);
+      if (llmSummary) report.summary = llmSummary;
 
       const { analyzeConsistency } = await import('./consistency/consistencyAnalyzer.js');
 

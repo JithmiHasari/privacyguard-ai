@@ -270,14 +270,21 @@ function OverviewSection({ report }: { report: ReportResponse }) {
                         {statusLabel}
                       </span>
                     </div>
-                    {sec.details && sec.details.length > 0 ? (
-                      <ul className="text-xs space-y-1 mt-2 text-muted list-disc pl-4 leading-normal">
-                        {sec.details.slice(0, 4).map((d: string, idx: number) => (
-                          <li key={idx}>{d}</li>
-                        ))}
-                      </ul>
+                    {sec.evidence_quotes?.[0] ? (
+                      <p className="text-xs text-muted mt-2 leading-relaxed">
+                        {sec.evidence_quotes[0]}
+                      </p>
                     ) : (
-                      <p className="text-xs text-muted italic mt-1">No explicit policy clauses specified.</p>
+                      <p className="text-xs text-muted italic mt-2">No supporting policy clause was found.</p>
+                    )}
+                    {sec.details && sec.details.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mt-2">
+                        {sec.details.slice(0, 4).map((detail: string, idx: number) => (
+                          <span key={idx} className="text-[11px] px-2 py-0.5 rounded-full badge-info">
+                            {detail}
+                          </span>
+                        ))}
+                      </div>
                     )}
                   </div>
                 </div>

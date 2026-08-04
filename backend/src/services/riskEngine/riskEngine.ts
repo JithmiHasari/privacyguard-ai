@@ -579,10 +579,6 @@ export class RiskEngine {
       dataCollection:      Math.round((1 - scores.CS / 10) * 100),
       internationalTransfer: Math.round((1 - scores.RC / 10) * 100),
       userRights:          Math.round((1 - scores.UR / 10) * 100),
-      // These dimensions are not currently supported by the evidence engine.
-      // Null prevents an unassessed category from looking like a measured score.
-      childrenPrivacy:     null,
-      aiDataUsage:         null,
     };
 
     return {
